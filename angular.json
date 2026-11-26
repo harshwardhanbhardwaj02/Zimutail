@@ -22,8 +22,7 @@
               "src/favicon.ico",
               "src/assets",
               { "glob": "health", "input": "src/assets", "output": "/" },
-              { "glob": "health.json", "input": "src/assets", "output": "/" },
-              { "glob": "_redirects", "input": "src/assets", "output": "/" }
+              { "glob": "health.json", "input": "src/assets", "output": "/" }
             ],
             "styles": [
               "src/styles.css"
