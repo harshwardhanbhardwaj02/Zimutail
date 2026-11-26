@@ -1,0 +1,113 @@
+<footer class="bg-[#F9FAFB] border-t border-gray-200 mt-auto font-roboto">
+  <div class="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-8 py-8 md:py-10 lg:py-12">
+    <!-- Footer Columns: Desktop 4-col, Tablet 2x2 grid, Mobile stacked (Figma Note 31) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-y-8 md:gap-x-6 lg:gap-8">
+      
+      <!-- Col 1: Seller Hub Brand & Mission (Figma #539:2923) -->
+      <div class="flex flex-col gap-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-[8px] flex items-center justify-center text-white shadow-sm shrink-0"
+               style="background: linear-gradient(135deg, #2563EB 0%, #9810FA 71%);">
+            <app-seller-icon name="logo-mark" [size]="18" [strokeWidth]="1.8" customClass="text-white"></app-seller-icon>
+          </div>
+          <span class="text-[20px] font-medium text-[#111827] tracking-tight">Seller Hub</span>
+        </div>
+        <p class="text-[14px] text-[#4B5563] leading-relaxed m-0">
+          Empowering sellers with advanced tools to create exceptional shopping experiences.
+        </p>
+      </div>
+
+      <!-- Col 2: Quick Links (Figma #539:4535) -->
+      <div class="flex flex-col gap-4">
+        <h3 class="text-[14px] font-medium text-[#111827] m-0">Quick links</h3>
+        <ul class="list-none p-0 m-0 space-y-2.5">
+          <li>
+            <a routerLink="/seller/dashboard" class="text-[14px] text-[#4B5563] hover:text-[#2563EB] transition-colors no-underline">
+              Dashboard
+            </a>
+          </li>
+          <li>
+            <a routerLink="/seller/inventory" class="text-[14px] text-[#4B5563] hover:text-[#2563EB] transition-colors no-underline">
+              Inventory
+            </a>
+          </li>
+          <li>
+            <a routerLink="/seller/sales" class="text-[14px] text-[#4B5563] hover:text-[#2563EB] transition-colors no-underline">
+              Sales
+            </a>
+          </li>
+          <li>
+            <a routerLink="/seller/locations" class="text-[14px] text-[#4B5563] hover:text-[#2563EB] transition-colors no-underline">
+              Locations & people
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Resources (Figma #539:4542) -->
+      <div class="flex flex-col gap-4">
+        <h3 class="text-[14px] font-medium text-[#111827] m-0">Resources</h3>
+        <ul class="list-none p-0 m-0 space-y-2.5">
+          <li>
+            <a href="javascript:void(0)" class="text-[14px] text-[#4B5563] hover:text-[#2563EB] transition-colors no-underline">
+              Help center
+            </a>
+          </li>
+          <li>
+            <a href="javascript:void(0)" class="text-[14px] text-[#4B5563] hover:text-[#2563EB] transition-colors no-underline">
+              Documentation
+            </a>
+          </li>
+          <li>
+            <a href="javascript:void(0)" class="text-[14px] text-[#4B5563] hover:text-[#2563EB] transition-colors no-underline">
+              API reference
+            </a>
+          </li>
+          <li>
+            <a href="javascript:void(0)" class="text-[14px] text-[#4B5563] hover:text-[#2563EB] transition-colors no-underline">
+              Community
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Contact (Figma #539:2947) -->
+      <div class="flex flex-col gap-4">
+        <h3 class="text-[14px] font-medium text-[#111827] m-0">Contact</h3>
+        <ul class="list-none p-0 m-0 space-y-2.5">
+          <li class="flex items-center gap-2 text-[14px] text-[#4B5563]">
+            <app-seller-icon name="mail" [size]="16" [strokeWidth]="1.8" customClass="text-[#4B5563] shrink-0"></app-seller-icon>
+            <span class="truncate">support@sellerhub.com</span>
+          </li>
+          <li class="flex items-center gap-2 text-[14px] text-[#4B5563]">
+            <app-seller-icon name="phone" [size]="16" [strokeWidth]="1.8" customClass="text-[#4B5563] shrink-0"></app-seller-icon>
+            <span>1-800-SELLER</span>
+          </li>
+          <li class="flex items-start gap-2 text-[14px] text-[#4B5563]">
+            <app-seller-icon name="map-pin" [size]="16" [strokeWidth]="1.8" customClass="text-[#4B5563] shrink-0 mt-0.5"></app-seller-icon>
+            <span class="leading-snug">123 Commerce St, San Francisco, CA 94102</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom Copyright & Legal Links (Figma #539:2970 / #553:17924) -->
+    <div class="mt-8 md:mt-10 lg:mt-12 pt-8 border-t border-[#D1D5DC] flex flex-col md:flex-row items-start md:items-center justify-between gap-3 md:gap-4">
+      <p class="text-[14px] text-[#4B5563] m-0 text-left">
+        &copy; {{ currentYear }} Seller Hub. All rights reserved.
+      </p>
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+        <a routerLink="/privacy-policy" class="text-[14px] text-[#4B5563] hover:text-[#2563EB] transition-colors no-underline">
+          Privacy policy
+        </a>
+        <a href="javascript:void(0)" class="text-[14px] text-[#4B5563] hover:text-[#2563EB] transition-colors no-underline">
+          Terms of service
+        </a>
+        <a href="javascript:void(0)" class="text-[14px] text-[#4B5563] hover:text-[#2563EB] transition-colors no-underline">
+          Cookies
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

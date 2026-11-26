@@ -1,0 +1,200 @@
+<div class="bg-white rounded-[14px] border border-[#E5E7EB] p-4 sm:p-6 lg:p-8 shadow-md flex flex-col gap-6 sm:gap-8 font-roboto">
+  <!-- Card Header (Figma #553:14679) -->
+  <div class="flex flex-col gap-1 sm:gap-1.5">
+    <h2 class="text-[20px] sm:text-[24px] font-medium text-[#111827] leading-[28px] sm:leading-[32px] m-0">
+      Define fit & measurement guide
+    </h2>
+    <p class="text-[14px] text-[#4B5563] leading-[20px] m-0">
+      Help customers understand how your product fits and how to measure themselves.
+    </p>
+  </div>
+
+  <!-- Fit Type Selection Cards (Figma: Select fit type #553:14683) -->
+  <div class="flex flex-col gap-3 sm:gap-4">
+    <label class="text-[14px] font-medium text-[#111827] m-0">
+      Select fit type
+    </label>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+      <!-- Slim Fit -->
+      <app-sizing-option-card
+        title="Slim fit"
+        description="Close to body, tailored silhouette"
+        icon="minimize"
+        [selected]="fitGuide().fitType === 'slim'"
+        [showRadio]="true"
+        value="slim"
+        (select)="selectFitType('slim')">
+      </app-sizing-option-card>
+
+      <!-- Regular Fit -->
+      <app-sizing-option-card
+        title="Regular fit"
+        description="Standard fit with room to move"
+        icon="ruler"
+        [selected]="fitGuide().fitType === 'regular'"
+        [showRadio]="true"
+        value="regular"
+        (select)="selectFitType('regular')">
+      </app-sizing-option-card>
+
+      <!-- Relaxed Fit -->
+      <app-sizing-option-card
+        title="Relaxed fit"
+        description="Loose and comfortable fit"
+        icon="maximize"
+        [selected]="fitGuide().fitType === 'relaxed'"
+        [showRadio]="true"
+        value="relaxed"
+        (select)="selectFitType('relaxed')">
+      </app-sizing-option-card>
+    </div>
+  </div>
+
+  <!-- Textarea: Fit Description (Figma #553:14689) -->
+  <div class="flex flex-col gap-2">
+    <label class="text-[14px] font-medium text-[#111827] m-0">
+      Fit description
+    </label>
+    <textarea rows="3"
+              [ngModel]="fitGuide().fitDescription"
+              (ngModelChange)="onFieldChange('fitDescription', $event)"
+              placeholder="Describe how this product fits, e.g., 'True to size with a comfortable regular fit. Model is 5\'9&quot; and wears size M.'"
+              class="w-full h-20 py-2.5 px-3 bg-[#F3F4F6] border-0 rounded-[8px] text-[14px] text-[#111827] placeholder-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:bg-white transition-all resize-none"></textarea>
+    <p class="text-[14px] text-[#6B7280] m-0">
+      Provide additional details about the fit to help customers make informed decisions.
+    </p>
+  </div>
+
+  <!-- Textarea: How to Measure Guidance (Figma #553:14690) -->
+  <div class="flex flex-col gap-2">
+    <label class="text-[14px] font-medium text-[#111827] m-0">
+      How to measure
+    </label>
+    <textarea rows="3"
+              [ngModel]="fitGuide().howToMeasure"
+              (ngModelChange)="onFieldChange('howToMeasure', $event)"
+              placeholder="Provide step-by-step instructions on how to take measurements, e.g., 'Chest: Measure around the fullest part of your chest, keeping the tape horizontal.'"
+              class="w-full h-20 py-2.5 px-3 bg-[#F3F4F6] border-0 rounded-[8px] text-[14px] text-[#111827] placeholder-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:bg-white transition-all resize-none"></textarea>
+    <p class="text-[14px] text-[#6B7280] m-0">
+      Clear measurement instructions help customers choose the right size.
+    </p>
+  </div>
+
+  <!-- AI Video Measurement Card (Figma #553:14691 / #553:14709) -->
+  <div class="rounded-[14px] p-6 border-[1.5px] border-[#E9D4FF] flex flex-col gap-3 transition-all"
+       style="background: linear-gradient(90deg, #FAF5FF 0%, #EFF6FF 100%);">
+    
+    <!-- Top Row: Icon + Title + NEW Badge -->
+    <div class="flex items-center gap-2.5">
+      <!-- Camera Icon (Figma: purple #9810FA) -->
+      <app-seller-icon name="video" [size]="20" [strokeWidth]="2" customClass="text-[#9810FA] shrink-0"></app-seller-icon>
+      <h3 class="text-[18px] font-semibold text-[#111827] m-0">AI video measurement</h3>
+      <!-- NEW Badge -->
+      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-[6px] bg-[#9810FA] text-white text-[12px] font-medium shadow-sm">
+        <app-seller-icon name="sparkles" [size]="12" [strokeWidth]="2" customClass="text-white shrink-0"></app-seller-icon>
+        <span>NEW</span>
+      </span>
+    </div>
+
+    <!-- Description -->
+    <p class="text-[14px] text-[#4B5563] m-0 leading-relaxed">
+      Enable customers to get their measurements instantly using their camera. Our AI analyzes body proportions in real-time for accurate sizing recommendations.
+    </p>
+
+    <!-- Controls: Toggle + Preview Demo Button (Figma: grouped left with gap-3) -->
+    <div class="flex items-center gap-3 pt-1">
+      <!-- Toggle Switch & Label -->
+      <div class="flex items-center gap-2">
+        <button type="button"
+                (click)="toggleAIVideo()"
+                class="w-8 h-[18px] rounded-full transition-colors relative cursor-pointer focus:outline-none p-[1px] shrink-0"
+                [ngClass]="{
+                  'bg-[#111827]': fitGuide().aiVideoEnabled,
+                  'bg-[#D1D5DC]': !fitGuide().aiVideoEnabled
+                }">
+          <span class="block w-4 h-4 bg-white rounded-full shadow transition-transform"
+                [ngClass]="{
+                  'translate-x-3.5': fitGuide().aiVideoEnabled,
+                  'translate-x-0': !fitGuide().aiVideoEnabled
+                }">
+          </span>
+        </button>
+        <span class="text-[14px] font-medium text-[#111827]">
+          {{ fitGuide().aiVideoEnabled ? 'Enabled' : 'Disabled' }}
+        </span>
+      </div>
+
+      <!-- Preview Demo Button -->
+      <button type="button"
+              (click)="previewDemo()"
+              class="inline-flex items-center gap-2 px-2.5 h-8 bg-white border border-[#E5E7EB] rounded-[8px] text-[14px] font-medium text-[#111827] hover:bg-gray-50 hover:border-[#D1D5DC] hover:shadow-xs active:scale-[0.98] transition-all duration-200 cursor-pointer">
+        <app-seller-icon name="video" [size]="16" [strokeWidth]="2" customClass="text-[#111827] shrink-0"></app-seller-icon>
+        <span>Preview demo</span>
+      </button>
+    </div>
+
+    <!-- Feature Benefits Card (Shown when AI Video Measurement is Enabled - Figma #541:5432) -->
+    @if (fitGuide().aiVideoEnabled) {
+      <div class="mt-2 p-4 bg-white border border-[#E9D4FF] rounded-[10px] flex flex-col gap-2 shadow-sm animate-fade-in">
+        <h4 class="text-[14px] font-medium text-[#111827] m-0">Feature benefits:</h4>
+        <ul class="list-none p-0 m-0 space-y-2">
+          <li class="flex items-center gap-2 text-[14px] text-[#4B5563]">
+            <app-seller-icon name="check" [size]="16" [strokeWidth]="2.5" customClass="text-[#9810FA] shrink-0"></app-seller-icon>
+            <span>Reduces returns by 40% with accurate measurements</span>
+          </li>
+          <li class="flex items-center gap-2 text-[14px] text-[#4B5563]">
+            <app-seller-icon name="check" [size]="16" [strokeWidth]="2.5" customClass="text-[#9810FA] shrink-0"></app-seller-icon>
+            <span>Improves customer confidence and purchase decisions</span>
+          </li>
+          <li class="flex items-center gap-2 text-[14px] text-[#4B5563]">
+            <app-seller-icon name="check" [size]="16" [strokeWidth]="2.5" customClass="text-[#9810FA] shrink-0"></app-seller-icon>
+            <span>Works on any device with a camera</span>
+          </li>
+          <li class="flex items-center gap-2 text-[14px] text-[#4B5563]">
+            <app-seller-icon name="check" [size]="16" [strokeWidth]="2.5" customClass="text-[#9810FA] shrink-0"></app-seller-icon>
+            <span>Privacy-focused: no images are stored</span>
+          </li>
+        </ul>
+      </div>
+    }
+
+  </div>
+</div>
+
+<!-- AI Video Measurement Preview Demo Modal -->
+@if (isDemoOpen()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 animate-fade-in" (click)="closeDemo()">
+    <div class="bg-white rounded-[14px] border border-[#E5E7EB] shadow-2xl w-full max-w-md p-6 flex flex-col gap-4 font-roboto"
+         (click)="$event.stopPropagation()">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-[8px] bg-[#F3E8FF] text-[#9810FA] flex items-center justify-center">
+            <app-seller-icon name="video" [size]="18" [strokeWidth]="2"></app-seller-icon>
+          </span>
+          <h3 class="text-[16px] font-semibold text-[#111827] m-0">AI Video Measurement Demo</h3>
+        </div>
+        <button type="button" (click)="closeDemo()" class="p-1.5 rounded-lg text-[#4B5563] hover:text-[#111827] hover:bg-gray-100 cursor-pointer" aria-label="Close demo">
+          <app-seller-icon name="x" [size]="16" [strokeWidth]="2"></app-seller-icon>
+        </button>
+      </div>
+
+      <div class="rounded-[10px] p-4 border border-[#E9D4FF] bg-[#FAF5FF] flex flex-col gap-2.5 text-[13px] text-[#4B5563]">
+        <div class="flex items-center justify-between text-[#6E11B0] font-medium">
+          <span>1. Live Camera Body Scan</span>
+          <span class="px-2 py-0.5 rounded bg-white border border-[#E9D4FF] text-[11px]">94% accuracy</span>
+        </div>
+        <p class="m-0 leading-relaxed">Shoppers stand 6 ft from their camera for 3 seconds; AI extracts chest, waist, hips, and length proportions locally with zero image storage.</p>
+        <div class="pt-1 text-[#8200DB] font-medium">
+          2. Instant Size Match → Recommends best-fitting size automatically.
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <app-seller-button variant="outline" size="sm" (btnClick)="closeDemo()">Close</app-seller-button>
+        @if (!fitGuide().aiVideoEnabled) {
+          <app-seller-button variant="primary" size="sm" (btnClick)="toggleAIVideo(); closeDemo()">Enable AI Video</app-seller-button>
+        }
+      </div>
+    </div>
+  </div>
+}

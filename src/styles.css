@@ -1,0 +1,485 @@
+/* src/styles.css */
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap');
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html { font-size: 100%; scroll-behavior: smooth; }
+html, body { height: 100%; }
+body {
+  font-family: 'Roboto', -apple-system, sans-serif;
+  font-size: var(--text-body);
+  color: var(--color-gray-700);
+  background-color: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+img, video { display: block; max-width: 100%; }
+input, button, select, textarea { font: inherit; }
+
+:root {
+  /* Colors */
+  --color-primary:        #6366f1;          /* brand purple, used in hero gradient + logo + primary buttons */
+  --color-primary-dark:   #7e22ce;          /* gradient end color */
+  --hero-gradient:        linear-gradient(to right, #6366f1, #7e22ce);
+  --color-blue:           #2563eb;          /* CTA buttons - "Get Recommendations", "Save Measurements", etc. */
+  --color-blue-hover:     #1d4ed8;
+  --color-blue-light:     #3b82f6;
+  --color-blue-tint:      #dbeafe;          /* light blue icon backgrounds */
+  --color-orange:         #f59e0b;          /* AI Driven icon background */
+  --color-orange-tint:    #fef3c7;
+  --color-green:          #16a34a;          /* Fewer Returns icon */
+  --color-green-tint:     #dcfce7;
+  --color-purple-accent:  #9333ea;          /* Customer Satisfaction heart icon */
+  --color-purple-tint:    #f3e8ff;
+  --color-success-bg:     #dcfce7;
+  --color-error:          #ef4444;
+  --color-warning:        #f59e0b;
+
+  /* Gray Scale */
+  --color-gray-900:       #111827;
+  --color-gray-700:       #374151;
+  --color-gray-600:       #4b5563;
+  --color-gray-400:       #9ca3af;
+  --color-gray-300:       #d1d5db;
+  --color-gray-200:       #e5e7eb;
+  --color-gray-100:       #f3f4f6;
+  --color-gray-50:        #f9fafb;
+  --color-white:          #ffffff;
+
+  /* Footer Colors (dark navy theme) */
+  --color-footer-bg:          #111827;     /* dark navy/near-black, NOT light gray */
+  --color-footer-heading:     #ffffff;
+  --color-footer-text:        #9ca3af;     /* muted gray text on dark bg */
+  --color-footer-link-hover:  #ffffff;
+  --color-footer-border:      #374151;     /* separator line on dark bg */
+  --color-footer-brand:       #6366F1;     /* lighter indigo for "Zimutail" wordmark in footer */
+
+  /* Typography Scale */
+  --text-hero: 60px;
+  --text-h2: 36px;
+  --text-h3: 30px;
+  --text-h4: 24px;
+  --text-h5: 20px;
+  --text-body-lg: 20px;
+  --text-nav: 14px;
+  --text-body: 14px;
+  --text-sm: 14px;
+  --text-xs: 14px;
+
+  /* Spacing */
+  --space-2:              8px;
+  --space-3:              12px;
+  --space-4:              16px;
+  --space-6:              24px;
+  --space-8:              32px;
+  --space-12:             48px;
+  --space-16:             64px;
+  --space-20:             80px;
+
+  /* Border Radius */
+  --radius-sm:            8px;
+  --radius-md:            12px;
+  --radius-lg:            16px;
+  --radius-full:          9999px;
+
+  /* Shadows */
+  --shadow-sm:            0px 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md:            0px 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg:            0px 25px 50px rgba(0, 0, 0, 0.25);
+
+  /* Layout */
+  --max-width:            1440px;
+  --header-height:        120px;
+  --page-padding-x:       80px; /* Overridden responsively in media queries */
+  --section-padding-y:    var(--space-16);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom Premium Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-gray-50);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-gray-300);
+  border-radius: var(--radius-sm);
+  transition: background 0.2s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gray-400);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.spinner {
+  animation: spin 0.8s linear infinite;
+}
+
+/* Premium Interaction Helpers */
+.hover-lift {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.hover-glow {
+  transition: box-shadow 0.2s ease;
+}
+.hover-glow:hover {
+  box-shadow: 0 0 16px rgba(99, 102, 241, 0.2);
+}
+
+/* ==========================================================================
+   GLOBAL DESIGN FOUNDATION (Phase 1)
+   ========================================================================== */
+
+
+/* Layout & Containers */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
+}
+@media (min-width: 768px) {
+  .container {
+    padding-left: var(--space-8);
+    padding-right: var(--space-8);
+  }
+}
+@media (min-width: 1024px) {
+  .container {
+    padding-left: var(--page-padding-x);
+    padding-right: var(--page-padding-x);
+  }
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;
+  font-size: var(--text-nav);
+  padding: 12px 24px; /* Standard 12px 24px padding from Design System */
+  border-radius: var(--radius-sm); /* 8px border radius as per Design System */
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  text-decoration: none;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--color-primary); /* Solid #6366f1, no gradient */
+  color: var(--color-white);
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: #4f46e5; /* Sleek indigo hover */
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background-color: var(--color-blue); /* Solid #2563eb */
+  color: var(--color-white);
+}
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--color-blue-hover); /* #1d4ed8 hover */
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 2px solid var(--color-gray-300); /* 2px solid border as per Design System */
+  color: var(--color-gray-700);
+}
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--color-gray-400);
+  background-color: var(--color-gray-50);
+}
+
+/* Forms & Inputs */
+.form-group {
+  margin-bottom: var(--space-4);
+  display: flex;
+  flex-direction: column;
+}
+.form-label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-gray-700);
+  margin-bottom: 6px;
+}
+.form-control {
+  width: 100%;
+  padding: 10px var(--space-4);
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-body);
+  color: var(--color-gray-900);
+  background-color: var(--color-white);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-blue-light);
+  box-shadow: 0 0 0 3px var(--color-blue-tint);
+}
+.form-control::placeholder {
+  color: var(--color-gray-400);
+}
+
+/* Design System Cards */
+.card {
+  background-color: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-gray-200);
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+.card-header {
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--color-gray-200);
+  font-weight: 600;
+  font-size: var(--text-h5);
+}
+.card-body {
+  padding: var(--space-6);
+}
+
+/* Form Card (Design System) */
+.form-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-md); /* 12px border radius */
+  padding: var(--space-6); /* 24px padding */
+  box-shadow: var(--shadow-sm);
+}
+
+/* Option Card (Design System) */
+.option-card {
+  background-color: var(--color-gray-50); /* #f9fafb background */
+  border: 2px solid var(--color-gray-200); /* 2px solid #e5e7eb border */
+  border-radius: var(--radius-lg); /* 16px border radius */
+  padding: var(--space-8); /* 32px padding */
+  transition: all 0.2s ease-in-out;
+}
+.option-card:hover {
+  border-color: var(--color-blue);
+  box-shadow: var(--shadow-md);
+}
+
+
+/* ─── Phase 7: Responsive Token Overrides ─────────────────── */
+
+/* Tablet (≤1024px): reduce horizontal page padding, scale base font size slightly */
+@media (max-width: 1024px) {
+  html {
+    font-size: 14px; /* 15px base */
+  }
+  :root {
+    --page-padding-x: var(--space-8);
+  }
+}
+
+/* Mobile (≤768px): further reduce horizontal padding, scale base font size and hero text */
+@media (max-width: 768px) {
+  html {
+    font-size: 14px; /* 14px base */
+  }
+  :root {
+    --page-padding-x: var(--space-4);
+    --text-hero: 60px; /* 36px */
+  }
+
+  /* Prevent horizontal overflow on all pages */
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Global image overflow safety */
+  img, video {
+    max-width: 100%;
+  }
+}
+
+/* Ultra-small (≤480px) */
+@media (max-width: 480px) {
+  html {
+    font-size: 14px; /* 13px base */
+  }
+  :root {
+    --page-padding-x: var(--space-2);
+    --text-hero: 60px; /* 28px */
+    --text-h2: 36px; /* 28px */
+    --text-h3: 30px; /* 24px */
+  }
+}
+
+/* Toast Notification Styles (Simple, Bottom Center) */
+.toast-container {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  max-width: 90vw;
+  width: auto;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+}
+
+.toast-simple {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  background: #0f172a;
+  color: #ffffff;
+  border-radius: 9999px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.toast-text {
+  color: #f8fafc;
+}
+
+.toast-close-btn {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease;
+}
+
+.toast-close-btn:hover {
+  color: #ffffff;
+}
+
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.animate-toast-slide-up {
+  animation: toastSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+/* Fix for Angular Material dialog surface when panelClass is bg-transparent */
+.cdk-overlay-pane.bg-transparent {
+  max-width: calc(100vw - 32px) !important;
+}
+
+.bg-transparent .mdc-dialog__surface,
+.bg-transparent .mat-mdc-dialog-surface {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-down {
+  animation: slideDown 0.2s ease-out forwards;
+}
+
+/* Chatbot Animations */
+@keyframes blossom-glow {
+  0% { box-shadow: 0 4px 18px rgba(108, 71, 255, 0.45), 0 0 0 0 rgba(108, 71, 255, 0.7); }
+  70% { box-shadow: 0 4px 18px rgba(108, 71, 255, 0.45), 0 0 0 15px rgba(108, 71, 255, 0); }
+  100% { box-shadow: 0 4px 18px rgba(108, 71, 255, 0.45), 0 0 0 0 rgba(108, 71, 255, 0); }
+}
+@keyframes pulse-badge {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+@keyframes bounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-5px); }
+}

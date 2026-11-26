@@ -1,0 +1,346 @@
+
+
+<app-subnav [activeTab]="activeTab" (tabChange)="onTabChange($event)"></app-subnav>
+<div class="w-full pt-[120px] md:pt-[220px] pb-12 px-4 md:px-8 bg-white flex flex-col gap-6 min-h-[calc(100vh-190px)] animate-fade-in">
+  
+  <!-- 1. Hero Banner Section -->
+  <section class="flex flex-col md:flex-row justify-between items-start p-6 md:p-8 w-full rounded-2xl bg-[linear-gradient(90deg,#155DFC_0%,#2D5AFC_7.14%,#3C57FC_14.29%,#4854FC_21.43%,#5351FB_28.57%,#5C4EFB_35.71%,#644AFB_42.86%,#6C46FB_50%,#7341FB_57.14%,#7A3CFB_64.29%,#8037FB_71.43%,#8730FA_78.57%,#8D29FA_85.71%,#921FFA_92.86%,#9810FA_100%)]">
+    <div class="flex flex-col gap-3 max-w-[800px]">
+      <h1 class="font-normal text-[30px] leading-[1.2] text-white m-0">Welcome back, {{ userName }}! 👋</h1>
+      <p class="font-normal text-[14px] leading-[1.5] text-[#DBEAFE] m-0">Manage your size profiles, track measurements, and find your perfect fit across all brands.</p>
+      
+      <div class="pt-3">
+        <button type="button" class="flex flex-row items-center justify-center gap-2 px-4 h-10 bg-white rounded-[10px] font-medium text-[14px] text-[#155DFC] cursor-pointer transition-transform hover:-translate-y-[2px]" (click)="onCreateProfileClick()">
+          <svg class="w-4 h-4" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 3.33334V12.6667" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3.33337 8H12.6667" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Create new profile
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Statistics Section -->
+  <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
+    @for (stat of statistics; track stat.title) {
+      <div class="flex flex-col p-6 gap-4 bg-white border border-black/10 rounded-2xl transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_10px_25px_rgba(0,0,0,0.05)]">
+        <div class="flex flex-row justify-between items-center">
+          <div class="flex flex-col gap-1">
+            <p class="text-[14px] leading-5 text-[#4A5565] m-0">{{ stat.title }}</p>
+            <p class="text-[24px] leading-8 text-[#0A0A0A] m-0">{{ stat.value }}</p>
+          </div>
+          <div class="flex flex-row justify-center items-center w-12 h-12 rounded-[14px]" [ngStyle]="{'background-color': stat.iconBg}">
+            <!-- Box Icon -->
+            @if (stat.iconType === 'box') {
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11 21.73C11.304 21.9055 11.6489 21.998 12 21.998C12.3511 21.998 12.696 21.9055 13 21.73L20 17.73C20.3037 17.5546 20.556 17.3025 20.7315 16.9988C20.9071 16.6952 20.9996 16.3507 21 16V8.00003C20.9996 7.6493 20.9071 7.30484 20.7315 7.00119C20.556 6.69755 20.3037 6.44539 20 6.27003L13 2.27003C12.696 2.09449 12.3511 2.00208 12 2.00208C11.6489 2.00208 11.304 2.09449 11 2.27003L4 6.27003C3.69626 6.44539 3.44398 6.69755 3.26846 7.00119C3.09294 7.30484 3.00036 7.6493 3 8.00003V16C3.00036 16.3507 3.09294 16.6952 3.26846 16.9988C3.44398 17.3025 3.69626 17.5546 4 17.73L11 21.73Z" [attr.stroke]="stat.iconColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12 22V12" [attr.stroke]="stat.iconColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3.29004 7L12 12L20.71 7" [attr.stroke]="stat.iconColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M7.5 4.27002L16.5 9.42002" [attr.stroke]="stat.iconColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            }
+            <!-- Trend Icon -->
+            @if (stat.iconType === 'trend') {
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_709_49)">
+                  <path d="M14.6666 4.66669L8.99992 10.3333L5.66659 7.00002L1.33325 11.3333" [attr.stroke]="stat.iconColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M10.6667 4.66669H14.6667V8.66669" [attr.stroke]="stat.iconColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <defs>
+                  <clipPath id="clip0_709_49">
+                    <rect width="16" height="16" fill="white"/>
+                  </clipPath>
+                </defs>
+              </svg>
+            }
+            <!-- Ruler Icon -->
+            @if (stat.iconType === 'ruler') {
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <mask id="mask0_709_63" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+                  <path d="M24 0H0V24H24V0Z" fill="white"/>
+                </mask>
+                <g mask="url(#mask0_709_63)">
+                  <path d="M21.2998 15.3C21.5235 15.523 21.7011 15.7879 21.8222 16.0796C21.9433 16.3714 22.0057 16.6841 22.0057 17C22.0057 17.3159 21.9433 17.6286 21.8222 17.9204C21.7011 18.2121 21.5235 18.477 21.2998 18.7L18.6998 21.3C18.4768 21.5237 18.2119 21.7013 17.9202 21.8224C17.6284 21.9435 17.3157 22.0059 16.9998 22.0059C16.6839 22.0059 16.3712 21.9435 16.0794 21.8224C15.7877 21.7013 15.5228 21.5237 15.2998 21.3L2.69981 8.69999C2.25037 8.24837 1.99805 7.63714 1.99805 6.99999C1.99805 6.36284 2.25037 5.75161 2.69981 5.29999L5.29981 2.69999C5.75143 2.25055 6.36266 1.99823 6.99981 1.99823C7.63696 1.99823 8.24819 2.25055 8.69981 2.69999L21.2998 15.3Z" [attr.stroke]="stat.iconColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M14.5 12.5L16.5 10.5" [attr.stroke]="stat.iconColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M11.5 9.5L13.5 7.5" [attr.stroke]="stat.iconColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M8.5 6.5L10.5 4.5" [attr.stroke]="stat.iconColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M17.5 15.5L19.5 13.5" [attr.stroke]="stat.iconColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </svg>
+            }
+            <!-- Star Icon -->
+            @if (stat.iconType === 'star') {
+              <svg width="10" height="9" viewBox="0 0 10 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4.5175 0L5.58395 3.28215H9.035L6.24305 5.31065L7.3095 8.59285L4.5175 6.56435L1.7255 8.59285L2.79195 5.31065L0 3.28215H3.45105L4.5175 0Z" [attr.fill]="stat.iconColor"/>
+              </svg>
+            }
+          </div>
+        </div>
+        <div class="flex flex-row items-center gap-1">
+          @if (stat.trendUp) {
+            <svg class="w-4 h-4" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M11.3333 4.66666L4.66663 11.3333" stroke="#00A63E" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M11.3333 10V4.66666H5.99996" stroke="#00A63E" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          }
+          <span class="text-[14px] leading-5" [ngClass]="stat.subtextClass">{{ stat.subtext }}</span>
+        </div>
+      </div>
+    }
+  </section>
+
+  <!-- Dynamic Middle Section -->
+  @if (activeTab === 'ai') {
+    <!-- 3. Latest Measurements Section (AI) -->
+    <section class="flex flex-col bg-white border border-black/10 rounded-2xl p-6 gap-6">
+      <header class="flex flex-wrap md:flex-nowrap justify-between items-center pb-4 border-b border-gray-200 gap-y-4 gap-x-4">
+        <div class="flex flex-row items-center gap-3 order-1 min-w-0">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium bg-[#9CA3AF] text-white shrink-0">
+            <span>{{ selectedMember?.initials }}</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <p class="text-[14px] font-semibold text-gray-900 m-0 truncate">{{ latestScan.userName }}</p>
+            <p class="text-[14px] text-gray-500 m-0 truncate">{{ latestScan.scanType }} · {{ latestScan.updatedText }}</p>
+          </div>
+        </div>
+        
+        <div class="order-2 md:order-3 shrink-0 w-full sm:w-auto sm:ml-auto flex justify-start sm:justify-end">
+          @if (selectedMember?.hasAIScan) {
+            <div class="bg-[#EAFFEF] text-[#15B037] text-[14px] px-3 py-1 rounded-[16px]">
+              Scan complete
+            </div>
+          } @else {
+            <button class="flex flex-row items-center justify-center px-4 sm:px-6 py-2 sm:py-2.5 bg-[#155DFC] rounded-[8px] border-none font-medium text-[13px] sm:text-[14px] text-white cursor-pointer transition-colors duration-200 hover:bg-[#104ecb]" (click)="onScanMeasurementClick()">
+              Scan measurement now
+            </button>
+          }
+        </div>
+
+        <div class="flex flex-col gap-1.5 order-3 md:order-2 w-full md:w-auto md:ml-8 lg:ml-12">
+          <span class="text-[14px] font-medium text-[#374151]">Measurement unit</span>
+          <div class="flex flex-row items-center gap-2">
+            <app-unit-toggle [selectedUnit]="measurementUnit" (unitChange)="setUnit($event)"></app-unit-toggle>
+          </div>
+        </div>
+      </header>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+        @for (m of latestScan.measurements; track m.label) {
+          <div class="flex flex-row justify-between items-center px-4 py-3 bg-[#F8FAFF] rounded-[14px]">
+            <span class="text-[14px] text-[#4B5563]">{{ m.label }}</span>
+            <div class="flex flex-row items-center gap-3">
+              <span class="text-[14px] font-semibold text-[#111827]">{{ m.value }}</span>
+              <span class="text-[14px] font-medium text-[#4243FB] bg-[#DAEBFF] px-2 py-0.5 rounded-[6px]">{{ m.confidence }}</span>
+            </div>
+          </div>
+        }
+      </div>
+
+      <footer class="pt-4 border-t border-gray-200">
+        <p>{{ latestScan.footerText }}</p>
+      </footer>
+    </section>
+  } @else if (activeTab === 'manual') {
+    <!-- Manual Measurements Section -->
+    <section class="flex flex-col bg-white border border-black/10 rounded-2xl p-6 gap-6">
+      <header class="flex flex-wrap md:flex-nowrap justify-between items-center pb-4 border-b border-gray-200 gap-y-4 gap-x-4">
+        <div class="flex flex-row items-center gap-3 order-1 min-w-0">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium bg-[#9CA3AF] text-white shrink-0">
+            <span>{{ selectedMember?.initials }}</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <p class="text-[14px] font-semibold text-gray-900 m-0 truncate">{{ selectedMember?.firstName }} {{ selectedMember?.lastName }}</p>
+            <p class="text-[14px] text-[#9CA3AF] m-0 truncate">Manual measurements</p>
+          </div>
+        </div>
+
+        <div class="order-2 md:order-3 shrink-0 w-full sm:w-auto sm:ml-auto flex justify-start sm:justify-end">
+          <button class="flex flex-row items-center justify-center px-4 sm:px-6 py-2 sm:py-2.5 bg-[#155DFC] rounded-[8px] border-none font-medium text-[13px] sm:text-[14px] text-white cursor-pointer transition-colors duration-200 hover:bg-[#104ecb]" (click)="onEditMeasurementsClick()">
+            {{ hasMeasurements ? 'Edit measurements' : 'Add measurements' }}
+          </button>
+        </div>
+        
+        <div class="flex flex-col gap-1.5 order-3 md:order-2 w-full md:w-auto md:ml-8 lg:ml-12">
+          <span class="text-[14px] font-medium text-[#374151]">Measurement unit</span>
+          <div class="flex flex-row items-center gap-2">
+            <app-unit-toggle [selectedUnit]="measurementUnit" (unitChange)="setUnit($event)"></app-unit-toggle>
+          </div>
+        </div>
+      </header>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6">
+        @for (m of manualMeasurements; track m.label) {
+          <div class="flex flex-col gap-2">
+            <label class="text-[14px] font-medium text-[#374151]">{{ m.label }}</label>
+            <div class="flex items-center gap-2">
+              <input type="text" [placeholder]="'e.g. ' + (m.value || 0)" [value]="m.value" class="flex-1 h-[42px] rounded-[8px] px-4 border border-[#E5E7EB] text-[14px] text-[#111827] bg-[#F8FAFF] focus:outline-none focus:border-[#4E3CFB] focus:bg-white" readonly>
+              <span class="text-[#6B7280] text-[13px] font-medium min-w-[32px]">{{ measurementUnit === 'cm' ? 'cm' : 'in' }}</span>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="flex flex-row items-center gap-3 bg-[#FFF7ED] border border-[#FED7AA] rounded-[12px] p-4 text-[14px] text-[#C2410C] font-medium">
+        <svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 8V12" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 16H12.01" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Measure over close-fitting clothing. Use a flexible tape held snugly but not tightly. All measurements in inches.</span>
+      </div>
+    </section>
+  } @else if (activeTab === 'sellers') {
+    <!-- Sellers & Brands Section -->
+    <section class="flex flex-col bg-white border border-black/10 rounded-2xl p-8 gap-6 mb-6">
+      <header class="flex flex-row justify-between items-center pb-4 border-b border-gray-200 gap-4">
+        <div class="flex flex-row items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium bg-[#9CA3AF] text-white shrink-0">
+            <span>{{ selectedMember?.initials }}</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <p class="text-[14px] font-semibold text-gray-900 m-0 truncate">{{ selectedMember?.firstName }} {{ selectedMember?.lastName }}</p>
+            <p class="text-[14px] text-[#9CA3AF] m-0 truncate">Tracked brands & fit data</p>
+          </div>
+        </div>
+        <button class="shrink-0 ml-auto flex flex-row items-center justify-center px-4 sm:px-6 py-2 sm:py-2.5 bg-[#155DFC] rounded-[8px] border-none font-medium text-[13px] sm:text-[14px] text-white cursor-pointer transition-colors duration-200 hover:bg-[#104ecb]">
+          <span class="mr-1">+</span> Add brand
+        </button>
+      </header>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+        <app-brand-card *ngFor="let brand of brandAccuracy.brands" [brand]="brand"></app-brand-card>
+      </div>
+    </section>
+    
+    <!-- 5. Brand Accuracy Chart (Moved here for Sellers & Brands view) -->
+    <section class="flex flex-col bg-white border border-black/10 rounded-2xl p-6 gap-6 mb-6">
+      <header class="flex flex-col gap-1 items-start">
+        <h3 class="text-[14px] font-semibold text-[#111827] m-0">{{ brandAccuracy.title }}</h3>
+        <p class="text-[12px] text-[#6B7280] m-0">{{ brandAccuracy.subtitle }}</p>
+      </header>
+      
+      <div class="flex flex-row w-full h-[180px] gap-4">
+        <!-- Y Axis -->
+        <div class="flex flex-col justify-between h-full text-[#6B7280] text-[12px] font-medium text-right shrink-0">
+          <span>100</span>
+          <span>95</span>
+          <span>90</span>
+          <span>85</span>
+          <span>80</span>
+        </div>
+        
+        <!-- Bars Container -->
+        <div class="flex flex-row justify-between items-end flex-1 gap-4 relative">
+          @for (brand of brandAccuracy.brands; track brand.name) {
+            <div class="flex flex-col items-center w-full h-full justify-end relative group cursor-pointer"
+                 (mouseenter)="hoveredBrand = brand"
+                 (mouseleave)="hoveredBrand = null">
+              <!-- The Bar -->
+              <div class="w-full rounded-t-[4px] transition-all duration-300 ease-out group-hover:brightness-110 group-hover:shadow-[0_0_12px_rgba(72,84,252,0.35)] relative"
+                   [style.height.%]="brand.score" 
+                   [style.background-color]="brand.color">
+                <!-- Tooltip above the bar -->
+                <div class="absolute -top-10 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 group-hover:-translate-y-1 transition-all duration-200 pointer-events-none z-20 flex flex-col items-center"
+                     [class.opacity-100]="hoveredBrand === brand"
+                     [class.-translate-y-1]="hoveredBrand === brand">
+                  <div class="bg-[#111827] text-white text-[12px] font-medium px-2.5 py-1 rounded-[6px] shadow-lg whitespace-nowrap flex items-center gap-1.5">
+                    <span class="font-semibold text-white">{{ brand.name }}</span>
+                    <span class="text-gray-400">·</span>
+                    <span class="text-[#60A5FA] font-bold">{{ brand.score }}%</span>
+                  </div>
+                  <div class="w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[4px] border-t-[#111827]"></div>
+                </div>
+              </div>
+              <!-- Brand Name -->
+              <span class="text-[12px] font-medium text-[#6B7280] group-hover:text-[#111827] group-hover:font-semibold transition-colors absolute -bottom-6">{{ brand.name }}</span>
+            </div>
+          }
+        </div>
+      </div>
+      
+      <!-- Extra bottom padding to account for the absolute positioned labels -->
+      <div class="h-6 w-full"></div>
+    </section>
+  }
+  @if (activeTab !== 'sellers') {
+    <!-- 4. Bottom Grid (Body Profile + Recommendations) -->
+    <section class="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-6 w-full">
+      
+      <!-- LEFT: Body Profile -->
+      <div class="flex flex-col bg-white border border-black/10 rounded-2xl p-5 gap-4">
+        <header class="flex flex-col">
+          <h3 class="text-[14px] font-semibold text-gray-900 m-0 pb-1">Body profile</h3>
+          <p class="text-[14px] text-[#6B7280] m-0">{{ bodyProfile.subtitle }}</p>
+        </header>
+        
+        <div class="flex flex-col gap-4">
+          @for (item of bodyProfile.measurements; track item.label) {
+            <div class="flex flex-col gap-2">
+              <div class="flex flex-row justify-between items-center">
+                <span class="text-[14px] font-medium text-[#374151]">{{ item.label }}</span>
+                <div class="flex flex-row items-center gap-2">
+                  <span class="text-[14px] font-semibold text-[#111827]">{{ item.value }}</span>
+                  <span class="text-[14px] px-2 py-0.5 rounded-[12px] font-medium" [ngClass]="item.diffClass">{{ item.diff }}</span>
+                </div>
+              </div>
+              <!-- Reusable style progress bar -->
+              <div class="w-full h-2 bg-[#F3F4F6] rounded-md overflow-hidden">
+                <div class="h-full rounded-md transition-[width] duration-500 ease-out" [style.width.%]="item.progress" [style.background-color]="item.color"></div>
+              </div>
+            </div>
+          }
+        </div>
+
+        <footer class="flex flex-row items-center gap-2 mt-auto pt-2">
+          <div class="w-2 h-2 rounded-full bg-[#4854FC]"></div>
+          <span class="text-[14px] text-[#6B7280]">You | US avg M</span>
+        </footer>
+      </div>
+
+      <!-- RIGHT: Recent Recommendations -->
+      <div class="flex flex-col bg-white border border-black/10 rounded-2xl p-5 w-full">
+        <header class="flex flex-row justify-between items-center w-full">
+          <h3 class="font-sans text-base font-semibold text-gray-900 m-0 leading-tight">Recent recommendations</h3>
+          <a href="#" class="font-sans text-base text-blue-600 hover:text-blue-700 font-medium leading-normal no-underline hover:underline transition-colors">View all</a>
+        </header>
+
+        <div class="flex flex-col w-full pt-2">
+          @for (rec of recentRecommendations; track rec.product) {
+            <div class="flex flex-row items-center py-3 gap-4 w-full border-b border-gray-100 last:border-b-0 hover:bg-gray-50/50 transition-colors">
+              <!-- Cart Icon Container: 36x36, rounded-[14px], bg-[#DBEAFE] -->
+              <div class="flex items-center justify-center w-9 h-9 bg-[#DBEAFE] rounded-[14px] shrink-0">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M13.48 15.1237C13.7707 15.1237 14.0495 15.0111 14.255 14.8107C14.4606 14.6103 14.5761 14.3385 14.5761 14.0551C14.5761 13.7717 14.4606 13.4999 14.255 13.2996C14.0495 13.0991 13.7707 12.9866 13.48 12.9866C13.1894 12.9866 12.9106 13.0991 12.705 13.2996C12.4995 13.4999 12.384 13.7717 12.384 14.0551C12.384 14.3385 12.4995 14.6103 12.705 14.8107C12.9106 15.0111 13.1894 15.1237 13.48 15.1237ZM6.17318 15.1237C6.46387 15.1237 6.74265 15.0111 6.9482 14.8107C7.15374 14.6103 7.26921 14.3385 7.26921 14.0551C7.26921 13.7717 7.15374 13.4999 6.9482 13.2996C6.74265 13.0991 6.46387 12.9866 6.17318 12.9866C5.8825 12.9866 5.60372 13.0991 5.39817 13.2996C5.19263 13.4999 5.07715 13.7717 5.07715 14.0551C5.07715 14.3385 5.19263 14.6103 5.39817 14.8107C5.60372 15.0111 5.8825 15.1237 6.17318 15.1237Z" fill="#155DFC" stroke="#155DFC" stroke-width="1.38624" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M2.88518 2.30109H15.3069L13.8455 10.1372H4.34655L2.88518 2.30109ZM13.8455 10.1372H3.05324C1.74969 10.1372 1.05845 10.6936 1.05845 11.562C1.05845 12.4303 1.74969 12.9867 3.05324 12.9867H13.4802M2.88518 2.30109C2.76315 1.82594 2.15449 0.876343 0.693115 0.876343" stroke="#155DFC" stroke-width="1.38624" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+
+              <!-- Product Info: Brand — Product & Category · Time -->
+              <div class="flex-1 min-w-0 flex flex-col justify-center">
+                <p class="font-sans text-sm font-medium text-gray-900 m-0 truncate">
+                  <span class="font-semibold">{{ rec.brand }}</span> — {{ rec.product }}
+                </p>
+                <p class="font-sans text-xs text-gray-500 font-normal m-0">{{ rec.category }} · {{ rec.time }}</p>
+              </div>
+
+              <!-- Right Actions: Size Badge + Match Score -->
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="font-sans px-2.5 py-0.5 bg-[#DAEBFF] text-blue-950 rounded-[6px] text-xs font-medium">
+                  {{ rec.size }}
+                </span>
+                <div class="flex items-center gap-1 min-w-[45px]">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="#15B037" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                  </svg>
+                  <span class="font-sans text-xs font-semibold text-[#15B037]">{{ rec.confidence }}</span>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+</div>

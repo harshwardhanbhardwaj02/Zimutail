@@ -1,0 +1,215 @@
+<div class="bg-white rounded-[12px] sm:rounded-[14px] border border-black/10 p-3.5 sm:p-6 lg:p-8 shadow-sm flex flex-col gap-5 sm:gap-6 font-roboto">
+
+  <!-- 1. Card Header (Figma #553:14622: Desktop/Tablet 24px Medium / 16px Regular, Mobile 18px Medium / 14px Regular) -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gray-100">
+    <div>
+      <h2 class="text-[18px] sm:text-[24px] font-medium text-[#111827] m-0">Product Information</h2>
+      <p class="text-[14px] sm:text-[16px] text-[#4B5563] mt-1 m-0">Provide details about your product and select the type that best describes it.</p>
+    </div>
+    <!-- Desktop/Tablet Header Action: Download Template Button (Figma #541:4765 - Subtle Brand Blue) -->
+    <div class="hidden sm:flex shrink-0">
+      <app-seller-button
+        variant="subtle-brand"
+        size="sm"
+        icon="download"
+        customClass="rounded-[6px]"
+        (btnClick)="downloadTemplate()"
+      >
+        Download template
+      </app-seller-button>
+    </div>
+  </div>
+
+  <!-- 2. Callout Banner (Figma #553:14626: 12px Regular) -->
+  <div class="rounded-[8px] bg-[#F9FAFB] border border-[#E5E7EB] p-3.5 sm:p-4 flex items-center gap-3">
+    <div class="text-[#4B5563] shrink-0">
+      <app-seller-icon name="file-text" [size]="20" [strokeWidth]="1.8" customClass="text-[#4B5563]"></app-seller-icon>
+    </div>
+    <p class="text-[12px] text-[#374151] m-0 leading-relaxed">
+      Use the CSV template to pre-fill product sizing data — import it in the Size Chart step.
+    </p>
+  </div>
+
+  <!-- Mobile-only Download Template Button (Figma #553:23012 - Subtle Brand Blue) -->
+  <div class="sm:hidden w-full -mt-2">
+    <app-seller-button
+      variant="subtle-brand"
+      size="sm"
+      icon="download"
+      customClass="w-full justify-center rounded-[6px]"
+      (btnClick)="downloadTemplate()"
+    >
+      Download template
+    </app-seller-button>
+  </div>
+
+  <!-- 3. Form Fields Section (Figma #553:14627: Labels 14px Medium) -->
+  <div class="flex flex-col gap-5">
+    <!-- Field 1: Product Name * (full width) -->
+    <div>
+      <label class="block text-[14px] font-medium text-[#374151] mb-1.5">
+        Product Name <span class="text-red-500">*</span>
+      </label>
+      <input type="text"
+             [ngModel]="productType().productName"
+             (ngModelChange)="onFieldChange('productName', $event)"
+             placeholder="e.g., Classic Cotton Crewneck T-Shirt"
+             class="w-full h-11 px-3.5 border border-gray-300 rounded-[8px] text-[14px] text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] transition-all placeholder:text-gray-400" />
+    </div>
+
+    <!-- Row 2: SKU * & Category * (Desktop/Tablet 2-col, Mobile 1-col) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+      <!-- SKU -->
+      <div>
+        <label class="block text-[14px] font-medium text-[#374151] mb-1.5">
+          SKU (Stock Keeping Unit) <span class="text-red-500">*</span>
+        </label>
+        <input type="text"
+               [ngModel]="productType().sku"
+               (ngModelChange)="onFieldChange('sku', $event)"
+               placeholder="e.g., TSH-001"
+               class="w-full h-11 px-3.5 border border-gray-300 rounded-[8px] text-[14px] text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] transition-all placeholder:text-gray-400" />
+        <p class="text-[12px] text-[#6B7280] m-0 mt-1">Unique identifier for this product</p>
+      </div>
+
+      <!-- Category: Custom Popover Dropdown (Figma #541:4910) -->
+      <div class="category-dropdown-container relative">
+        <label class="block text-[14px] font-medium text-[#374151] mb-1.5">
+          Category <span class="text-red-500">*</span>
+        </label>
+        
+        <div class="relative z-30">
+          <!-- Custom Trigger Button -->
+          <button type="button"
+                  (click)="toggleCategory($event)"
+                  [attr.aria-expanded]="isCategoryOpen()"
+                  aria-haspopup="listbox"
+                  class="w-full h-11 px-3.5 bg-white hover:bg-gray-50/80 border border-gray-300 rounded-[8px] flex items-center justify-between text-[14px] text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] transition-all cursor-pointer select-none">
+            <span class="truncate">{{ productType().category || 'Select category' }}</span>
+            <app-seller-icon name="chevron-down"
+                             [size]="16"
+                             [strokeWidth]="2"
+                             customClass="text-gray-500 transition-transform duration-200 pointer-events-none"
+                             [class.rotate-180]="isCategoryOpen()"></app-seller-icon>
+          </button>
+
+          <!-- Floating Category Popover Listbox -->
+          @if (isCategoryOpen()) {
+            <div class="absolute top-full left-0 right-0 mt-1.5 bg-white border border-gray-200 rounded-[8px] shadow-xl py-1 z-50 animate-slide-down max-h-60 overflow-y-auto"
+                 role="listbox">
+              @for (cat of categories; track cat) {
+                <button type="button"
+                        role="option"
+                        [attr.aria-selected]="productType().category === cat"
+                        (click)="selectCategory(cat, $event)"
+                        class="w-full px-3.5 py-2.5 text-left text-[14px] flex items-center justify-between hover:bg-gray-50 transition-colors cursor-pointer border-0 bg-transparent"
+                        [class.text-blue-600]="productType().category === cat"
+                        [class.font-medium]="productType().category === cat"
+                        [class.bg-blue-50]="productType().category === cat">
+                  <span>{{ cat }}</span>
+                  @if (productType().category === cat) {
+                    <app-seller-icon name="check" [size]="16" [strokeWidth]="2.5" customClass="text-[#2563EB] pointer-events-none"></app-seller-icon>
+                  }
+                </button>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Field 4: Subcategory * (Custom Popover Dropdown) -->
+    <div class="subcategory-dropdown-container relative">
+      <label class="block text-[14px] font-medium text-[#374151] mb-1.5">
+        Subcategory <span class="text-red-500">*</span>
+      </label>
+      
+      <div class="relative z-20">
+        <!-- Custom Trigger Button -->
+        <button type="button"
+                (click)="toggleSubcategory($event)"
+                [attr.aria-expanded]="isSubcategoryOpen()"
+                aria-haspopup="listbox"
+                class="w-full h-11 px-3.5 bg-white hover:bg-gray-50/80 border border-gray-300 rounded-[8px] flex items-center justify-between text-[14px] text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] transition-all cursor-pointer select-none">
+          <span class="truncate">{{ productType().subcategory || 'Select subcategory' }}</span>
+          <app-seller-icon name="chevron-down"
+                           [size]="16"
+                           [strokeWidth]="2"
+                           customClass="text-gray-500 transition-transform duration-200 pointer-events-none"
+                           [class.rotate-180]="isSubcategoryOpen()"></app-seller-icon>
+        </button>
+
+        <!-- Floating Subcategory Popover Listbox -->
+        @if (isSubcategoryOpen()) {
+          <div class="absolute top-full left-0 right-0 mt-1.5 bg-white border border-gray-200 rounded-[8px] shadow-xl py-1 z-50 animate-slide-down max-h-60 overflow-y-auto"
+               role="listbox">
+            @for (sub of availableSubcategories; track sub) {
+              <button type="button"
+                      role="option"
+                      [attr.aria-selected]="productType().subcategory === sub"
+                      (click)="selectSubcategory(sub, $event)"
+                      class="w-full px-3.5 py-2.5 text-left text-[14px] flex items-center justify-between hover:bg-gray-50 transition-colors cursor-pointer border-0 bg-transparent"
+                      [class.text-blue-600]="productType().subcategory === sub"
+                      [class.font-medium]="productType().subcategory === sub"
+                      [class.bg-blue-50]="productType().subcategory === sub">
+                <span>{{ sub }}</span>
+                @if (productType().subcategory === sub) {
+                  <app-seller-icon name="check" [size]="16" [strokeWidth]="2.5" customClass="text-[#2563EB] pointer-events-none"></app-seller-icon>
+                }
+              </button>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Product Type Selection (Figma #553:14633 - 2-Column Responsive Grid, Desktop/Tablet 16px Medium, Mobile 14px Medium) -->
+  <div class="pt-2">
+    <label class="block text-[14px] sm:text-[16px] font-medium text-[#374151] mb-3">
+      Product Type <span class="text-red-500">*</span>
+    </label>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- Apparel (Figma #541:5148) -->
+      <app-sizing-option-card
+        title="Apparel"
+        description="Clothing, shirts, pants, dresses"
+        icon="shirt"
+        [selected]="productType().productType === 'Apparel'"
+        value="Apparel"
+        (select)="selectProductType('Apparel')">
+      </app-sizing-option-card>
+
+      <!-- Footwear (Figma #541:5141) -->
+      <app-sizing-option-card
+        title="Footwear"
+        description="Shoes, boots, sandals, sneakers"
+        icon="footprints"
+        [selected]="productType().productType === 'Footwear'"
+        value="Footwear"
+        (select)="selectProductType('Footwear')">
+      </app-sizing-option-card>
+
+      <!-- Accessories (Figma #541:5141) -->
+      <app-sizing-option-card
+        title="Accessories"
+        description="Watches, jewelry, bags, belts"
+        icon="watch"
+        [selected]="productType().productType === 'Accessories'"
+        value="Accessories"
+        (select)="selectProductType('Accessories')">
+      </app-sizing-option-card>
+
+      <!-- Other (Figma #541:5141) -->
+      <app-sizing-option-card
+        title="Other"
+        description="Custom product category"
+        icon="package"
+        [selected]="productType().productType === 'Other'"
+        value="Other"
+        (select)="selectProductType('Other')">
+      </app-sizing-option-card>
+    </div>
+  </div>
+
+</div>

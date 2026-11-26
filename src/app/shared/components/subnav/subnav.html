@@ -1,0 +1,96 @@
+@if (isMobileMenuOpen) {
+  <div class="fixed inset-0 bg-black/40 backdrop-blur-[4px] z-[999] animate-fade-in" (click)="toggleMobileMenu()"></div>
+}
+
+<!-- Mobile/Tablet Left Expand Button -->
+<button type="button" 
+        class="hidden max-lg:flex items-center justify-center fixed left-0 top-[150px] w-8 h-12 bg-gradient-to-br from-[#155DFC] to-[#4854FC] rounded-r-lg text-white z-[1001] cursor-pointer shadow-[2px_4px_12px_rgba(21,93,252,0.3)] transition-all duration-300 hover:-translate-y-[1px] focus:outline-none" 
+        [class]="isMobileMenuOpen ? '!left-[280px] !from-[#EF4444] !to-[#EF4444] !shadow-[-2px_4px_12px_rgba(239,68,68,0.3)]' : ''"
+        [style.animation]="isMobileMenuOpen ? 'none' : 'pulseRippleLeft 2s infinite'"
+        (click)="toggleMobileMenu()">
+  <svg class="transition-transform duration-300" [class.rotate-180]="isMobileMenuOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+<div class="fixed top-[120px] left-0 w-full bg-white border-b border-gray-200 z-40 max-lg:z-[1000] flex justify-center max-lg:items-start transition-all duration-300 max-lg:top-0 max-lg:-translate-x-full max-lg:w-[280px] max-lg:shadow-[4px_0_24px_rgba(0,0,0,0.15)] max-lg:h-0 max-lg:opacity-0 max-lg:pointer-events-none max-lg:justify-start max-lg:overflow-hidden" [class.max-lg:!h-screen]="isMobileMenuOpen" [class.max-lg:!opacity-100]="isMobileMenuOpen" [class.max-lg:!pointer-events-auto]="isMobileMenuOpen" [class.max-lg:!translate-x-0]="isMobileMenuOpen" [class.max-lg:overflow-y-auto]="isMobileMenuOpen">
+  <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-start lg:justify-between px-4 lg:px-8 w-full h-auto lg:h-[64px] max-lg:pt-12 lg:pt-0 pb-6 lg:pb-0 gap-5 lg:gap-0">
+    <div class="flex flex-col lg:flex-row items-center justify-center lg:justify-start pr-0 lg:pr-6 h-auto lg:h-[48px] flex-none lg:flex-1 min-w-0 border-r-0 lg:border-r border-gray-200 w-full lg:w-auto pb-3 lg:pb-0 gap-3.5 lg:gap-0">
+      <span class="font-semibold text-[13px] leading-4 tracking-[0.8px] uppercase text-gray-400 mr-0 lg:mr-6 shrink-0 text-center w-full lg:w-auto">PROFILES</span>
+      
+      <div class="relative flex items-center justify-center lg:justify-start min-w-0 flex-1 max-w-full px-0 w-full lg:w-auto">
+        <button 
+          type="button" 
+          [disabled]="!canScrollLeft"
+          class="w-[26px] h-[26px] rounded-full border flex items-center justify-center text-[14px] font-bold transition-all duration-200 shrink-0 z-20 mr-2 lg:mr-3" 
+          [ngClass]="canScrollLeft 
+            ? 'bg-[#155DFC] hover:bg-[#104ecb] text-white border-[#155DFC] cursor-pointer shadow-sm' 
+            : 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed opacity-60'"
+          (click)="scrollMembers('left')"
+          aria-label="Previous profile">
+          &#10094;
+        </button>
+
+        <div class="w-[160px] max-w-[160px] lg:w-auto lg:max-w-[calc(100%-68px)] flex flex-row items-center gap-3 h-[48px] overflow-x-auto min-w-0 relative py-1 px-1 lg:px-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]" #memberScroller (scroll)="onScrollerScroll()">
+          @for (member of members; track member.id) {
+            <button class="flex flex-row items-center justify-center px-3.5 gap-2 h-[36px] bg-gray-100 rounded-full border-none cursor-pointer transition-all duration-200 shrink-0 w-[152px] lg:w-auto hover:bg-gray-200 hover:-translate-y-[1px]" 
+                    [class]="member.id === selectedMemberId ? '!bg-[#155DFC] text-white shadow-[0px_4px_10px_rgba(21,93,252,0.2)] hover:!bg-[#104ecb]' : 'text-gray-700'"
+                    (click)="selectMember(member.id)">
+              @if (member.avatar) {
+                <img [src]="member.avatar" class="w-6 h-6 rounded-full font-bold object-cover shrink-0" alt="Profile avatar" />
+              } @else {
+                <div class="flex items-center justify-center w-6 h-6 rounded-full font-bold bg-gray-200 text-gray-600 shrink-0">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </div>
+              }
+              <span class="font-medium text-[14px] leading-5 text-center truncate max-w-[80px] lg:max-w-none" [class.text-white]="member.id === selectedMemberId">{{ member.firstName }} {{ member.lastName }}</span>
+              @if (member.id === selectedMemberId) {
+                <div class="flex justify-center items-center w-4 h-4 -ml-0.5 shrink-0">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="8" cy="8" r="8" fill="white" fill-opacity="0.25"/>
+                    <path d="M4.66663 8.33333L6.99996 10.6667L11.3333 5.33333" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              }
+            </button>
+          }
+        </div>
+
+        <button 
+          type="button" 
+          [disabled]="!canScrollRight"
+          class="w-[26px] h-[26px] rounded-full border flex items-center justify-center text-[14px] font-bold transition-all duration-200 shrink-0 z-20 ml-2 lg:ml-3" 
+          [ngClass]="canScrollRight 
+            ? 'bg-[#155DFC] hover:bg-[#104ecb] text-white border-[#155DFC] cursor-pointer shadow-sm' 
+            : 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed opacity-60'"
+          (click)="scrollMembers('right')"
+          aria-label="Next profile">
+          &#10095;
+        </button>
+      </div>
+    </div>
+    
+    <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-start lg:justify-between pl-0 lg:pl-8 h-auto lg:h-[48px] flex-none lg:flex-1 shrink-0 w-full lg:w-auto border-t lg:border-t-0 border-black/10 lg:border-none ml-0 gap-2 lg:gap-0 pt-4 lg:pt-0">
+      <a class="flex flex-row items-center justify-center px-4 h-11 lg:h-[64px] bg-transparent border-0 cursor-pointer text-gray-600 font-medium text-[14px] leading-5 text-center border-b-0 lg:border-b-2 border-transparent transition-all duration-200 no-underline hover:text-gray-900 hover:bg-gray-100 lg:hover:bg-transparent w-full rounded-xl lg:rounded-none" 
+         [class]="activeTab === 'ai' ? '!text-[#155DFC] lg:!border-b-[#155DFC] !bg-[#155DFC]/10 lg:!bg-transparent !font-semibold border lg:border-0 border-[#155DFC]/20 shadow-sm lg:shadow-none' : ''" 
+         (click)="selectTab('ai')">
+        <span>AI Measurement</span>
+      </a>
+      
+      <a class="flex flex-row items-center justify-center px-4 h-11 lg:h-[64px] bg-transparent border-0 cursor-pointer text-gray-600 font-medium text-[14px] leading-5 text-center border-b-0 lg:border-b-2 border-transparent transition-all duration-200 no-underline hover:text-gray-900 hover:bg-gray-100 lg:hover:bg-transparent w-full rounded-xl lg:rounded-none" 
+         [class]="activeTab === 'manual' ? '!text-[#155DFC] lg:!border-b-[#155DFC] !bg-[#155DFC]/10 lg:!bg-transparent !font-semibold border lg:border-0 border-[#155DFC]/20 shadow-sm lg:shadow-none' : ''" 
+         (click)="selectTab('manual')">
+        <span>Manual Measurement</span>
+      </a>
+      
+      <a class="flex flex-row items-center justify-center px-4 mr-0 lg:-mr-4 h-11 lg:h-[64px] bg-transparent border-0 cursor-pointer text-gray-600 font-medium text-[14px] leading-5 text-center border-b-0 lg:border-b-2 border-transparent transition-all duration-200 no-underline hover:text-gray-900 hover:bg-gray-100 lg:hover:bg-transparent w-full rounded-xl lg:rounded-none" 
+         [class]="activeTab === 'sellers' ? '!text-[#155DFC] lg:!border-b-[#155DFC] !bg-[#155DFC]/10 lg:!bg-transparent !font-semibold border lg:border-0 border-[#155DFC]/20 shadow-sm lg:shadow-none' : ''" 
+         (click)="selectTab('sellers')">
+        <span>Sellers & Brands</span>
+      </a>
+    </div>
+  </div>
+</div>

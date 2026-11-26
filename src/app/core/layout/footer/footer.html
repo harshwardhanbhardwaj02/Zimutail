@@ -1,0 +1,57 @@
+<!-- Main Footer Container -->
+<footer class="w-full bg-gray-900 text-gray-400 font-sans box-border pt-12 pb-8 px-4 md:px-8">
+  <div class="w-full max-w-full mx-auto px-0">
+    <div class="flex justify-between gap-8 flex-col text-center min-[426px]:flex-row min-[426px]:text-left">
+      <!-- Column 1: Brand Information -->
+      <div class="flex flex-col gap-3">
+        <h3 class="font-sans font-bold text-primary m-0 text-h4">Zimutail</h3>
+        <p class="font-sans font-normal text-gray-400 m-0 text-base leading-[24px]">One intelligent fit profile for more confident clothing choices.</p>
+      </div>
+
+      <!-- Column 2: Product Links -->
+      <div class="flex flex-col gap-4">
+        <h4 class="font-sans font-semibold text-white m-0 normal-case text-base">Product</h4>
+        <ul class="list-none flex flex-col gap-3 m-0 p-0">
+          <li><a class="font-sans font-normal text-gray-400 no-underline inline-block text-base transition-colors duration-200 hover:text-white" routerLink="/">How it works</a></li>
+          <li><a class="font-sans font-normal text-gray-400 no-underline inline-block text-base transition-colors duration-200 hover:text-white" routerLink="/">Features</a></li>
+          <li><a class="font-sans font-normal text-gray-400 no-underline inline-block text-base transition-colors duration-200 hover:text-white" routerLink="/privacy-policy">Privacy</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Company Links -->
+      <div class="flex flex-col gap-4">
+        <h4 class="font-sans font-semibold text-white m-0 normal-case text-base">Company</h4>
+        <ul class="list-none flex flex-col gap-3 m-0 p-0">
+          <li><a class="font-sans font-normal text-gray-400 no-underline inline-block text-base transition-colors duration-200 hover:text-white" routerLink="/login" (click)="scrollToAuthForm()">Sign in</a></li>
+          <li><a class="font-sans font-normal text-gray-400 no-underline inline-block text-base transition-colors duration-200 hover:text-white" routerLink="/">Contact</a></li>
+          <li><a class="font-sans font-normal text-gray-400 no-underline inline-block text-base transition-colors duration-200 hover:text-white" [routerLink]="authService.isLoggedIn() ? '/profile-management' : '/login'">My profiles</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Connect -->
+      <div class="flex flex-col gap-4">
+        <h4 class="font-sans font-semibold text-white m-0 normal-case text-base">Connect</h4>
+        <div class="flex gap-3 mt-1 justify-center min-[426px]:justify-start">
+          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">
+            <img src="assets/icons/twitter.png" alt="Twitter" class="cursor-pointer w-4 h-4 brightness-0 invert-[.6] opacity-100 transition-all duration-200 hover:invert-[.8] hover:-translate-y-[2px]" />
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+            <img src="assets/icons/linkedin.png" alt="LinkedIn" class="cursor-pointer w-4 h-4 brightness-0 invert-[.6] opacity-100 transition-all duration-200 hover:invert-[.8] hover:-translate-y-[2px]" />
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+            <img src="assets/icons/instagram.png" alt="Instagram" class="cursor-pointer w-4 h-4 brightness-0 invert-[.6] opacity-100 transition-all duration-200 hover:invert-[.8] hover:-translate-y-[2px]" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar: Copyright Separator & Text -->
+    <div class="flex flex-col items-center w-full">
+      <div class="w-full bg-gray-700 mt-8 mb-6 h-[1px]"></div>
+      <p class="font-sans font-normal text-gray-400 text-center m-0 text-base">&copy; {{ currentYear }} Zimutail. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+
+

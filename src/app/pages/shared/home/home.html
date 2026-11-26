@@ -1,0 +1,200 @@
+<div class="animate-fade-in pb-10 md:pb-20 bg-white">
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-r from-primary to-primary-dark text-white overflow-hidden py-10 mt-20 md:mt-30 flex items-center">
+    <div class="container mx-auto px-5 md:px-8 grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] items-center gap-8 lg:gap-12">
+      <div class="text-center lg:text-left lg:max-w-[584px] flex flex-col items-center lg:items-start">
+        <h1 class="font-sans font-bold text-white tracking-normal text-h1 md:text-hero leading-[1.1] md:leading-[60px] mb-6 md:mb-16.5 m-0">Find your right size, wherever you shop.</h1>
+        <p class="text-[#e0e7ff] mb-8 text-lg md:text-h5 leading-[1.5] m-0">
+          Create one intelligent measurement profile and use it across Zimutail-connected brands to receive personalised size guidance with less guesswork.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <button class="font-medium rounded-sm px-[28px] py-3 text-base bg-white text-primary border-none hover:bg-gray-100 hover:-translate-y-[2px] hover:shadow-[0_4px_12px_rgba(0,0,0,0.15)] transition-all duration-200 cursor-pointer w-full sm:w-auto" routerLink="/signup">Create my fit profile</button>
+          <a href="#features" class="font-medium rounded-sm px-[28px] py-3 text-base bg-transparent text-white border-2 border-solid border-white hover:bg-white/10 hover:-translate-y-[2px] hover:shadow-[0_4px_12px_rgba(0,0,0,0.15)] transition-all duration-200 no-underline inline-flex items-center justify-center box-border cursor-pointer w-full sm:w-auto">See how it works</a>
+        </div>
+      </div>
+      <div class="flex justify-center items-center w-full pt-10 lg:px-4">
+        <img src="assets/Hero image.png" alt="Zimutail Hero" class="w-full max-w-[384px] h-auto object-contain rounded-lg shadow-[0_10px_30px_#0000001a] block" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Choose Method Section -->
+  <section class="py-10 md:py-16 bg-white container mx-auto px-4 md:px-0">
+    <h2 class="font-sans font-bold text-gray-900 text-center mb-2 text-h2 leading-[40px]">Choose how you would like to add measurements</h2>
+    <p class="font-sans font-normal text-gray-600 text-center mb-12 text-h5 leading-[28px]">
+      Enter your measurements manually or use the guided AI camera flow. You can review and update your profile at any time.
+    </p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 mx-auto box-border max-w-[800px]">
+      <!-- Manual Card -->
+      <div class="cursor-pointer flex flex-col items-center text-center bg-gray-50 border-2 border-solid border-gray-200 rounded-lg p-8 box-border transition-all duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-gray-300 hover:shadow-md hover:-translate-y-[4px]">
+        <div class="rounded-full flex items-center justify-center mb-6 w-[64px] h-[64px] bg-primary">
+          <img src="assets/icons/Manual Input.png" alt="Manual Input Icon" class="w-[28px] h-[28px] object-contain" />
+        </div>
+        <h3 class="font-sans font-semibold text-gray-900 mb-3 text-h4 leading-[36px]">Enter manually</h3>
+        <p class="font-sans text-gray-600 m-0 text-base leading-[24px]">
+          Use a measuring tape and our step-by-step guidance to add your measurements.
+        </p>
+      </div>
+
+      <!-- AI Card -->
+      <div class="cursor-pointer flex flex-col items-center text-center bg-gray-50 border-2 border-solid border-gray-200 rounded-lg p-8 box-border transition-all duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-gray-300 hover:shadow-md hover:-translate-y-[4px]">
+        <div class="rounded-full flex items-center justify-center mb-6 w-[64px] h-[64px] bg-orange">
+          <img src="assets/icons/AI Driven.png" alt="AI Driven Icon" class="w-[28px] h-[28px] object-contain" />
+        </div>
+        <h3 class="font-sans font-semibold text-gray-900 mb-3 text-h4 leading-[36px]">Use AI camera measurement</h3>
+        <p class="font-sans text-gray-600 m-0 text-base leading-[24px]">
+          Follow a guided camera flow to estimate selected body measurements. Manual entry remains available at any time.
+        </p>
+      </div>
+    </div>
+
+    <!-- Get Recommendations CTA -->
+    <div class="flex justify-center w-full mt-8 px-4">
+      <div class="inline-flex items-center justify-center rounded-[5px] w-full max-w-[370px] h-[100px] box-border bg-[url('data:image/svg+xml,%3csvg%20width=\'100%25\'%20height=\'100%25\'%20xmlns=\'http://www.w3.org/2000/svg\'%3e%3crect%20width=\'100%25\'%20height=\'100%25\'%20fill=\'none\'%20rx=\'5\'%20ry=\'5\'%20stroke=\'%239747FF\'%20stroke-width=\'1\'%20stroke-dasharray=\'10%2c5\'%20stroke-dashoffset=\'0\'%20stroke-linecap=\'square\'/%3e%3c/svg%3e')]">
+        <button class="bg-blue text-white font-sans font-semibold inline-flex items-center justify-center border-none cursor-pointer box-border no-underline text-h5 w-[90%] max-w-[330px] h-[60px] rounded-sm shadow-[0px_4px_6px_rgba(0,0,0,0.1),0px_10px_15px_rgba(0,0,0,0.1)] transition-all duration-200 ease-in-out opacity-100 hover:bg-blue-hover hover:-translate-y-[1px] hover:shadow-[0px_6px_10px_rgba(0,0,0,0.15)]" routerLink="/signup">
+          Get started
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="bg-white box-border py-10 md:py-16">
+    <div class="container mx-auto px-4 md:px-0">
+      <h2 class="font-sans font-bold text-gray-900 text-center mb-8 text-h2 leading-[40px]">Why choose Zimutail?</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7.5 box-border max-w-[1200px] mx-auto">
+        <!-- Feature 1 -->
+        <div class="bg-white flex flex-col items-center text-center border-none rounded-lg p-8 box-border shadow-[0px_4px_6px_rgba(0,0,0,0.1),_0px_10px_15px_rgba(0,0,0,0.1)] transition-all duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-[4px] hover:shadow-[0px_12px_24px_rgba(0,0,0,0.15)]">
+          <div class="flex items-center justify-center rounded-full shrink-0 mb-6 w-[80px] h-[80px] bg-green-tint text-green">
+            <img src="assets/icons/Returns.png" alt="Returns Icon" class="w-[30px] h-[30px]" />
+          </div>
+          <h3 class="font-sans font-semibold text-gray-900 mb-3 text-h4 leading-[36px]">Make more confident size choices</h3>
+          <p class="font-sans text-gray-600 m-0 text-base leading-[24px]">
+            Use measurement-based size guidance to reduce guesswork and make more informed clothing choices across participating brands.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="bg-white flex flex-col items-center text-center border-none rounded-lg p-8 box-border shadow-[0px_4px_6px_rgba(0,0,0,0.1),_0px_10px_15px_rgba(0,0,0,0.1)] transition-all duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-[4px] hover:shadow-[0px_12px_24px_rgba(0,0,0,0.15)]">
+          <div class="flex items-center justify-center rounded-full shrink-0 mb-6 w-[80px] h-[80px] bg-blue-tint text-blue">
+            <img src="assets/icons/Demo.png" alt="Demo Icon" class="w-[30px] h-[30px]" />
+          </div>
+          <h3 class="font-sans font-semibold text-gray-900 mb-3 text-h4 leading-[36px]">See AI measurement in action</h3>
+          <p class="font-sans text-gray-600 m-0 text-base leading-[24px]">
+            Watch a short guided demonstration of how Zimutail uses a camera scan to estimate body measurements and build your fit profile.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="bg-white flex flex-col items-center text-center border-none rounded-lg p-8 box-border shadow-[0px_4px_6px_rgba(0,0,0,0.1),_0px_10px_15px_rgba(0,0,0,0.1)] transition-all duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-[4px] hover:shadow-[0px_12px_24px_rgba(0,0,0,0.15)]">
+          <div class="flex items-center justify-center rounded-full shrink-0 mb-6 w-[80px] h-[80px] bg-purple-tint text-purple-accent">
+            <img src="assets/icons/Satisfaction.png" alt="Satisfaction Icon" class="w-[30px] h-[30px]" />
+          </div>
+          <h3 class="font-sans font-semibold text-gray-900 mb-3 text-h4 leading-[36px]">Shop with greater fit confidence</h3>
+          <p class="font-sans text-gray-600 m-0 text-base leading-[24px]">
+            Move beyond one-size-fits-all charts. Zimutail uses your saved measurements to help you make more informed size choices across participating brands.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Family/Friend Profiles Section -->
+  <section class="container mx-auto px-4 md:px-0 text-center py-12 md:py-20">
+    <h2 class="font-sans font-bold text-gray-900 text-center mb-2 text-h2 leading-[40px]">One account for everyone you shop for</h2>
+    <p class="font-sans font-normal text-gray-600 max-w-[768px] my-4 mx-auto text-md leading-[24px]">
+      Create separate measurement profiles for your partner, parents, children, or friends — without creating a new account for each person. Each profile keeps its measurements separate and easy to update.
+    </p>
+    
+    <div class="flex flex-wrap justify-center items-center my-8 gap-4">
+      <div class="w-[64px] h-[64px] rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-h5">JD</div>
+      <div class="w-[64px] h-[64px] rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-h5">SD</div>
+      <div class="w-[64px] h-[64px] rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-h5">MD</div>
+      <div class="w-[64px] h-[64px] rounded-full border-2 border-dashed border-gray-300 text-gray-400 flex items-center justify-center text-h4 cursor-pointer hover:bg-gray-50 transition-colors duration-200">+</div>
+    </div>
+
+    <p class="font-sans text-gray-500 text-base leading-[20px]">
+      Manage up to five family or friend profiles from one account.
+    </p>
+  </section>
+
+  <!-- Partner Logos Section -->
+  <section class="container mx-auto px-4 md:px-0 py-8 md:py-12 bg-white box-border">
+    <h2 class="font-sans font-bold text-gray-900 text-center mb-6 text-h2 leading-[40px]">Designed to work across brands</h2>
+    <p class="font-sans text-md text-center mt-2 text-gray-600 max-w-[600px] mx-auto">Your Zimutail profile is built to support personalised size guidance across participating sellers and storefronts.</p>
+    <div class="flex flex-wrap justify-center items-center mt-8 gap-4 md:gap-12 lg:gap-24">
+      <div class="bg-gray-100 py-4 px-6 inline-flex items-center justify-center rounded-[4px] font-sans font-semibold text-gray-700 border-none select-none box-border h-[56px] text-base transition-all duration-200 ease-in-out hover:bg-gray-200 w-auto">Partner network coming soon</div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="container mx-auto px-4 md:px-0 bg-white pt-8 pb-12 md:pb-16 box-border">
+    <h2 class="font-sans font-bold text-gray-900 text-center mb-10 text-h2 leading-[40px]">What our customers say</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mx-auto box-border max-w-[1120px]">
+      <!-- Testimonial 1 -->
+      <div class="bg-white rounded-lg p-6 flex flex-col h-full box-border shadow-[0px_4px_6px_rgba(0,0,0,0.1),_0px_10px_15px_rgba(0,0,0,0.1)] transition-all duration-200 ease-in-out hover:-translate-y-[4px] hover:shadow-[0px_8px_16px_rgba(0,0,0,0.08)]">
+        <div class="flex items-center gap-4 mb-4">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150" alt="Sarah Johnson Avatar" class="rounded-full object-cover shrink-0 w-[48px] h-[48px]" />
+          <div class="flex flex-col gap-[2px]">
+            <h5 class="font-sans font-semibold text-gray-900 m-0 text-base">Sarah Johnson</h5>
+            <span class="font-sans font-normal text-gray-600 text-base">Fashion Retailer</span>
+          </div>
+        </div>
+        <p class="font-sans font-normal text-gray-600 grow m-0 mb-4 text-base leading-[1.6]">
+          "Zimutail has revolutionized our online shopping experience. Returns dropped by 65% in just 3 months!"
+        </p>
+        <div class="flex gap-1 mt-auto text-yellow-400 text-h4">
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="bg-white rounded-lg p-6 flex flex-col h-full box-border shadow-[0px_4px_6px_rgba(0,0,0,0.1),_0px_10px_15px_rgba(0,0,0,0.1)] transition-all duration-200 ease-in-out hover:-translate-y-[4px] hover:shadow-[0px_8px_16px_rgba(0,0,0,0.08)]">
+        <div class="flex items-center gap-4 mb-4">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150" alt="Mike Chen Avatar" class="rounded-full object-cover shrink-0 w-[48px] h-[48px]" />
+          <div class="flex flex-col gap-[2px]">
+            <h5 class="font-sans font-semibold text-gray-900 m-0 text-base">Mike Chen</h5>
+            <span class="font-sans font-normal text-gray-600 text-base">E-commerce Director</span>
+          </div>
+        </div>
+        <p class="font-sans font-normal text-gray-600 grow m-0 mb-4 text-base leading-[1.6]">
+          "The AI-driven recommendations are incredibly accurate. Our customers love the perfect fit guarantee."
+        </p>
+        <div class="flex gap-1 mt-auto text-yellow-400 text-h4">
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="bg-white rounded-lg p-6 flex flex-col h-full box-border shadow-[0px_4px_6px_rgba(0,0,0,0.1),_0px_10px_15px_rgba(0,0,0,0.1)] transition-all duration-200 ease-in-out hover:-translate-y-[4px] hover:shadow-[0px_8px_16px_rgba(0,0,0,0.08)]">
+        <div class="flex items-center gap-4 mb-4">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150" alt="Emma Davis Avatar" class="rounded-full object-cover shrink-0 w-[48px] h-[48px]" />
+          <div class="flex flex-col gap-[2px]">
+            <h5 class="font-sans font-semibold text-gray-900 m-0 text-base">Emma Davis</h5>
+            <span class="font-sans font-normal text-gray-600 text-base">Brand Manager</span>
+          </div>
+        </div>
+        <p class="font-sans font-normal text-gray-600 grow m-0 mb-4 text-base leading-[1.6]">
+          "Implementation was seamless and the results were immediate. Highly recommend Zimutail!"
+        </p>
+        <div class="flex gap-1 mt-auto text-yellow-400 text-h4">
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

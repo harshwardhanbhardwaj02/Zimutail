@@ -1,0 +1,267 @@
+<!-- Body Measurements page container -->
+<div class="max-w-[1440px] mx-auto pt-[190px] pb-8 px-[80px] box-border max-md:px-4 max-md:pt-[100px] max-md:pb-12 max-[480px]:px-3 max-[480px]:pb-8 bg-white min-h-[calc(100vh-120px)]">
+  <!-- Page Header -->
+  <header class="flex justify-between items-start mb-8 max-md:flex-col max-md:items-center max-md:gap-4">
+    <div class="max-md:text-center">
+      <h1 class="font-roboto text-[24px] leading-[1.2] font-bold text-[#111827] mb-0.5 max-[480px]:text-[22px]">Add your measurements manually</h1>
+      <p class="font-roboto text-[14px] text-[#4B5563] leading-[24px] font-normal">Use a flexible measuring tape and enter the measurements needed to build your fit profile and support personalised size guidance.</p>
+    </div>
+    <button type="button" class="bg-[#2563eb] text-white border-none rounded-[8px] px-6 py-2.5 font-roboto text-[14px] font-medium cursor-pointer inline-flex items-center justify-center gap-2 shadow-sm transition-all duration-200 whitespace-nowrap hover:bg-[#1d4ed8] hover:shadow-md group max-md:w-full max-md:text-center" routerLink="/ai-video-measurements">
+      <img src="assets/icons/Camera.png" alt="Camera" class="w-6 h-4 shrink-0 object-contain filter brightness-0 invert transition-all group-hover:brightness-0 group-hover:invert" />
+      <span>Try AI video measurement</span>
+    </button>
+  </header>
+
+
+
+  <!-- Main Content Layout (Two Column) -->
+  <div class="flex flex-col gap-6 items-stretch box-border lg:flex-row lg:gap-8">
+    <!-- Left Column: Tutorial & Instructions -->
+    <aside class="flex flex-col gap-6 max-lg:order-1 lg:flex-1 lg:w-1/2">
+      <!-- Instruction Card -->
+      <div class="bg-white rounded-[12px] p-[25px] shadow-[0_4px_6px_rgba(0,0,0,0.1),0_10px_15px_rgba(0,0,0,0.1)] border border-[#e5e7eb] box-border flex flex-col gap-5 h-full max-lg:h-auto max-[480px]:p-4 animate-slide-up">
+        <h3 class="font-roboto text-[20px] leading-[28px] font-semibold text-[#111827] m-0 text-center">How to measure accurately</h3>
+        <p class="font-roboto text-[14px] text-[#4B5563] leading-[24px] mt-[-10px] mb-0 text-center">Follow these steps before entering your measurements. Accurate inputs help improve the quality of your size guidance.</p>
+
+        <!-- Video Tutorial Box -->
+        <div class="bg-[#f3f4f6] rounded-[8px] h-[305px] min-h-[305px] max-lg:h-auto max-lg:min-h-[220px] shrink-0 p-5 flex flex-col justify-center items-center text-center gap-3 box-border">
+          <div class="flex justify-center items-center">
+            <button type="button" class="w-[50px] h-[50px] rounded-full bg-[#2563eb] text-white border-none cursor-pointer flex items-center justify-center shadow-[0_4px_10px_rgba(37,99,235,0.25)] transition-all duration-200 hover:scale-110 hover:bg-[#1d4ed8]">
+              <svg class="w-6 h-6 ml-1" xmlns="http://w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd" d="M4.5 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L7.28 19.99c-1.25.687-2.779-.217-2.779-1.643V5.653Z" clip-rule="evenodd" />
+              </svg>
+            </button>
+          </div>
+          <div class="flex flex-col gap-1">
+            <h4 class="font-roboto text-[18px] leading-[28px] font-medium text-[#111827] m-0">Measurement tutorial</h4>
+            <p class="font-roboto text-[14px] text-[#4B5563] leading-[20px] m-0">Learn how to take accurate body measurements</p>
+          </div>
+        </div>
+
+        <!-- Numbered Steps List -->
+        <div class="flex flex-col gap-4 mt-2">
+          <div class="flex gap-3 items-start">
+            <span class="w-6 h-6 rounded-full bg-[#2563eb] text-white font-roboto text-[14px] font-semibold flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <div class="flex flex-col gap-1">
+              <h4 class="font-roboto text-[14px] leading-[24px] font-medium text-[#111827] m-0">Use a flexible measuring tape</h4>
+              <p class="font-roboto text-[14px] text-[#4B5563] leading-[20px] m-0">Keep the tape flat and comfortably snug, not tight.</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start">
+            <span class="w-6 h-6 rounded-full bg-[#2563eb] text-white font-roboto text-[14px] font-semibold flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <div class="flex flex-col gap-1">
+              <h4 class="font-roboto text-[14px] leading-[24px] font-medium text-[#111827] m-0">Stand naturally</h4>
+              <p class="font-roboto text-[14px] text-[#4B5563] leading-[20px] m-0">Stand upright, relax your body, and avoid holding your breath.</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start">
+            <span class="w-6 h-6 rounded-full bg-[#2563eb] text-white font-roboto text-[14px] font-semibold flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <div class="flex flex-col gap-1">
+              <h4 class="font-roboto text-[14px] leading-[24px] font-medium text-[#111827] m-0">Measure over light clothing</h4>
+              <p class="font-roboto text-[14px] text-[#4B5563] leading-[20px] m-0">For best results, measure over fitted clothing or undergarments.</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start">
+            <span class="w-6 h-6 rounded-full bg-[#2563eb] text-white font-roboto text-[14px] font-semibold flex items-center justify-center shrink-0 mt-0.5">4</span>
+            <div class="flex flex-col gap-1">
+              <h4 class="font-roboto text-[14px] leading-[24px] font-medium text-[#111827] m-0">Ask for help if needed</h4>
+              <p class="font-roboto text-[14px] text-[#4B5563] leading-[20px] m-0">For hard-to-reach areas, ask someone to assist you.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Column: Form -->
+    <main class="max-lg:order-2 lg:flex-1 lg:w-1/2">
+      <div class="bg-white rounded-[12px] p-[25px] shadow-[0_4px_6px_rgba(0,0,0,0.1),0_10px_15px_rgba(0,0,0,0.1)] border border-[#e5e7eb] box-border max-[480px]:p-4 animate-slide-up">
+        <form [formGroup]="measurementForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-6">
+          <!-- Selection Grid (Gender + Region + Unit) -->
+          <div class="flex flex-col gap-6">
+            <!-- Gender Selection -->
+            <div class="flex flex-col gap-2">
+              <label class="font-roboto text-[14px] font-medium text-[#111827] normal-case tracking-normal">Gender</label>
+              <div class="flex gap-4">
+                <div class="flex-1 h-[84px] border-2 border-[#E5E7EB] rounded-[8px] flex flex-col justify-center items-center gap-1.5 cursor-pointer transition-all duration-200 bg-white hover:border-[#9ca3af] [&.active]:border-[#2563eb] [&.active]:bg-[#dbeafe] group" [class.active]="selectedGender === 'male'" (click)="setGender('male')">
+                  <svg xmlns="http://w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#a3a1a1" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="transition-colors duration-200 group-[.active]:stroke-[#2563eb]">
+                    <circle cx="10" cy="14" r="3.75" />
+                    <line x1="12.65" y1="11.35" x2="17.25" y2="6.75" />
+                    <polyline points="14.25 6.75 17.25 6.75 17.25 9.75" />
+                  </svg>
+                  <span class="font-roboto text-[14px] font-medium text-[#374151] group-[.active]:text-[#2563eb]">Male</span>
+                </div>
+                <div class="flex-1 h-[84px] border-2 border-[#E5E7EB] rounded-[8px] flex flex-col justify-center items-center gap-1.5 cursor-pointer transition-all duration-200 bg-white hover:border-[#9ca3af] [&.active]:border-[#2563eb] [&.active]:bg-[#dbeafe] group" [class.active]="selectedGender === 'female'" (click)="setGender('female')">
+                  <svg xmlns="http://w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#a3a1a1" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="transition-colors duration-200 group-[.active]:stroke-[#2563eb]">
+                    <circle cx="12" cy="9.5" r="3.75" />
+                    <line x1="12" y1="13.25" x2="12" y2="19.25" />
+                    <line x1="9.5" y1="16.5" x2="14.5" y2="16.5" />
+                  </svg>
+                  <span class="font-roboto text-[14px] font-medium text-[#374151] group-[.active]:text-[#2563eb]">Female</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Measurement Unit Selection -->
+            <div class="flex flex-col gap-2">
+              <label class="font-roboto text-[14px] font-medium text-[#111827] normal-case tracking-normal">Measurement unit</label>
+              <div class="flex gap-3">
+                <div class="w-[90px] h-10 shrink-0 border-2 border-[#E5E7EB] rounded-[8px] flex justify-center items-center cursor-pointer transition-all duration-200 bg-white hover:border-[#9ca3af] [&.active]:border-[#155DFC] [&.active]:bg-[#155DFC] group" [class.active]="selectedUnit === 'cm'" (click)="setUnit('cm')">
+                  <span class="font-roboto text-[14px] font-medium text-[#374151] group-[.active]:text-white group-[.active]:font-semibold">CM</span>
+                </div>
+                <div class="w-[90px] h-10 shrink-0 border-2 border-[#E5E7EB] rounded-[8px] flex justify-center items-center cursor-pointer transition-all duration-200 bg-white hover:border-[#9ca3af] [&.active]:border-[#155DFC] [&.active]:bg-[#155DFC] group" [class.active]="selectedUnit === 'inch'" (click)="setUnit('inch')">
+                  <span class="font-roboto text-[14px] font-medium text-[#374151] group-[.active]:text-white group-[.active]:font-semibold">INCH</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Input Fields based on Body Region -->
+          <div class="grid grid-cols-2 gap-4 max-[480px]:grid-cols-1">
+            <!-- Length -->
+            <div class="flex flex-col">
+              <label for="length" class="font-roboto text-[14px] font-medium text-[#374151] m-0 mb-1.5 block leading-[17px]">Length</label>
+              <div class="flex relative items-center w-full">
+                <input type="number" id="length" formControlName="length" placeholder="0" class="w-full h-[42px] py-2.5 pr-10 pl-3.5 border border-[#d1d5db] rounded-[8px] font-roboto text-[14px] text-[#111827] bg-white transition-all duration-200 box-border focus:outline-none focus:border-[#3b82f6] focus:ring-4 focus:ring-[#dbeafe] disabled:bg-[#f3f4f6] disabled:border-[#d1d5db] disabled:text-[#9ca3af] disabled:cursor-not-allowed [&.input-error]:border-[#ef4444]" min="0" max="500"
+                  (input)="$any($event.target).value > 500 ? $any($event.target).value = 500 : null; $any($event.target).value < 0 ? $any($event.target).value = 0 : null"
+                  [class.input-error]="measurementForm.get('length')?.touched && measurementForm.get('length')?.invalid" />
+                <span class="absolute right-[14px] text-[#6B7280] text-[14px] font-normal lowercase pointer-events-none">{{ selectedUnit === 'cm' ? 'cm' : 'in' }}</span>
+              </div>
+              @if (measurementForm.get('length')?.touched && measurementForm.get('length')?.invalid) {
+              <span class="text-red-500 text-[14px] leading-[1.2] mt-0.5 block">
+                @if (measurementForm.get('length')?.errors?.['required']) {
+                  Length measurement is required.
+                } @else if (measurementForm.get('length')?.errors?.['min']) {
+                  Must be at least {{ measurementForm.get('length')?.errors?.['min']?.min }}.
+                } @else if (measurementForm.get('length')?.errors?.['max']) {
+                  Must be at most {{ measurementForm.get('length')?.errors?.['max']?.max }}.
+                } @else {
+                  Enter a valid measurement.
+                }
+              </span>
+              }
+            </div>
+
+            <!-- Bust -->
+            <div class="flex flex-col">
+              <label for="bust" class="font-roboto text-[14px] font-medium text-[#374151] m-0 mb-1.5 block leading-[17px]">{{ selectedGender === 'female' ? 'Bust' : 'Chest' }}</label>
+              <div class="flex relative items-center w-full">
+                <input type="number" id="bust" formControlName="bust" placeholder="0" class="w-full h-[42px] py-2.5 pr-10 pl-3.5 border border-[#d1d5db] rounded-[8px] font-roboto text-[14px] text-[#111827] bg-white transition-all duration-200 box-border focus:outline-none focus:border-[#3b82f6] focus:ring-4 focus:ring-[#dbeafe] disabled:bg-[#f3f4f6] disabled:border-[#d1d5db] disabled:text-[#9ca3af] disabled:cursor-not-allowed [&.input-error]:border-[#ef4444]" min="0" max="500"
+                  (input)="$any($event.target).value > 500 ? $any($event.target).value = 500 : null; $any($event.target).value < 0 ? $any($event.target).value = 0 : null"
+                  [class.input-error]="measurementForm.get('bust')?.touched && measurementForm.get('bust')?.invalid" />
+                <span class="absolute right-[14px] text-[#6B7280] text-[14px] font-normal lowercase pointer-events-none">{{ selectedUnit === 'cm' ? 'cm' : 'in' }}</span>
+              </div>
+              @if (measurementForm.get('bust')?.touched && measurementForm.get('bust')?.invalid) {
+                <span class="text-red-500 text-[14px] leading-[1.2] mt-0.5 block">
+                @if (measurementForm.get('bust')?.errors?.['required']) {
+                  {{ selectedGender === 'female' ? 'Bust' : 'Chest' }} measurement is required.
+                } @else if (measurementForm.get('bust')?.errors?.['min']) {
+                  Must be at least {{ measurementForm.get('bust')?.errors?.['min']?.min }}.
+                } @else if (measurementForm.get('bust')?.errors?.['max']) {
+                  Must be at most {{ measurementForm.get('bust')?.errors?.['max']?.max }}.
+                } @else {
+                  Enter a valid measurement.
+                }
+              </span>
+              }
+            </div>
+
+            <!-- Waist -->
+            <div class="flex flex-col">
+              <label for="waist" class="font-roboto text-[14px] font-medium text-[#374151] m-0 mb-1.5 block leading-[17px]">Waist</label>
+              <div class="flex relative items-center w-full">
+                <input type="number" id="waist" formControlName="waist" placeholder="0" class="w-full h-[42px] py-2.5 pr-10 pl-3.5 border border-[#d1d5db] rounded-[8px] font-roboto text-[14px] text-[#111827] bg-white transition-all duration-200 box-border focus:outline-none focus:border-[#3b82f6] focus:ring-4 focus:ring-[#dbeafe] disabled:bg-[#f3f4f6] disabled:border-[#d1d5db] disabled:text-[#9ca3af] disabled:cursor-not-allowed [&.input-error]:border-[#ef4444]" min="0" max="500"
+                  (input)="$any($event.target).value > 500 ? $any($event.target).value = 500 : null; $any($event.target).value < 0 ? $any($event.target).value = 0 : null"
+                  [class.input-error]="measurementForm.get('waist')?.touched && measurementForm.get('waist')?.invalid" />
+                <span class="absolute right-[14px] text-[#6B7280] text-[14px] font-normal lowercase pointer-events-none">{{ selectedUnit === 'cm' ? 'cm' : 'in' }}</span>
+              </div>
+              @if (measurementForm.get('waist')?.touched && measurementForm.get('waist')?.invalid) {
+              <span class="text-red-500 text-[14px] leading-[1.2] mt-0.5 block">
+                @if (measurementForm.get('waist')?.errors?.['required']) {
+                  Waist measurement is required.
+                } @else if (measurementForm.get('waist')?.errors?.['min']) {
+                  Must be at least {{ measurementForm.get('waist')?.errors?.['min']?.min }}.
+                } @else if (measurementForm.get('waist')?.errors?.['max']) {
+                  Must be at most {{ measurementForm.get('waist')?.errors?.['max']?.max }}.
+                } @else {
+                  Enter a valid measurement.
+                }
+              </span>
+              }
+            </div>
+
+            <!-- Hips -->
+            <div class="flex flex-col">
+              <label for="hips" class="font-roboto text-[14px] font-medium text-[#374151] m-0 mb-1.5 block leading-[17px]">Hips</label>
+              <div class="flex relative items-center w-full">
+                <input type="number" id="hips" formControlName="hips" placeholder="0" class="w-full h-[42px] py-2.5 pr-10 pl-3.5 border border-[#d1d5db] rounded-[8px] font-roboto text-[14px] text-[#111827] bg-white transition-all duration-200 box-border focus:outline-none focus:border-[#3b82f6] focus:ring-4 focus:ring-[#dbeafe] disabled:bg-[#f3f4f6] disabled:border-[#d1d5db] disabled:text-[#9ca3af] disabled:cursor-not-allowed [&.input-error]:border-[#ef4444]" min="0" max="500"
+                  (input)="$any($event.target).value > 500 ? $any($event.target).value = 500 : null; $any($event.target).value < 0 ? $any($event.target).value = 0 : null"
+                  [class.input-error]="measurementForm.get('hips')?.touched && measurementForm.get('hips')?.invalid" />
+                <span class="absolute right-[14px] text-[#6B7280] text-[14px] font-normal lowercase pointer-events-none">{{ selectedUnit === 'cm' ? 'cm' : 'in' }}</span>
+              </div>
+              @if (measurementForm.get('hips')?.touched && measurementForm.get('hips')?.invalid) {
+              <span class="text-red-500 text-[14px] leading-[1.2] mt-0.5 block">
+                @if (measurementForm.get('hips')?.errors?.['required']) {
+                  Hips measurement is required.
+                } @else if (measurementForm.get('hips')?.errors?.['min']) {
+                  Must be at least {{ measurementForm.get('hips')?.errors?.['min']?.min }}.
+                } @else if (measurementForm.get('hips')?.errors?.['max']) {
+                  Must be at most {{ measurementForm.get('hips')?.errors?.['max']?.max }}.
+                } @else {
+                  Enter a valid measurement.
+                }
+              </span>
+              }
+            </div>
+
+            <!-- Neck -->
+            <div class="flex flex-col">
+              <label for="neck" class="font-roboto text-[14px] font-medium text-[#374151] m-0 mb-1.5 block leading-[17px]">Neck</label>
+              <div class="flex relative items-center w-full">
+                <input type="number" id="neck" formControlName="neck" placeholder="0" class="w-full h-[42px] py-2.5 pr-10 pl-3.5 border border-[#d1d5db] rounded-[8px] font-roboto text-[14px] text-[#111827] bg-white transition-all duration-200 box-border focus:outline-none focus:border-[#3b82f6] focus:ring-4 focus:ring-[#dbeafe] disabled:bg-[#f3f4f6] disabled:border-[#d1d5db] disabled:text-[#9ca3af] disabled:cursor-not-allowed [&.input-error]:border-[#ef4444]" min="0" max="500"
+                  (input)="$any($event.target).value > 500 ? $any($event.target).value = 500 : null; $any($event.target).value < 0 ? $any($event.target).value = 0 : null"
+                  [class.input-error]="measurementForm.get('neck')?.touched && measurementForm.get('neck')?.invalid" />
+                <span class="absolute right-[14px] text-[#6B7280] text-[14px] font-normal lowercase pointer-events-none">{{ selectedUnit === 'cm' ? 'cm' : 'in' }}</span>
+              </div>
+              @if (measurementForm.get('neck')?.touched && measurementForm.get('neck')?.invalid) {
+              <span class="text-red-500 text-[14px] leading-[1.2] mt-0.5 block">
+                @if (measurementForm.get('neck')?.errors?.['required']) {
+                  Neck measurement is required.
+                } @else if (measurementForm.get('neck')?.errors?.['min']) {
+                  Must be at least {{ measurementForm.get('neck')?.errors?.['min']?.min }}.
+                } @else if (measurementForm.get('neck')?.errors?.['max']) {
+                  Must be at most {{ measurementForm.get('neck')?.errors?.['max']?.max }}.
+                } @else {
+                  Enter a valid measurement.
+                }
+              </span>
+              }
+            </div>
+          </div>
+
+          <!-- Success Notification -->
+          @if (saveSuccess) {
+          <div class="flex bg-[#dcfce7] border border-[#16a34a] rounded-xl p-4 mt-2 mb-2 gap-3 items-start animate-fade-in w-full box-border">
+            <div class="text-[#16a34a] shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  clip-rule="evenodd" />
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-roboto text-[14px] font-semibold text-[#111827] m-0 mb-0.5">Measurements saved successfully.</h4>
+              <p class="font-roboto text-[14px] text-[#4b5563] m-0">You can review or update them anytime from your profile.</p>
+            </div>
+          </div>
+          }
+
+          <!-- Submit Button -->
+          <button type="submit" class="w-full px-6 py-2.5 bg-[#2563eb] text-white border-none rounded-[8px] font-roboto text-[14px] font-medium cursor-pointer shadow-[0_4px_6px_rgba(0,0,0,0.1)] inline-flex items-center justify-center gap-2 transition-all duration-200 box-border mt-3 disabled:opacity-60 disabled:cursor-not-allowed hover:not(:disabled):bg-[#1d4ed8]" [disabled]="measurementForm.invalid">
+            <img src="assets/icons/Save.png" alt="Save" class="w-[14px] h-4 shrink-0 object-contain filter brightness-0 invert" />
+            <span>{{ isSaving ? 'Saving...' : 'Save measurements' }}</span>
+          </button>
+        </form>
+      </div>
+    </main>
+  </div>
+</div>

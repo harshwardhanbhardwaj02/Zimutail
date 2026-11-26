@@ -1,0 +1,169 @@
+<!-- Sign Up main layout -->
+<app-auth-layout>
+  <!-- View State 1: Registration Form -->
+  @if (viewState === 'form') {
+  <h2 class="text-center font-sans font-bold text-[24px] leading-tight text-slate-800 mb-2">Create your Zimutail profile</h2>
+  <p class="text-center font-sans text-[14px] leading-[24px] text-slate-600 mb-8 mx-auto">
+    Save your measurements once and use them to receive personalised size guidance<br class="hidden sm:block">
+    across participating brands.
+  </p>
+
+  <!-- Social SSO Buttons -->
+  <div class="flex flex-col gap-3 mb-6">
+    <button type="button" (click)="signUpWithGoogle()" class="w-full h-[42px] bg-white border-2 border-slate-200 rounded-[8px] flex items-center justify-center gap-3 cursor-pointer transition-all hover:bg-slate-50 hover:border-slate-300 active:translate-y-[1px] font-sans font-medium text-sm text-slate-700 shadow-sm">
+      <img src="assets/icons/googleicon.png" alt="Google" class="w-4 h-4 object-contain" />
+      <span>Continue with Google</span>
+    </button>
+    <button type="button" class="w-full h-[42px] bg-white border-2 border-slate-200 rounded-[8px] flex items-center justify-center gap-3 cursor-pointer transition-all hover:bg-slate-50 active:translate-y-[1px] disabled:opacity-60 disabled:grayscale disabled:bg-slate-100 disabled:cursor-not-allowed font-sans font-medium text-sm text-slate-700" disabled>
+      <img src="assets/icons/facebookicon.png" alt="Facebook" class="w-4 h-4 object-contain" />
+      <span>Continue with Facebook</span>
+    </button>
+  </div>
+
+  <div class="relative w-full h-5 flex items-center justify-center mb-6">
+    <div class="absolute left-0 right-0 top-1/2 h-px bg-slate-200 z-0"></div>
+    <span class="relative bg-white px-4 font-sans font-normal text-sm text-slate-500 z-10 text-center">Or continue with email</span>
+  </div>
+
+  <!-- Main signup Reactive form -->
+  <form [formGroup]="signupForm" (ngSubmit)="onSignupSubmit()" class="flex flex-col gap-4 mb-6">
+    @if (signupError) {
+    <div class="bg-red-50 border border-red-300 text-red-600 px-3.5 py-2.5 rounded-sm text-sm mb-1 font-sans text-left animate-fade-in">
+      {{ signupError }}
+    </div>
+    }
+
+    <div class="flex flex-col sm:flex-row gap-4 w-full">
+      <!-- First Name -->
+      <div class="flex flex-col gap-2 flex-1">
+        <label class="font-sans font-medium text-sm text-slate-700 m-0 text-left" for="firstName">First Name</label>
+        <input type="text" id="firstName" formControlName="firstName" placeholder="Enter your first name"
+          (keydown)="allowOnlyLetters($event)" (input)="onNameInput('firstName', $event)"
+          class="w-full h-[42px] bg-white border border-slate-300 rounded-[8px] px-4 font-sans text-sm text-slate-800 placeholder-slate-400 transition-all focus:border-blue-600 focus:outline-none focus:ring-[3px] focus:ring-blue-600/15"
+          [class.!border-red-500]="signupForm.get('firstName')?.touched && signupForm.get('firstName')?.invalid"
+          [class.!ring-red-500]="signupForm.get('firstName')?.touched && signupForm.get('firstName')?.invalid"
+          [class.!ring-1]="signupForm.get('firstName')?.touched && signupForm.get('firstName')?.invalid" />
+        @if (signupForm.get('firstName')?.touched && signupForm.get('firstName')?.invalid) {
+        <span class="text-red-500 font-sans text-sm mt-1 block text-left">
+          @if (signupForm.get('firstName')?.errors?.['required']) { First name is required. }
+          @else if (signupForm.get('firstName')?.errors?.['minlength']) { First name must be at least 3 characters. }
+          @else if (signupForm.get('firstName')?.errors?.['pattern']) { First name must contain only letters. }
+        </span>
+        }
+      </div>
+
+      <!-- Last Name -->
+      <div class="flex flex-col gap-2 flex-1">
+        <label class="font-sans font-medium text-sm text-slate-700 m-0 text-left" for="lastName">Last Name</label>
+        <input type="text" id="lastName" formControlName="lastName" placeholder="Enter your last name"
+          (keydown)="allowOnlyLetters($event)" (input)="onNameInput('lastName', $event)"
+          class="w-full h-[42px] bg-white border border-slate-300 rounded-[8px] px-4 font-sans text-sm text-slate-800 placeholder-slate-400 transition-all focus:border-blue-600 focus:outline-none focus:ring-[3px] focus:ring-blue-600/15"
+          [class.!border-red-500]="signupForm.get('lastName')?.touched && signupForm.get('lastName')?.invalid"
+          [class.!ring-red-500]="signupForm.get('lastName')?.touched && signupForm.get('lastName')?.invalid"
+          [class.!ring-1]="signupForm.get('lastName')?.touched && signupForm.get('lastName')?.invalid" />
+        @if (signupForm.get('lastName')?.touched && signupForm.get('lastName')?.invalid) {
+        <span class="text-red-500 font-sans text-sm mt-1 block text-left">
+          @if (signupForm.get('lastName')?.errors?.['required']) { Last name is required. }
+          @else if (signupForm.get('lastName')?.errors?.['minlength']) { Last name must be at least 3 characters. }
+          @else if (signupForm.get('lastName')?.errors?.['pattern']) { Last name must contain only letters. }
+        </span>
+        }
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label class="font-sans font-medium text-sm text-slate-700 m-0 text-left" for="email">Email Address</label>
+      <input type="email" id="email" formControlName="email" placeholder="Enter your email" class="w-full h-[42px] bg-white border border-slate-300 rounded-[8px] px-4 font-sans text-sm text-slate-800 placeholder-slate-400 transition-all focus:border-blue-600 focus:outline-none focus:ring-[3px] focus:ring-blue-600/15"
+        [class.!border-red-500]="signupForm.get('email')?.touched && signupForm.get('email')?.invalid"
+        [class.!ring-red-500]="signupForm.get('email')?.touched && signupForm.get('email')?.invalid"
+        [class.!ring-1]="signupForm.get('email')?.touched && signupForm.get('email')?.invalid" />
+      @if (signupForm.get('email')?.touched && signupForm.get('email')?.invalid) {
+      <span class="text-red-500 font-sans text-sm mt-1 block text-left">
+        @if (signupForm.get('email')?.errors?.['required']) { Email is required. }
+        @else { Please enter a valid email address. }
+      </span>
+      }
+    </div>
+
+    <!-- Password -->
+    <div class="flex flex-col gap-2">
+      <label class="font-sans font-medium text-sm text-slate-700 m-0 text-left" for="password">Password</label>
+      <app-password-input [control]="signupForm.get('password')" id="password" placeholder="Create a password"></app-password-input>
+      @if (signupForm.get('password')?.touched && signupForm.get('password')?.invalid) {
+      <span class="text-red-500 font-sans text-sm mt-1 block text-left">
+        @if (signupForm.get('password')?.errors?.['required']) { Password is required. }
+        @else { Password must be 8-18 characters, including one uppercase letter, one lowercase letter, one number,
+        and one special character, with no spaces. }
+      </span>
+      }
+    </div>
+
+    <!-- Confirm Password -->
+    <div class="flex flex-col gap-2">
+      <label class="font-sans font-medium text-sm text-slate-700 m-0 text-left" for="confirmPassword">Confirm Password</label>
+      <app-password-input [control]="signupForm.get('confirmPassword')" id="confirmPassword" placeholder="Confirm your password"
+        [hasExternalError]="!!(signupForm.get('confirmPassword')?.touched && signupForm.errors?.['passwordMismatch'])">
+      </app-password-input>
+      @if (signupForm.get('confirmPassword')?.touched && (signupForm.get('confirmPassword')?.invalid ||
+      signupForm.errors?.['passwordMismatch'])) {
+      <span class="text-red-500 font-sans text-sm mt-1 block text-left">
+        @if (signupForm.get('confirmPassword')?.errors?.['required']) { Confirm password is required. }
+        @else if (signupForm.errors?.['passwordMismatch']) { Passwords do not match. }
+      </span>
+      }
+    </div>
+
+    <!-- Terms Checkbox -->
+    <div class="flex flex-col items-start gap-1 mb-2">
+      <label class="flex items-center gap-2 cursor-pointer select-none">
+        <input type="checkbox" formControlName="agreeTerms" class="w-4 h-4 bg-white border border-slate-300 rounded cursor-pointer" />
+        <span class="font-sans font-normal text-sm text-slate-600">
+          By creating an account, you agree to the <a href="#" class="font-sans font-normal text-sm text-blue-600 no-underline hover:underline">Terms of Service</a> and acknowledge the <a routerLink="/privacy-policy" class="font-sans font-normal text-sm text-blue-600 no-underline hover:underline">Privacy Policy</a>.
+        </span>
+      </label>
+      @if (signupForm.get('agreeTerms')?.touched && signupForm.get('agreeTerms')?.invalid) {
+      <span class="text-red-500 font-sans text-sm mt-1 block text-left">You must agree to the Terms and Conditions.</span>
+      }
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="w-full h-[42px] bg-blue-600 text-white rounded-[8px] font-sans font-semibold text-sm text-center flex items-center justify-center cursor-pointer transition-all hover:bg-blue-700 active:translate-y-px disabled:bg-blue-300 disabled:cursor-not-allowed shadow-md hover:shadow-lg disabled:shadow-none" [disabled]="isLoading || signupForm.invalid">
+      {{ isLoading ? 'Creating account...' : 'Create account' }}
+    </button>
+  </form>
+
+  <p class="font-sans font-normal text-[14px] text-slate-600 text-center mt-6">
+    Already have an account? <a routerLink="/login" class="text-blue-600 hover:text-blue-700 font-medium no-underline hover:underline transition-colors">Sign in</a>
+  </p>
+  }
+
+  <!-- View State 2: Success Card Overlay -->
+  @if (viewState === 'success') {
+  <div id="signupSuccessCard" class="flex flex-col items-center justify-center w-full min-h-[440px] box-border">
+    <!-- Registration Success View -->
+    <div class="text-center animate-fade-in w-full max-w-[420px] mx-auto py-6">
+      <div class="w-16 h-16 text-emerald-500 mx-auto mb-4">
+        <svg viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd"
+            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+            clip-rule="evenodd" />
+        </svg>
+      </div>
+      <h2 class="text-center font-sans font-bold text-2xl sm:text-[30px] leading-tight text-slate-800 mb-2">Account created successfully!</h2>
+      
+      @if (!verificationSuccess) {
+        <p class="text-center font-sans text-sm leading-normal text-slate-600 mb-8">Please verify your email to continue.</p>
+        <button type="button" class="w-full h-[42px] bg-blue-600 text-white shadow-md rounded-[8px] font-sans font-semibold text-sm text-center flex items-center justify-center cursor-pointer transition-all hover:bg-blue-700 hover:shadow-lg active:translate-y-px mt-4" (click)="openVerificationModal(registeredEmail)">
+          Verify email now
+        </button>
+      } @else {
+        <p class="text-center font-sans text-sm leading-normal text-slate-600 mb-6">Your email has been successfully verified! You can now sign in to your account.</p>
+        <button type="button" class="w-full h-[42px] bg-blue-600 text-white shadow-md rounded-[8px] font-sans font-semibold text-sm text-center flex items-center justify-center cursor-pointer transition-all hover:bg-blue-700 hover:shadow-lg active:translate-y-px mt-4" (click)="goToLogin()">
+          Go to sign in
+        </button>
+      }
+    </div>
+  </div>
+  }
+</app-auth-layout>
+

@@ -1,0 +1,61 @@
+<div class="w-full flex items-center justify-between py-2 sm:py-3 gap-2 font-roboto">
+  <!-- Back Button (Figma #541:5194 - Disabled on Step 1) -->
+  <div>
+    <app-seller-button
+      variant="outline"
+      size="md"
+      icon="arrow-left"
+      customClass="text-[13px] sm:text-[14px] px-3 sm:px-4"
+      [disabled]="isFirstStep"
+      (btnClick)="back.emit()"
+    >
+      Back
+    </app-seller-button>
+  </div>
+
+  <!-- Center Step Counter (Figma #541:5204: 14px text-gray-500) -->
+  <div class="text-[12px] sm:text-[14px] text-[#4A5565] font-normal select-none shrink-0 text-center">
+    Step {{ currentStep }} of {{ totalSteps }}
+  </div>
+
+  <!-- Right Actions: Save Draft (optional) & Primary (Continue / Publish) -->
+  <div class="flex items-center gap-2 sm:gap-3">
+    <!-- Save Draft Button (Optional, hidden by default to match Figma) -->
+    @if (showSaveDraft) {
+      <app-seller-button
+        variant="outline"
+        size="md"
+        customClass="text-[13px] sm:text-[14px] px-3 sm:px-4"
+        (btnClick)="saveDraft.emit()"
+      >
+        Save draft
+      </app-seller-button>
+    }
+
+    <!-- Primary Action: Next (Step 1-3) or Publish (Step 4) (Figma #541:4735 - Dark slate #111827) -->
+    @if (!isLastStep) {
+      <app-seller-button
+        variant="inverse"
+        size="md"
+        icon="arrow-right"
+        iconPosition="right"
+        customClass="text-[13px] sm:text-[14px] px-3.5 sm:px-4"
+        [disabled]="!canContinue"
+        (btnClick)="onPrimaryAction()"
+      >
+        {{ continueLabel }}
+      </app-seller-button>
+    } @else {
+      <app-seller-button
+        variant="success"
+        size="md"
+        icon="check-circle"
+        customClass="text-[12px] sm:text-[14px] px-2.5 sm:px-4 whitespace-nowrap"
+        [disabled]="!canContinue"
+        (btnClick)="onPrimaryAction()"
+      >
+        Publish guide
+      </app-seller-button>
+    }
+  </div>
+</div>

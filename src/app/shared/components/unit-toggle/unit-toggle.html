@@ -1,0 +1,12 @@
+<div class="flex gap-3">
+  <div class="w-[90px] h-[42px] flex-none border-2 border-solid rounded-[8px] flex justify-center items-center cursor-pointer transition-all duration-200"
+    [ngClass]="selectedUnit.toLowerCase() === 'cm' ? 'border-blue-600 bg-blue-600 text-white font-semibold' : 'border-gray-200 bg-white text-gray-700 hover:border-gray-400 font-medium'"
+    (click)="setUnit('cm')">
+    <span class="font-sans text-base">CM</span>
+  </div>
+  <div class="w-[90px] h-[42px] flex-none border-2 border-solid rounded-[8px] flex justify-center items-center cursor-pointer transition-all duration-200"
+    [ngClass]="selectedUnit.toLowerCase() === 'inch' ? 'border-blue-600 bg-blue-600 text-white font-semibold' : 'border-gray-200 bg-white text-gray-700 hover:border-gray-400 font-medium'"
+    (click)="setUnit('inch')">
+    <span class="font-sans text-base">INCH</span>
+  </div>
+</div>

@@ -1,0 +1,329 @@
+<div class="bg-white min-h-[calc(100vh-120px)] pt-[120px]">
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-r from-[#6366f1] to-[#7e22ce] text-white py-16 px-4 text-center">
+    <div class="w-full max-w-[1440px] mx-auto px-4 md:px-8">
+      <div class="max-w-[1000px] mx-auto">
+        <h1 class="text-[60px] text-white mb-2 max-md:text-[36px] max-[480px]:text-[28px] font-bold">Privacy Policy</h1>
+        <h2 class="text-[30px] mt-4 text-white/90 font-medium max-[480px]:text-[24px]">Your data. Your measurements. Your choices.</h2>
+        <p class="text-[16px] md:text-[20px] leading-[1.6] opacity-85 max-w-[800px] mx-auto mt-6">
+          Learn how Zimutail collects, uses, protects, and shares information while helping you find the right fit
+          across participating sellers.
+        </p>
+        <div class="inline-flex items-center justify-center gap-4 text-[14px] uppercase tracking-[0.05em] opacity-70 mt-8">
+          <span>Effective Date: [TO BE CONFIRMED]</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Layout -->
+  <div class="w-full max-w-[1440px] mx-auto px-4 md:px-8 flex flex-col pt-8 pb-16 gap-12 lg:flex-row lg:gap-8 lg:pt-12">
+
+    <!-- Desktop Sidebar Navigation -->
+    <aside class="hidden lg:block flex-[0_0_220px]">
+      <div class="sticky top-[160px]">
+        <h3 class="text-[14px] uppercase tracking-[0.05em] text-gray-500 mb-6 font-semibold">On this page</h3>
+        <nav class="flex flex-col gap-3 border-l-2 border-gray-200 pl-4">
+          <a href="#commitment" (click)="scrollToSection($event, 'commitment')" class="text-[14px] text-gray-600 no-underline transition-colors duration-200 py-2 leading-[1.4] hover:text-[#6366f1] hover:font-medium [&.active]:text-[#6366f1] [&.active]:font-medium">Our Commitment</a>
+          <a href="#information-collected" (click)="scrollToSection($event, 'information-collected')" class="text-[14px] text-gray-600 no-underline transition-colors duration-200 py-2 leading-[1.4] hover:text-[#6366f1] hover:font-medium [&.active]:text-[#6366f1] [&.active]:font-medium">1. Information we collect</a>
+          <a href="#how-we-use" (click)="scrollToSection($event, 'how-we-use')" class="text-[14px] text-gray-600 no-underline transition-colors duration-200 py-2 leading-[1.4] hover:text-[#6366f1] hover:font-medium [&.active]:text-[#6366f1] [&.active]:font-medium">2. How we use information</a>
+          <a href="#ai-measurements" (click)="scrollToSection($event, 'ai-measurements')" class="text-[14px] text-gray-600 no-underline transition-colors duration-200 py-2 leading-[1.4] hover:text-[#6366f1] hover:font-medium [&.active]:text-[#6366f1] [&.active]:font-medium">3. AI & Measurements</a>
+          <a href="#profiles-cookies" (click)="scrollToSection($event, 'profiles-cookies')" class="text-[14px] text-gray-600 no-underline transition-colors duration-200 py-2 leading-[1.4] hover:text-[#6366f1] hover:font-medium [&.active]:text-[#6366f1] [&.active]:font-medium">4. Profiles & Sharing</a>
+          <a href="#security-rights" (click)="scrollToSection($event, 'security-rights')" class="text-[14px] text-gray-600 no-underline transition-colors duration-200 py-2 leading-[1.4] hover:text-[#6366f1] hover:font-medium [&.active]:text-[#6366f1] [&.active]:font-medium">5. Security & your rights</a>
+          <a href="#compliance-contact" (click)="scrollToSection($event, 'compliance-contact')" class="text-[14px] text-gray-600 no-underline transition-colors duration-200 py-2 leading-[1.4] hover:text-[#6366f1] hover:font-medium [&.active]:text-[#6366f1] [&.active]:font-medium">6. Compliance & contact</a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Policy Content -->
+    <main class="flex-1 w-full [&_p]:text-gray-700 [&_p]:leading-[1.7] [&_p]:mb-4 [&_p]:text-justify md:[&_p]:text-left">
+
+      <!-- Mobile In-page Navigation -->
+      <div class="block lg:hidden bg-gray-50 p-6 rounded-xl mb-12 border border-gray-200">
+        <h3 class="text-[14px] uppercase tracking-[0.05em] text-gray-500 mb-4 font-semibold">On this page</h3>
+        <nav class="flex flex-wrap gap-4">
+          <a href="#commitment" (click)="scrollToSection($event, 'commitment')" class="text-[14px] text-[#6366f1] no-underline font-medium bg-white py-1.5 px-3 rounded-full border border-gray-200">Intro</a>
+          <a href="#information-collected" (click)="scrollToSection($event, 'information-collected')" class="text-[14px] text-[#6366f1] no-underline font-medium bg-white py-1.5 px-3 rounded-full border border-gray-200">1. Information</a>
+          <a href="#how-we-use" (click)="scrollToSection($event, 'how-we-use')" class="text-[14px] text-[#6366f1] no-underline font-medium bg-white py-1.5 px-3 rounded-full border border-gray-200">2. Usage</a>
+          <a href="#ai-measurements" (click)="scrollToSection($event, 'ai-measurements')" class="text-[14px] text-[#6366f1] no-underline font-medium bg-white py-1.5 px-3 rounded-full border border-gray-200">3. AI & Data</a>
+          <a href="#profiles-cookies" (click)="scrollToSection($event, 'profiles-cookies')" class="text-[14px] text-[#6366f1] no-underline font-medium bg-white py-1.5 px-3 rounded-full border border-gray-200">4. Sharing</a>
+          <a href="#security-rights" (click)="scrollToSection($event, 'security-rights')" class="text-[14px] text-[#6366f1] no-underline font-medium bg-white py-1.5 px-3 rounded-full border border-gray-200">5. Security</a>
+          <a href="#compliance-contact" (click)="scrollToSection($event, 'compliance-contact')" class="text-[14px] text-[#6366f1] no-underline font-medium bg-white py-1.5 px-3 rounded-full border border-gray-200">6. Compliance</a>
+        </nav>
+      </div>
+
+      <section id="commitment" class="pt-0 border-b border-gray-200 scroll-mt-[160px] pb-6 sm:pb-8">
+        <p class="text-[18px] md:text-[24px] text-gray-900 leading-[1.5] mb-6 font-medium text-justify md:text-left">
+          Zimutail is an AI-powered clothing measurement platform that helps people understand their fit and receive
+          more relevant size recommendations across participating sellers.
+        </p>
+        <p>
+          We collect information to create and secure accounts, produce measurement insights, improve recommendation
+          accuracy, support seller integrations, and provide a dependable service.
+        </p>
+        <p>
+          This Privacy Policy explains what we collect, why we collect it, how we use it, when we share it, how long we
+          retain it, and the choices available to you.
+        </p>
+      </section>
+
+      <section id="information-collected" class="pt-6 sm:pt-8 border-b border-gray-200 scroll-mt-[160px] pb-6 sm:pb-8">
+        <div class="flex items-baseline gap-3 mb-4">
+          <span class="text-[36px] text-[#6366f1] font-bold after:content-['.']">1</span>
+          <h2 class="text-[36px] text-gray-900 m-0 max-[480px]:text-[28px] font-bold">Information we collect</h2>
+        </div>
+        <p class="text-[20px] text-gray-600 leading-[1.6] mb-8">We collect information that you provide to us, as well as data from your scans,
+          devices, and usage of the Zimutail platform.</p>
+
+        <div class="mb-8 [&>h3]:text-[24px] [&>h3]:text-gray-900 [&>h3]:font-bold">
+          <h3>Information you provide to us</h3>
+
+          <div class="mb-6">
+            <h4 class="text-[20px] text-gray-900 mb-2 font-bold">Account information</h4>
+            <p>When you create or use a Zimutail account, we may collect your name, email address, phone number, login
+              credentials, and account recovery details. If you use a third-party provider to sign in, we collect social
+              login identifiers. We also store your account settings, authentication records, and communication
+              preferences.</p>
+          </div>
+
+          <div class="mb-6">
+            <h4 class="text-[20px] text-gray-900 mb-2 font-bold">Profile information</h4>
+            <p>To personalize the service, you may provide your gender, date of birth, relationship labels, clothing
+              preferences, fit preferences, and style information. You can also provide optional details like language
+              and location.</p>
+          </div>
+
+          <div class="mb-6">
+            <h4 class="text-[20px] text-gray-900 mb-2 font-bold">Measurement information</h4>
+            <p>You may enter or confirm measurements and sizing information, including height, weight, chest, waist,
+              hips, inseam, foot length, garment measurements, and size selections. You decide which optional
+              information to provide and may update it through your account.</p>
+          </div>
+        </div>
+
+        <div class="mt-8 [&>h3]:text-[24px] [&>h3]:text-gray-900 [&>h3]:font-bold">
+          <h3>Scan, device, and usage information</h3>
+
+          <div class="p-4 sm:p-8 rounded-2xl bg-[#dbeafe] border border-[#3b82f6] mb-6 mt-6">
+            <h4 class="text-[24px] mb-4 text-[#6366f1] font-bold">AI scan data</h4>
+            <p class="mb-0">Image uploads are voluntary. Images are processed solely to extract measurement information and are
+              <strong>deleted after processing</strong>. Measurements are retained only after you review and confirm
+              them.</p>
+          </div>
+
+          <div class="mb-6 mt-8">
+            <h4 class="text-[20px] text-gray-900 mb-2 font-bold">Device information</h4>
+            <p>When you access Zimutail, we may automatically receive browser type, device type, operating system, IP
+              address, approximate location derived from IP address, language settings, and technical identifiers needed
+              to operate and secure the service.</p>
+          </div>
+
+          <div class="mb-6">
+            <h4 class="text-[20px] text-gray-900 mb-2 font-bold">Usage information</h4>
+            <p>We may collect information about how you interact with the platform, including pages and features viewed,
+              measurement confirmations, recommendation activity, seller interactions, referrals, consent choices,
+              recommendations viewed, edits, product engagement, revocations, and preference changes. We use this
+              information in aggregate or linked to your account as described in this Policy.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="how-we-use" class="pt-6 sm:pt-8 border-b border-gray-200 scroll-mt-[160px] pb-6 sm:pb-8">
+        <div class="flex items-baseline gap-3 mb-4">
+          <span class="text-[36px] text-[#6366f1] font-bold after:content-['.']">2</span>
+          <h2 class="text-[36px] text-gray-900 m-0 max-[480px]:text-[28px] font-bold">How information is used</h2>
+        </div>
+        <p class="text-[20px] text-gray-600 leading-[1.6] mb-8">We use information for clear, limited, and legitimate purposes.</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-6">
+          <div class="bg-gray-50 border border-gray-200 p-6 rounded-xl transition-shadow duration-200 hover:shadow-sm">
+            <h4 class="text-[20px] text-gray-900 mb-2 font-bold">Accounts</h4>
+            <p class="text-[14px] mb-0">Create accounts, authenticate users, recover access, and maintain account settings.</p>
+          </div>
+          <div class="bg-gray-50 border border-gray-200 p-6 rounded-xl transition-shadow duration-200 hover:shadow-sm">
+            <h4 class="text-[20px] text-gray-900 mb-2 font-bold">Recommendations</h4>
+            <p class="text-[14px] mb-0">Generate size recommendations, improve fitting accuracy, and reduce avoidable returns.</p>
+          </div>
+          <div class="bg-gray-50 border border-gray-200 p-6 rounded-xl transition-shadow duration-200 hover:shadow-sm">
+            <h4 class="text-[20px] text-gray-900 mb-2 font-bold">Integrations</h4>
+            <p class="text-[14px] mb-0">Support participating seller integrations when you provide the required consent.</p>
+          </div>
+          <div class="bg-gray-50 border border-gray-200 p-6 rounded-xl transition-shadow duration-200 hover:shadow-sm">
+            <h4 class="text-[20px] text-gray-900 mb-2 font-bold">Support</h4>
+            <p class="text-[14px] mb-0">Respond to questions, troubleshoot issues, and provide customer support.</p>
+          </div>
+          <div class="bg-gray-50 border border-gray-200 p-6 rounded-xl transition-shadow duration-200 hover:shadow-sm">
+            <h4 class="text-[20px] text-gray-900 mb-2 font-bold">Safety</h4>
+            <p class="text-[14px] mb-0">Prevent fraud, detect abuse, protect the platform, and maintain service security.</p>
+          </div>
+          <div class="bg-gray-50 border border-gray-200 p-6 rounded-xl transition-shadow duration-200 hover:shadow-sm">
+            <h4 class="text-[20px] text-gray-900 mb-2 font-bold">Compliance</h4>
+            <p class="text-[14px] mb-0">Meet legal obligations, enforce our policies, and respond to lawful requests.</p>
+          </div>
+        </div>
+
+        <p class="mt-6 text-gray-500">We also use information to monitor and improve platform performance, reliability,
+          accessibility, and user experience.</p>
+      </section>
+
+      <section id="ai-measurements" class="pt-6 sm:pt-8 border-b border-gray-200 scroll-mt-[160px] pb-6 sm:pb-8">
+        <div class="flex items-baseline gap-3 mb-4">
+          <span class="text-[36px] text-[#6366f1] font-bold after:content-['.']">3</span>
+          <h2 class="text-[36px] text-gray-900 m-0 max-[480px]:text-[28px] font-bold">AI, Measurements & Cross-Seller Use</h2>
+        </div>
+        <p class="text-[20px] text-gray-600 leading-[1.6] mb-8">Important information about how our core technology works and how your data is handled.
+        </p>
+
+        <div class="bg-white border border-gray-200 shadow-sm p-4 sm:p-8 rounded-2xl mb-6 mt-6">
+          <h4 class="text-[24px] mb-4 text-[#6366f1] font-bold">Measurement data</h4>
+          <p class="mb-0">Measurement data supports recommendations, fitting accuracy, return reduction, and approved enterprise
+            workflows. Zimutail <strong>NEVER sells measurement data</strong> to third parties.</p>
+        </div>
+
+        <div class="bg-white border border-gray-200 shadow-sm p-4 sm:p-8 rounded-2xl mb-6">
+          <h4 class="text-[24px] mb-4 text-[#6366f1] font-bold">AI processing disclosure</h4>
+          <ul class="list-none p-0 [&>li]:relative [&>li]:pl-6 [&>li]:mb-3 [&>li]:text-gray-700 [&>li]:leading-[1.6] [&>li]:before:content-['•'] [&>li]:before:absolute [&>li]:before:left-2 [&>li]:before:text-[#6366f1] [&>li]:before:text-[1.2em]">
+            <li>Our technology extracts measurement information from eligible images and account inputs.</li>
+            <li>Recommendations may include confidence scores and are not guaranteed to be correct.</li>
+            <li>You can manually review, edit, and confirm measurements before they are saved.</li>
+            <li>AI outputs are not used to make legal, financial, employment, housing, healthcare, or similarly
+              significant decisions.</li>
+          </ul>
+        </div>
+
+        <div class="bg-[#6366f1] text-white p-4 sm:p-8 rounded-2xl">
+          <h4 class="text-[24px] mb-4 text-white font-bold">Cross-seller recognition</h4>
+          <p class="!text-white opacity-90 mb-0">
+            Zimutail may recognize a customer across participating sellers to provide a consistent experience.
+            Measurements are <strong class="text-white">NEVER transferred to a seller without your explicit consent</strong>. Consent is
+            requested through a clear in-product prompt or approved seller flow. You may revoke consent through account
+            settings or by contacting us. Revocation stops future sharing and does not undo sharing that already
+            occurred lawfully.
+          </p>
+        </div>
+      </section>
+
+      <section id="profiles-cookies" class="pt-6 sm:pt-8 border-b border-gray-200 scroll-mt-[160px] pb-6 sm:pb-8">
+        <div class="flex items-baseline gap-3 mb-4">
+          <span class="text-[36px] text-[#6366f1] font-bold after:content-['.']">4</span>
+          <h2 class="text-[36px] text-gray-900 m-0 max-[480px]:text-[28px] font-bold">Profiles, Cookies & Sharing</h2>
+        </div>
+        <p class="text-[20px] text-gray-600 leading-[1.6] mb-8">The controls and relationships that support the Zimutail service.</p>
+
+        <div class="mt-6 [&>h3]:text-[24px] [&>h3]:text-gray-900 [&>h3]:font-bold">
+          <h3>Multi-member profiles</h3>
+          <p>You may manage measurements for family members such as a child, spouse, or parent. You are responsible for
+            having authority or permission to provide and manage another person's information. Do not add another
+            person's information if you are not authorized to do so.</p>
+        </div>
+
+        <div class="mt-8 [&>h3]:text-[24px] [&>h3]:text-gray-900 [&>h3]:font-bold">
+          <h3>Cookies and tracking</h3>
+          <p>You can manage non-essential cookies through available settings. Blocking some technologies may affect
+            functionality.</p>
+          <ul class="list-none p-0 mt-4 [&>li]:relative [&>li]:pl-6 [&>li]:mb-3 [&>li]:text-gray-700 [&>li]:leading-[1.6] [&>li]:before:content-['•'] [&>li]:before:absolute [&>li]:before:left-2 [&>li]:before:text-[#6366f1] [&>li]:before:text-[1.2em]">
+            <li><strong>Essential:</strong> authentication, security, sessions, and core functions.</li>
+            <li><strong>Functional:</strong> preferences, language, and remembered choices.</li>
+            <li><strong>Analytics:</strong> traffic analysis, diagnostics, and performance monitoring.</li>
+            <li><strong>Cross-domain recognition:</strong> identification across participating sellers where enabled and
+              consented.</li>
+          </ul>
+        </div>
+
+        <div class="mt-8 [&>h3]:text-[24px] [&>h3]:text-gray-900 [&>h3]:font-bold">
+          <h3>Data sharing</h3>
+          <ul class="list-none p-0 [&>li]:relative [&>li]:pl-6 [&>li]:mb-3 [&>li]:text-gray-700 [&>li]:leading-[1.6] [&>li]:before:content-['•'] [&>li]:before:absolute [&>li]:before:left-2 [&>li]:before:text-[#6366f1] [&>li]:before:text-[1.2em]">
+            <li><strong>Sellers:</strong> only when you provide explicit consent.</li>
+            <li><strong>Service providers:</strong> infrastructure providers such as AWS, email and SMS providers,
+              analytics vendors, and support tools acting under contractual safeguards.</li>
+            <li><strong>Legal authorities:</strong> when required by law, valid legal process, or to protect rights and
+              safety.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="security-rights" class="pt-6 sm:pt-8 border-b border-gray-200 scroll-mt-[160px] pb-6 sm:pb-8">
+        <div class="flex items-baseline gap-3 mb-4">
+          <span class="text-[36px] text-[#6366f1] font-bold after:content-['.']">5</span>
+          <h2 class="text-[36px] text-gray-900 m-0 max-[480px]:text-[28px] font-bold">Security, retention & your rights</h2>
+        </div>
+        <p class="text-[20px] text-gray-600 leading-[1.6] mb-8">We apply technical and organizational safeguards while keeping data only as needed.</p>
+
+        <div class="mt-6 [&>h3]:text-[24px] [&>h3]:text-gray-900 [&>h3]:font-bold">
+          <h3>Data security</h3>
+          <p>Safeguards include TLS 1.3 encryption in transit, AES-256 encryption at rest, role-based access controls,
+            least privilege principles, audit logging, intrusion detection, and incident response procedures. No method
+            of transmission or storage is completely secure, so we continuously review and improve our controls.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 mt-8">
+          <div>
+            <h3 class="text-[24px] text-gray-900 mb-6">Data retention</h3>
+            <ul class="list-none p-0 [&>li]:relative [&>li]:pl-6 [&>li]:mb-3 [&>li]:text-gray-700 [&>li]:leading-[1.6] [&>li]:before:content-['•'] [&>li]:before:absolute [&>li]:before:left-2 [&>li]:before:text-[#6366f1] [&>li]:before:text-[1.2em]">
+              <li><strong>Measurements:</strong> up to 7 years</li>
+              <li><strong>Audit logs:</strong> 3 years</li>
+              <li><strong>Sessions:</strong> until expiry</li>
+              <li><strong>AI scan images:</strong> deleted after processing</li>
+              <li><strong>Consents:</strong> maintained as needed for compliance</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-[24px] text-gray-900 mb-6">Your rights</h3>
+            <ul class="list-none p-0 [&>li]:relative [&>li]:pl-6 [&>li]:mb-3 [&>li]:text-gray-700 [&>li]:leading-[1.6] [&>li]:before:content-['•'] [&>li]:before:absolute [&>li]:before:left-2 [&>li]:before:text-[#6366f1] [&>li]:before:text-[1.2em]">
+              <li>Access and review your data</li>
+              <li>Correct inaccurate information</li>
+              <li>Export or port your data</li>
+              <li>Delete data, subject to legal exceptions</li>
+              <li>Revoke consent</li>
+              <li>Manage communication preferences</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="mt-8">To exercise a right, use available account controls or contact us using the details below. We
+          may verify your identity before completing a request.</p>
+      </section>
+
+      <section id="compliance-contact" class="pt-6 sm:pt-8 scroll-mt-[160px] pb-6 sm:pb-8 border-none mb-0">
+        <div class="flex items-baseline gap-3 mb-4">
+          <span class="text-[36px] text-[#6366f1] font-bold after:content-['.']">6</span>
+          <h2 class="text-[36px] text-gray-900 m-0 max-[480px]:text-[28px] font-bold">Compliance & contact</h2>
+        </div>
+        <p class="text-[20px] text-gray-600 leading-[1.6] mb-8">This Policy is designed for legal review and ongoing transparency.</p>
+
+        <div class="mt-6 [&>h3]:text-[24px] [&>h3]:text-gray-900 [&>h3]:font-bold">
+          <h3>International compliance</h3>
+          <ul class="list-none p-0 [&>li]:relative [&>li]:pl-6 [&>li]:mb-3 [&>li]:text-gray-700 [&>li]:leading-[1.6] [&>li]:before:content-['•'] [&>li]:before:absolute [&>li]:before:left-2 [&>li]:before:text-[#6366f1] [&>li]:before:text-[1.2em]">
+            <li><strong>GDPR:</strong> applicable rights and safeguards for individuals in the European Union.</li>
+            <li><strong>DPDPA:</strong> privacy and consent practices intended to support India's Digital Personal Data
+              Protection framework.</li>
+            <li><strong>CCPA readiness:</strong> planned support for applicable United States privacy requirements as
+              the service expands.</li>
+          </ul>
+        </div>
+
+        <p class="mt-8 text-gray-500">
+          <strong>Related Policies:</strong> This Policy should be read with our separate Terms & Conditions, Cookie
+          Policy, Consent & Data Sharing Policy, and Security & Compliance Page.
+        </p>
+
+        <div class="bg-gray-900 text-white p-4 sm:p-8 rounded-2xl mt-8">
+          <h3 class="mb-4 text-white text-[24px]">Contact Zimutail</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-4">
+            <p class="!text-gray-300 text-[14px] mb-0"><strong class="text-white block mb-2">Registered company address:</strong><br />[PLACEHOLDER]</p>
+            <p class="!text-gray-300 text-[14px] mb-0"><strong class="text-white block mb-2">Support email:</strong><br />[PLACEHOLDER]</p>
+            <p class="!text-gray-300 text-[14px] mb-0"><strong class="text-white block mb-2">Privacy contact email:</strong><br />[PLACEHOLDER]</p>
+          </div>
+        </div>
+
+        <div class="mt-[48px] pt-8 border-t border-gray-200 [&>h3]:text-[24px] [&>h3]:text-gray-900 [&>h3]:font-bold">
+          <h3>Policy updates</h3>
+          <p>We may update this Policy to reflect changes in the service, law, or our practices. We will post the
+            revised version, update the effective date, and provide additional notice when required. Continued use after
+            the effective date means the updated Policy applies to future activity.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>

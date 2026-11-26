@@ -1,0 +1,389 @@
+<!-- Profile Management container -->
+<div class="max-w-[1440px] mx-auto bg-white min-h-[833px] pt-[120px] md:pt-[190px] px-4 md:px-[98px] pb-8 md:pb-[60px] box-border font-sans container animate-fade-in">
+
+  <!-- Page Header -->
+  <header class="mb-6">
+    <div class="flex flex-col gap-1.5 items-center md:items-start text-center md:text-left">
+      <h1 class="font-sans text-h4 font-bold text-gray-900 m-0">My Fit Profiles</h1>
+      <p class="font-sans text-base text-gray-600 m-0">View, update, and manage measurement profiles for yourself and the people you shop for.</p>
+    </div>
+  </header>
+
+  <!-- 2-Column Dashboard Layout -->
+  <div class="grid grid-cols-1 lg:grid-cols-[459fr_652fr] gap-6 items-start w-full">
+
+    <!-- LEFT COLUMN: Measurement Guide Card -->
+    <aside class="bg-white rounded-[12px] p-6 shadow-sm flex flex-col gap-4 border border-gray-200 animate-slide-up">
+      <h3 class="font-sans text-[18px] font-semibold leading-7 text-gray-900 m-0">Measurement guide</h3>
+
+      <!-- Video/Image Preview Box -->
+      <div class="bg-gray-900 rounded-[8px] aspect-[409/400] relative overflow-hidden flex items-center justify-center border border-gray-200">
+        <img src="assets/measurement_guide.png" alt="Measurement Guide video thumbnail" class="w-full h-full object-cover opacity-90 rounded-[8px]"
+          loading="eager" draggable="false" />
+
+        <!-- Centered play button -->
+        <div class="absolute z-10">
+          <button type="button" class="w-16 h-16 rounded-full bg-white/20 border-none text-white cursor-pointer flex items-center justify-center shadow-[0_4px_15px_rgba(0,0,0,0.2)] transition-all duration-200 hover:scale-110 hover:bg-white/35">
+              <svg class="w-6 h-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+    <!-- White play icon triangle with slightly rounded corners -->
+    <path d="M35 25 
+            C35 22, 38 20, 41 22 
+            L78 44 
+            C81 46, 81 50, 78 52 
+            L41 74 
+            C38 76, 35 74, 35 71 
+            Z" 
+          fill="#FFFFFF" />
+  </svg>
+
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Below Thumbnail info -->
+      <div class="flex flex-col gap-2">
+        <h4 class="font-sans text-base font-medium text-gray-900 m-0">How to take accurate measurements</h4>
+        <p class="font-sans text-base font-normal text-gray-600 m-0 leading-5">Learn proper techniques for measuring different body regions to ensure accurate data
+          collection.</p>
+      </div>
+    </aside>
+
+    <!-- RIGHT COLUMN: Members Card -->
+    <main class="bg-white rounded-[12px] p-0 flex flex-col overflow-hidden border border-gray-200 shadow-sm animate-slide-up">
+
+      <!-- 1. Top Row: Title + Add Member -->
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-6 px-6 pb-0">
+        <h3 class="font-sans text-[18px] font-semibold leading-7 text-gray-900 m-0">Family and friend profiles</h3>
+        <button type="button" class="w-full sm:w-auto bg-blue-600 text-white font-sans text-base font-normal px-6 py-2.5 rounded-[8px] border-none cursor-pointer inline-flex items-center justify-center gap-[6px] transition-colors duration-200 h-[42px] hover:bg-blue-700" (click)="openAddMemberModal()">
+          <span class="font-normal text-xl">+</span> Add member profile
+        </button>
+      </div>
+
+      <!-- 2. Member Selector Row -->
+      <div class="relative flex items-center justify-center sm:justify-start py-4 px-2 sm:px-6">
+
+        <button 
+          type="button"
+          [disabled]="!canScrollLeft"
+          (click)="scrollMembers('left')"
+          class="w-[35px] h-[35px] border rounded-full flex items-center justify-center text-[18px] font-semibold transition-all duration-200 shrink-0 z-[5] mr-2 sm:mr-[24px]"
+          [ngClass]="canScrollLeft 
+            ? 'bg-blue-700 hover:bg-blue-800 text-white border-blue-700 cursor-pointer shadow-sm' 
+            : 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed opacity-60'"
+          aria-label="Previous profile">
+          &#10094;
+        </button>
+
+        <div class="w-[192px] max-w-[192px] sm:w-auto sm:max-w-fit flex justify-start gap-4 overflow-x-auto min-w-0 relative sm:px-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]" #memberScroller (scroll)="onScrollerScroll()">
+          @for (m of members; track m.id) {
+            <div
+              class="flex items-center gap-2 sm:gap-3 rounded-[8px] cursor-pointer transition-all duration-200 border shrink-0 w-[192px] sm:w-auto sm:min-w-[192px] h-[80px] box-border relative hover:bg-white hover:border-gray-300 overflow-hidden"
+              [ngClass]="selectedMemberId === m.id ? 'border-2 border-blue-600 bg-blue-50/50 py-[17px] px-[16px]' : 'border-gray-200 py-[18px] px-[17px]'"
+              (click)="selectMember(m.id)"
+            >
+              @if (m.avatar) {
+                <img [src]="m.avatar" class="w-10 h-10 rounded-full object-cover shrink-0 bg-gray-200 border-none" alt="Member photo avatar" />
+              } @else {
+                <div class="w-10 h-10 rounded-full shrink-0 bg-gray-200 border-none flex items-center justify-center text-gray-600">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </div>
+              }
+
+              <div class="flex flex-col gap-0.5">
+                <span class="font-sans text-base font-medium text-gray-900">
+                  {{ m.firstName }} {{ m.lastName }}
+                </span>
+                <span class="font-sans text-base font-normal text-gray-500">
+                  {{ m.gender }}
+                </span>
+              </div>
+              @if (m.relationship === 'Self') {
+                <div class="absolute top-0 right-0 bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded-bl-[6px] border-b border-l border-blue-200 shadow-sm pointer-events-none">
+                  Primary
+                </div>
+              }
+            </div>
+          }
+        </div>
+
+        <button 
+          type="button"
+          [disabled]="!canScrollRight"
+          (click)="scrollMembers('right')"
+          class="w-[35px] h-[35px] border rounded-full flex items-center justify-center text-[18px] font-semibold transition-all duration-200 shrink-0 z-[5] ml-2 sm:ml-[24px]"
+          [ngClass]="canScrollRight 
+            ? 'bg-blue-700 hover:bg-blue-800 text-white border-blue-700 cursor-pointer shadow-sm' 
+            : 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed opacity-60'"
+          aria-label="Next profile">
+          &#10095;
+        </button>
+
+      </div>
+      <div class="h-[1px] bg-gray-200 mx-6 shrink-0"></div>
+      <div class="border-b border-gray-200 h-4"></div>
+      <!-- Main profile Form -->
+      <form [formGroup]="profileForm" (ngSubmit)="requestSaveProfile()" class="flex flex-col gap-2.5">
+
+        <div class="pt-6 px-6 pb-0 flex flex-col gap-6">
+          <!-- 3. Member Details Section -->
+          <div class="flex flex-col gap-4 relative focus-within:z-20">
+            <div class="flex justify-between items-center mb-4">
+              <h4 class="font-sans font-semibold text-gray-900 text-[18px] m-0">Profile details</h4>
+              @if (selectedMember?.relationship !== 'Self') {
+                <button type="button" class="text-red-500 text-base font-medium cursor-pointer bg-white border border-gray-200 px-3 py-[5px] rounded-[4px] hover:bg-red-50 transition-colors" (click)="openDeleteModal()">Delete profile</button>
+              }
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 px-[17px]">
+              <!-- Name Input Field -->
+              <div class="flex flex-col gap-2">
+                <label class="font-sans text-base font-medium text-gray-700">Name</label>
+                <input type="text" formControlName="name" (keydown)="allowOnlyNameCharacters($event)" (input)="onNameInput('profile', $event)" class="font-sans text-base font-normal text-gray-900 border border-gray-300 rounded-[8px] px-3 bg-white outline-none w-full h-[42px] transition-colors focus:border-blue-600 placeholder:text-gray-400" [class.!border-red-500]="profileForm.get('name')?.invalid && (profileForm.get('name')?.touched || profileForm.get('name')?.dirty)" />
+                @if (profileForm.get('name')?.invalid && (profileForm.get('name')?.touched || profileForm.get('name')?.dirty)) {
+                  <span class="text-red-500 font-sans text-xs mt-1 block">
+                    @if (profileForm.get('name')?.errors?.['required']) { Name is required. }
+                    @else if (profileForm.get('name')?.errors?.['minlength']) { Name must be at least 3 characters. }
+                    @else if (profileForm.get('name')?.errors?.['pattern']) { Name can only contain letters, spaces, and dots. }
+                  </span>
+                }
+              </div>
+
+              <!-- Gender Select Field -->
+              <div class="flex flex-col gap-2">
+                <label class="font-sans text-base font-medium text-gray-700">Gender</label>
+                <div class="relative outline-none font-sans text-base font-normal text-gray-900 border border-gray-300 rounded-[8px] bg-white w-full h-[42px] cursor-pointer flex items-center transition-colors focus:border-blue-600 select-none group" tabindex="0" #genderSelect>
+                  <div class="w-full px-3 flex items-center justify-between">
+                    <span>{{ profileForm.get('gender')?.value }}</span>
+                    <span class="w-2 h-2 border-r-2 border-b-2 border-gray-500 rotate-45 pointer-events-none mr-0.5 -mt-0.5"></span>
+                  </div>
+                  <div class="hidden absolute top-[calc(100%+4px)] left-0 right-0 bg-white border border-gray-300 rounded-[8px] shadow-md z-[100] max-h-[220px] overflow-y-auto group-focus:block group-focus-within:block">
+                    <div class="px-3 py-2.5 font-sans text-base transition-colors hover:bg-gray-100 cursor-pointer" [ngClass]="profileForm.get('gender')?.value === 'Male' ? 'text-blue-600 font-medium bg-blue-50' : 'text-gray-900'"
+                      (mousedown)="profileForm.get('gender')?.setValue('Male');$event.preventDefault(); genderSelect.blur()">
+                      Male</div>
+                    <div class="px-3 py-2.5 font-sans text-base transition-colors hover:bg-gray-100 cursor-pointer" [ngClass]="profileForm.get('gender')?.value === 'Female' ? 'text-blue-600 font-medium bg-blue-50' : 'text-gray-900'"
+                      (mousedown)="profileForm.get('gender')?.setValue('Female'); $event.preventDefault(); genderSelect.blur()">
+                      Female</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Body Measurements Section -->
+          <h4 class="font-sans font-semibold text-gray-900 text-[18px] m-0">Saved measurements</h4>
+          <div class="flex flex-col gap-4 relative focus-within:z-20 mt-0">
+
+            <!-- Measurement Unit Selection -->
+            <div class="flex flex-col gap-2 mb-2 px-[17px]">
+              <label class="font-sans text-base font-medium text-gray-700">Measurement unit</label>
+              <app-unit-toggle [selectedUnit]="selectedUnit" (unitChange)="setUnit($event)"></app-unit-toggle>
+            </div>
+
+            <div class="flex flex-col gap-4">
+              @for (m of localMeasurements; track m.region) {
+              <div class="border border-gray-200 rounded-[8px] p-[17px] bg-white flex flex-col sm:flex-row justify-start items-stretch sm:items-end gap-4 sm:gap-12 shadow-sm relative focus-within:z-10 animate-fade-in">
+                <!-- Body Region Display -->
+                <div class="flex flex-col gap-2 flex-1 w-full sm:max-w-[178.875px]">
+                  <label class="font-sans text-base font-medium text-gray-700">{{ m.region === 'Length' ? 'Upper Body / Torso' : 'Body Region' }}</label>
+                  <div class="flex items-center h-[42px] px-3 border border-gray-300 rounded-[8px] bg-white font-sans text-base font-medium text-gray-700 cursor-text w-full box-border">{{ (m.region === 'Chest') ? (profileForm.get('gender')?.value === 'Female' ? 'Bust' : 'Chest') : m.region }}</div>
+                </div>
+
+                <!-- Measurement Value input -->
+                <div class="flex flex-col gap-1.5 flex-1 w-full sm:max-w-[178.875px]">
+                  <label class="font-sans text-base font-medium text-gray-700">Measurement ({{ selectedUnit === 'inch' ? 'in' : 'cm' }})</label>
+                  <input type="number" 
+                    class="font-sans text-base font-normal text-gray-900 border rounded-[8px] px-3 bg-white outline-none w-full h-[42px] transition-colors text-left placeholder:text-gray-400"
+                    [class.border-red-500]="getMeasurementError(m.region, m.value)"
+                    [class.border-gray-300]="!getMeasurementError(m.region, m.value)"
+                    [class.focus:border-blue-600]="!getMeasurementError(m.region, m.value)"
+                    [class.focus:border-red-500]="getMeasurementError(m.region, m.value)"
+                    [(ngModel)]="m.value"
+                    [ngModelOptions]="{standalone: true}" 
+                    (input)="profileForm.markAsDirty()"
+                    [min]="getMin(m.region)" 
+                    [max]="getMax(m.region)" />
+                  @if (getMeasurementError(m.region, m.value); as errorMsg) {
+                    <span class="text-xs text-red-600 font-medium animate-fade-in leading-tight">{{ errorMsg }}</span>
+                  }
+                </div>
+              </div>
+              }
+
+              @if (localMeasurements.length === 0) {
+              <p class="font-sans text-base text-gray-500 m-0 text-center p-4 bg-white rounded-[8px] border border-dashed border-gray-200 animate-fade-in">No body measurements recorded yet.</p>
+              }
+            </div>
+
+          </div>
+
+          <!-- Success Banner -->
+          @if (profileSuccess) {
+          <div class="bg-emerald-100 border border-emerald-300 text-emerald-800 px-4 py-3 rounded-[8px] font-sans text-base font-medium animate-fade-in mt-4">
+            Changes saved successfully.
+          </div>
+          }
+        </div>
+
+        <!-- 5. Bottom Action Row -->
+        <div class="flex flex-col-reverse sm:flex-row justify-between items-stretch sm:items-center bg-white border-t border-gray-200 py-[17px] px-6 mt-0 gap-[15px] rounded-b-[12px]">
+          <button type="button" class="border border-gray-300 bg-white text-gray-700 w-full sm:w-fit py-[17px] px-[15px] h-[42px] rounded-[8px] font-sans text-base font-normal cursor-pointer transition-colors duration-200 no-underline inline-flex items-center justify-center gap-1.5 box-border hover:bg-gray-50" (click)="handleExit()">
+            <span class="text-[22px] leading-none">×</span>
+            <span>Back to home</span>
+          </button>
+
+          <button type="submit" class="bg-blue-600 py-[17px] px-[15px] text-white border-none w-full sm:w-[171px] h-[42px] rounded-[8px] font-sans text-base font-normal cursor-pointer inline-flex items-center justify-center gap-2 transition-colors duration-200 hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed" [disabled]="profileForm.invalid || isSavingProfile || hasMeasurementErrors()">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path
+                d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z" />
+            </svg>
+            <span>{{ isSavingProfile ? 'Saving...' : 'Save changes' }}</span>
+          </button>
+        </div>
+
+      </form>
+    </main>
+
+  </div>
+</div>
+
+<!-- Add Member Modal Overlay -->
+<app-modal *ngIf="showAddMemberModal" title="Add member profile" (close)="closeAddMemberModal()">
+    <form [formGroup]="addMemberForm" (ngSubmit)="handleAddMember()" class="flex flex-col gap-4 pt-1">
+      <div class="flex flex-col gap-1.5 text-left">
+        <label for="new-name" class="font-sans text-sm font-medium text-gray-700">Full name</label>
+        <input type="text" id="new-name" formControlName="name" (keydown)="allowOnlyNameCharacters($event)" (input)="onNameInput('addMember', $event)" class="font-sans text-sm text-gray-900 border border-gray-300 rounded-[8px] px-3.5 bg-white outline-none w-full h-[42px] transition-colors focus:border-blue-600 focus:ring-2 focus:ring-blue-100 placeholder:text-gray-400 box-border"
+          placeholder="e.g. Sarah Smith" [class.!border-red-500]="addMemberForm.get('name')?.invalid && (addMemberForm.get('name')?.touched || addMemberForm.get('name')?.dirty)" />
+        @if (addMemberForm.get('name')?.invalid && (addMemberForm.get('name')?.touched || addMemberForm.get('name')?.dirty)) {
+          <span class="text-red-500 font-sans text-xs mt-1 block">
+            @if (addMemberForm.get('name')?.errors?.['required']) { Full name is required. }
+            @else if (addMemberForm.get('name')?.errors?.['minlength']) { Name must be at least 3 characters. }
+            @else if (addMemberForm.get('name')?.errors?.['pattern']) { Full name can only contain letters, spaces, and dots. }
+          </span>
+        }
+      </div>
+
+      <div class="flex flex-col gap-1.5 text-left">
+        <label for="new-gender" class="font-sans text-sm font-medium text-gray-700">Gender</label>
+        <div class="relative outline-none font-sans text-sm text-gray-900 border border-gray-300 rounded-[8px] bg-white w-full h-[42px] cursor-pointer flex items-center transition-colors focus:border-blue-600 focus:ring-2 focus:ring-blue-100 select-none group box-border" tabindex="0" #newGenderSelect>
+          <div class="w-full px-3.5 flex items-center justify-between">
+            <span>{{ addMemberForm.get('gender')?.value }}</span>
+            <span class="w-2 h-2 border-r-2 border-b-2 border-gray-500 rotate-45 pointer-events-none mr-0.5 -mt-0.5"></span>
+          </div>
+          <div class="hidden absolute top-[calc(100%+4px)] left-0 right-0 bg-white border border-gray-300 rounded-[8px] shadow-lg z-[100] max-h-[220px] overflow-y-auto group-focus:block group-focus-within:block">
+            <div class="px-3.5 py-2.5 font-sans text-sm transition-colors hover:bg-gray-100 cursor-pointer" [ngClass]="addMemberForm.get('gender')?.value === 'Male' ? 'text-blue-600 font-medium bg-blue-50' : 'text-gray-900'"
+              (mousedown)="addMemberForm.get('gender')?.setValue('Male'); $event.preventDefault(); newGenderSelect.blur()">Male</div>
+            <div class="px-3.5 py-2.5 font-sans text-sm transition-colors hover:bg-gray-100 cursor-pointer" [ngClass]="addMemberForm.get('gender')?.value === 'Female' ? 'text-blue-600 font-medium bg-blue-50' : 'text-gray-900'"
+              (mousedown)="addMemberForm.get('gender')?.setValue('Female'); $event.preventDefault(); newGenderSelect.blur()">Female</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-center gap-3 mt-4">
+        <button type="button" class="bg-white text-gray-700 border border-gray-300 h-[42px] px-5 rounded-[8px] font-sans text-sm font-medium cursor-pointer transition-colors duration-200 hover:bg-gray-50 flex-1" (click)="closeAddMemberModal()">
+          Cancel
+        </button>
+        <button type="submit" class="bg-blue-600 text-white border-none h-[42px] px-5 rounded-[8px] font-sans text-sm font-medium cursor-pointer transition-colors duration-200 hover:bg-blue-700 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex-1" [disabled]="addMemberForm.invalid">
+          Add member
+        </button>
+      </div>
+    </form>
+</app-modal>
+
+<!-- Delete Profile Modal -->
+<app-modal *ngIf="showDeleteModal" title="" (close)="closeDeleteModal()">
+    <div class="text-center pt-1">
+      <div class="flex justify-center mb-3">
+        <div class="w-14 h-14 bg-red-100 rounded-full flex items-center justify-center text-red-600">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </div>
+      </div>
+      <h3 class="font-sans text-xl font-bold text-gray-900 m-0 mb-2">Remove profile?</h3>
+      <p class="font-sans text-sm text-gray-600 m-0 leading-relaxed max-w-[340px] mx-auto">
+        All saved measurements and personal details for this profile will be permanently deleted. This action cannot be undone.
+      </p>
+    </div>
+    <div class="flex justify-center gap-3 mt-6">
+      <button type="button" class="bg-white text-gray-700 border border-gray-300 h-[42px] px-5 rounded-[8px] font-sans text-sm font-medium cursor-pointer transition-colors duration-200 hover:bg-gray-50 flex-1" (click)="closeDeleteModal()">Cancel</button>
+      <button type="button" class="bg-red-600 text-white border-none h-[42px] px-5 rounded-[8px] font-sans text-sm font-medium cursor-pointer transition-colors duration-200 hover:bg-red-700 shadow-sm flex-1" (click)="confirmDeleteProfile()">Remove profile</button>
+    </div>
+</app-modal>
+
+<!-- Unsaved Changes Modal -->
+<app-modal *ngIf="showUnsavedModal" title="" (close)="closeUnsavedModal()">
+    <div class="text-center pt-1">
+      <div class="flex justify-center mb-3">
+        <div class="w-14 h-14 bg-amber-100 rounded-full flex items-center justify-center text-amber-600">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+        </div>
+      </div>
+      <h3 class="font-sans text-xl font-bold text-gray-900 m-0 mb-2">Unsaved changes</h3>
+      <p class="font-sans text-sm text-gray-600 m-0 leading-relaxed max-w-[340px] mx-auto">
+        You have unsaved changes on this profile. Please save your changes or they will be lost. Are you sure you want to proceed?
+      </p>
+    </div>
+    <div class="flex justify-center gap-3 mt-6">
+      <button type="button" class="bg-white text-gray-700 border border-gray-300 h-[42px] px-5 rounded-[8px] font-sans text-sm font-medium cursor-pointer transition-colors duration-200 hover:bg-gray-50 flex-1 whitespace-nowrap" (click)="closeUnsavedModal()">
+        Keep editing
+      </button>
+      <button type="button" class="bg-red-600 text-white border-none h-[42px] px-5 rounded-[8px] font-sans text-sm font-medium cursor-pointer transition-colors duration-200 hover:bg-red-700 shadow-sm flex-1 whitespace-nowrap" (click)="confirmLeave()">
+        Proceed
+      </button>
+    </div>
+</app-modal>
+
+<!-- Limit Reached Warning Modal -->
+<app-modal *ngIf="showMaxReachedModal" title="" (close)="closeMaxReachedModal()">
+    <div class="text-center pt-1">
+      <div class="flex justify-center mb-3">
+        <div class="w-14 h-14 bg-red-100 rounded-full flex items-center justify-center text-red-600">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+        </div>
+      </div>
+      <h3 class="font-sans text-xl font-bold text-gray-900 m-0 mb-2">Profile limit reached</h3>
+      <p class="font-sans text-sm text-gray-600 m-0 leading-relaxed max-w-[340px] mx-auto">
+        You can add a maximum of 5 member profiles. Please remove an existing profile first to add a new one.
+      </p>
+    </div>
+    <div class="flex justify-center mt-6">
+      <button type="button" (click)="closeMaxReachedModal()" class="bg-blue-600 text-white border-none h-[42px] px-8 rounded-[8px] font-sans text-sm font-medium cursor-pointer transition-colors hover:bg-blue-700 shadow-sm w-full">Got it</button>
+    </div>
+</app-modal>
+
+<!-- Confirm Save Modal -->
+<app-modal *ngIf="showConfirmSaveModal" title="" (close)="closeConfirmSaveModal()">
+    <div class="text-center pt-1">
+      <div class="flex justify-center mb-3">
+        <div class="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center text-blue-600">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+            <polyline points="7 3 7 8 15 8"></polyline>
+          </svg>
+        </div>
+      </div>
+      <h3 class="font-sans text-xl font-bold text-gray-900 m-0 mb-2">Save profile changes?</h3>
+      <p class="font-sans text-sm text-gray-600 m-0 leading-relaxed max-w-[340px] mx-auto">
+        You are about to update this profile's measurements and personal details. Do you want to proceed and save these changes?
+      </p>
+    </div>
+    <div class="flex justify-center gap-3 mt-6">
+      <button type="button" class="bg-white text-gray-700 border border-gray-300 h-[42px] px-5 rounded-[8px] font-sans text-sm font-medium cursor-pointer transition-colors duration-200 hover:bg-gray-50 flex-1" (click)="closeConfirmSaveModal()">Cancel</button>
+      <button type="button" class="bg-blue-600 text-white border-none h-[42px] px-5 rounded-[8px] font-sans text-sm font-medium cursor-pointer transition-colors duration-200 hover:bg-blue-700 shadow-sm flex-1" (click)="saveProfile()">Yes, save</button>
+    </div>
+</app-modal>

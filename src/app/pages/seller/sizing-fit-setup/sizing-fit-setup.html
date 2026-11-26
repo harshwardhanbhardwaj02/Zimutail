@@ -1,0 +1,80 @@
+<div class="w-full pb-6 sm:pb-8 lg:pb-10 font-roboto">
+  <div class="max-w-[1440px] mx-auto p-4 sm:p-6 lg:p-8 animate-fade-in font-roboto flex flex-col gap-6 sm:gap-8 lg:gap-10">
+
+    <!-- ============================================================== -->
+    <!-- 1. PAGE HEADER (Figma #541:5181, Mobile #553:22209)            -->
+    <!-- ============================================================== -->
+    <div class="flex items-start sm:items-center justify-between gap-3 sm:gap-4">
+      <div class="flex-1 min-w-0">
+        <h1 class="text-[18px] sm:text-[24px] font-medium text-[#111827] m-0 leading-tight">
+          Sizing fit setup
+        </h1>
+        <p class="text-[13px] sm:text-[14px] text-[#4B5563] m-0 mt-1 font-normal line-clamp-2 sm:line-clamp-none">
+          Create a comprehensive sizing guide for your products
+        </p>
+      </div>
+
+      <!-- Exit / Cancel Shortcut (Figma #541:4780 / #553:22213 - Variant=Ghost, Size=MD) -->
+      <button type="button"
+              (click)="onCancel()"
+              class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 h-8 sm:h-9 rounded-[6px] text-[13px] sm:text-[14px] font-medium text-[#4B5563] hover:text-[#111827] hover:bg-black/5 active:scale-[0.99] transition-all duration-200 bg-transparent border-0 shrink-0 cursor-pointer">
+        <app-seller-icon name="x" [size]="16" [strokeWidth]="2" customClass="text-inherit"></app-seller-icon>
+        <span>Cancel</span>
+      </button>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- 2. REUSABLE STEPPER PROGRESS TRACKER (Figma #541:5140)         -->
+    <!-- ============================================================== -->
+    <app-sizing-stepper
+      [steps]="sizingService.steps"
+      [activeStep]="sizingService.currentStep()"
+      (stepSelect)="onStepSelect($event)">
+    </app-sizing-stepper>
+
+    <!-- ============================================================== -->
+    <!-- 3. DYNAMIC STEP VIEWPORT (1 to 4)                              -->
+    <!-- ============================================================== -->
+    <div class="w-full">
+      @switch (sizingService.currentStep()) {
+        @case (1) {
+          <app-step1-product-type></app-step1-product-type>
+        }
+        @case (2) {
+          <app-step2-size-chart></app-step2-size-chart>
+        }
+        @case (3) {
+          <app-step3-fit-guide></app-step3-fit-guide>
+        }
+        @case (4) {
+          <app-step4-review></app-step4-review>
+        }
+      }
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- 4. REUSABLE STEP ACTION FOOTER (Figma #541:5253)               -->
+    <!-- ============================================================== -->
+    <app-sizing-step-footer
+      [currentStep]="sizingService.currentStep()"
+      [totalSteps]="sizingService.steps.length"
+      [canContinue]="canContinue()"
+      (back)="onBack()"
+      (saveDraft)="onSaveDraft()"
+      (next)="onNext()"
+      (publish)="onPublish()">
+    </app-sizing-step-footer>
+
+  </div>
+</div>
+
+@if (sizingService.toastMessage(); as toast) {
+  <div class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-[10px] shadow-lg border text-[13px] font-medium animate-fade-in font-roboto"
+       [ngClass]="toast.tone === 'success' ? 'bg-[#15803D] text-white border-[#166534]' : 'bg-[#111827] text-white border-[#1F2937]'">
+    <app-seller-icon [name]="toast.tone === 'success' ? 'check-circle' : 'sparkles'" [size]="16" [strokeWidth]="2" customClass="text-white shrink-0"></app-seller-icon>
+    <span>{{ toast.text }}</span>
+    <button type="button" (click)="sizingService.dismissToast()" class="ml-1 opacity-75 hover:opacity-100 cursor-pointer" aria-label="Dismiss">
+      <app-seller-icon name="x" [size]="14" [strokeWidth]="2"></app-seller-icon>
+    </button>
+  </div>
+}

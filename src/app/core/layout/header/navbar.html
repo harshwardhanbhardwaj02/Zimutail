@@ -1,0 +1,171 @@
+<nav class="navbar w-full bg-white fixed top-0 z-50 border-b border-solid border-gray-100 h-[100px] md:h-[120px]">
+  <div class="w-full max-w-full h-full mx-auto flex items-center justify-between box-border px-4 lg:px-8 xl:px-8">
+    <!-- Brand logo (left side) -->
+    <div class="cursor-pointer flex items-center">
+      <img src="assets/icons/logo.png" alt="Zimutail" class="block object-contain rounded-sm w-[70px] h-[70px] md:w-[100px] md:h-[110px]" />
+    </div>
+
+    <!-- Desktop Right Navigation and Actions Group -->
+    <div class="hidden md:flex items-center gap-10 h-full">
+      <!-- Desktop Navigation links -->
+      <ul class="list-none flex gap-6 m-0 p-0">
+        <li><a class="no-underline text-gray-700 font-sans font-medium transition-colors duration-200 text-base hover:text-primary" routerLink="/" (click)="closeMobileMenu()">Home</a></li>
+        <li><a class="no-underline text-gray-700 font-sans font-medium transition-colors duration-200 text-base hover:text-primary" href="#features" (click)="closeMobileMenu()">Features</a></li>
+        <li><a class="no-underline text-gray-700 font-sans font-medium transition-colors duration-200 text-base hover:text-primary" href="#contact" (click)="closeMobileMenu()">Contact</a></li>
+      </ul>
+
+      <!-- Auth-aware actions (desktop) -->
+      <div class="flex items-center">
+        @if (!isLoggedInOrProtectedPage) {
+        <button class="bg-primary text-white rounded-[8px] font-sans font-medium inline-flex items-center justify-center border-none box-border text-base leading-[24px] hover:bg-indigo-600 transition-transform duration-200 hover:-translate-y-px h-[42px] px-6 py-2.5 cursor-pointer whitespace-nowrap min-w-[100px]" routerLink="/login">Sign in</button>
+        } @else {
+        <div class="flex items-center gap-4">
+          <!-- Bell icon -->
+          <button class="w-[32px] h-[32px] rounded-full bg-transparent border-none flex items-center justify-center cursor-pointer text-gray-700 transition-colors duration-200 hover:bg-gray-100" type="button" aria-label="Notifications">
+            <svg class="w-[20px] h-[20px]" viewBox="0 0 24 24" fill="#6B7280" stroke="none">
+              <path
+                d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+            </svg>
+          </button>
+
+          <!-- User profile menu (avatar + dropdown) -->
+          <div class="user-profile-menu relative inline-block">
+            <div class="bg-gray-900 text-white rounded-full flex items-center justify-center cursor-pointer shrink-0 transition-colors duration-200 hover:bg-gray-700 w-[32px] h-[32px]" (click)="toggleUserDropdown()" title="Open Profile Menu">
+              <svg class="block w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+              </svg>
+              @if (profileService.primaryMember?.avatar) {
+              <img [src]="profileService.primaryMember?.avatar" alt="Profile"
+                class="w-full h-full rounded-full object-cover absolute top-0 left-0" />
+              }
+            </div>
+
+            <!-- Dropdown menu -->
+            <div class="hidden absolute right-0 bg-white border border-gray-100 rounded-[14px] shadow-xl p-1.5 min-w-[200px] z-[60] top-[calc(100%+10px)] [&.show]:flex [&.show]:flex-col animate-fade-in" [class.show]="userDropdownOpen">
+              <a class="group flex items-center gap-2.5 w-full px-3 py-2.5 font-sans font-medium text-gray-700 text-sm no-underline bg-transparent rounded-[8px] cursor-pointer box-border whitespace-nowrap transition-colors duration-150 hover:bg-gray-50 hover:text-primary" routerLink="/dashboard" (click)="closeUserDropdown()">
+                <svg class="w-4 h-4 text-gray-400 group-hover:text-primary transition-colors shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="14" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                Dashboard
+              </a>
+              <a class="group flex items-center gap-2.5 w-full px-3 py-2.5 font-sans font-medium text-gray-700 text-sm no-underline bg-transparent rounded-[8px] cursor-pointer box-border whitespace-nowrap transition-colors duration-150 hover:bg-gray-50 hover:text-primary" routerLink="/profile-management" (click)="closeUserDropdown()">
+                <svg class="w-4 h-4 text-gray-400 group-hover:text-primary transition-colors shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                My profiles
+              </a>
+              <button type="button" class="group flex items-center gap-2.5 w-full px-3 py-2.5 font-sans font-medium text-gray-700 text-sm no-underline bg-transparent border-none rounded-[8px] cursor-pointer box-border whitespace-nowrap transition-colors duration-150 hover:bg-gray-50 hover:text-primary text-left" (click)="openChangePasswordModal($event)">
+                <svg class="w-4 h-4 text-gray-400 group-hover:text-primary transition-colors shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                Change password
+              </button>
+              <div class="h-px bg-gray-100 my-1"></div>
+              <button type="button" class="group flex items-center gap-2.5 w-full px-3 py-2.5 font-sans font-medium text-red-600 text-sm no-underline bg-transparent border-none rounded-[8px] cursor-pointer box-border whitespace-nowrap transition-colors duration-150 hover:bg-red-50 hover:text-red-700 text-left" (click)="logout()">
+                <svg class="w-4 h-4 text-red-500 group-hover:text-red-700 transition-colors shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                  <polyline points="16 17 21 12 16 7"></polyline>
+                  <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                Logout
+              </button>
+            </div>
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+
+    <!-- Mobile hamburger button (visible ≤768px) -->
+    <button class="md:hidden flex items-center justify-center bg-transparent border-none cursor-pointer p-2 rounded-sm text-gray-700 transition-colors duration-200 hover:bg-gray-100 ml-auto" [class.active]="mobileMenuOpen" type="button" aria-label="Toggle navigation menu"
+      [attr.aria-expanded]="mobileMenuOpen" (click)="toggleMobileMenu()">
+      <span class="block w-[24px] h-[2px] bg-current rounded-[2px] relative transition-all duration-300 before:content-[''] before:absolute before:left-0 before:w-full before:h-[2px] before:bg-current before:rounded-[2px] before:transition-all before:duration-300 before:-top-[7px] after:content-[''] after:absolute after:left-0 after:w-full after:h-[2px] after:bg-current after:rounded-[2px] after:transition-all after:duration-300 after:top-[7px] [button.active_&]:bg-transparent [button.active_&]:before:top-0 [button.active_&]:before:rotate-45 [button.active_&]:after:top-0 [button.active_&]:after:-rotate-45"></span>
+    </button>
+  </div>
+
+  <!-- Mobile slide-down menu -->
+  <div class="hidden fixed top-[100px] left-0 right-0 text-center bg-white shadow-md border-t border-solid border-gray-200 p-4 z-[49] [&.open]:flex [&.open]:flex-col [&.open]:gap-1 animate-slide-down" [class.open]="mobileMenuOpen">
+    <a class="block no-underline text-gray-700 text-lg font-medium py-3 px-4 rounded-sm transition-colors duration-200 hover:bg-gray-50 hover:text-primary" routerLink="/" (click)="closeMobileMenu()">Home</a>
+    <a class="block no-underline text-gray-700 text-lg font-medium py-3 px-4 rounded-sm transition-colors duration-200 hover:bg-gray-50 hover:text-primary" href="#features" (click)="closeMobileMenu()">Features</a>
+    <a class="block no-underline text-gray-700 text-lg font-medium py-3 px-4 rounded-sm transition-colors duration-200 hover:bg-gray-50 hover:text-primary" href="#contact" (click)="closeMobileMenu()">Contact</a>
+
+    <hr class="border-0 border-t border-solid border-gray-200 my-2 mx-0" />
+
+    @if (!isLoggedInOrProtectedPage) {
+    <button class="bg-primary text-white rounded-[8px] font-sans font-medium inline-flex items-center justify-center border-none box-border text-base leading-[24px] hover:bg-indigo-600 transition-transform duration-200 hover:-translate-y-px w-full mt-1 py-2.5 h-[42px]" routerLink="/login" (click)="closeMobileMenu()">Sign in</button>
+    } @else {
+    <div class="flex flex-col items-center justify-center mb-3 gap-2">
+      <button class="px-4 py-2 font-medium rounded-sm h-auto box-border text-base leading-[1.4] w-full mt-1 text-lg flex items-center justify-center gap-2"
+        routerLink="/dashboard" (click)="closeMobileMenu()">
+        Dashboard
+      </button>
+      <button class="px-4 py-2 font-medium rounded-sm h-auto box-border text-base leading-[1.4] w-full mt-1 text-lg flex items-center justify-center gap-2"
+        routerLink="/profile-management" (click)="closeMobileMenu()">
+        <div class="bg-gray-900 text-white rounded-full flex items-center justify-center cursor-pointer shrink-0 transition-colors duration-200 hover:bg-gray-700 w-6 h-6" title="My Profiles">
+          <svg class="block w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+          </svg>
+
+        </div>
+        My profiles
+      </button>
+      <button class="px-4 py-2 font-medium rounded-sm h-auto box-border text-base leading-[1.4] w-full mt-1 text-lg py-[10px] flex items-center justify-center"
+        (click)="openChangePasswordModal($event)">
+        Change password
+      </button>
+      <button class="px-4 py-2 font-medium rounded-sm h-auto box-border text-base leading-[1.4] w-full mt-1 text-lg py-[10px]" (click)="logout()">Logout</button>
+    </div>
+    }
+  </div>
+</nav>
+
+
+
+
+
+@if (showLogoutModal) {
+<div class="fixed inset-0 flex justify-center items-center p-4 sm:p-6 overflow-y-auto z-[9999] bg-black/50 backdrop-blur-[4px] animate-fade-in" (click)="cancelLogout()">
+  <div class="relative bg-white rounded-[16px] w-full max-w-[420px] p-6 box-border shadow-2xl animate-slide-up" (click)="$event.stopPropagation()">
+    <!-- Top-Right Close Button -->
+    <button type="button" class="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer border-none bg-transparent" (click)="cancelLogout()" aria-label="Close modal">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <!-- Centered Content -->
+    <div class="text-center pt-1">
+      <div class="flex justify-center mb-3">
+        <div class="w-14 h-14 bg-red-100 rounded-full flex items-center justify-center text-red-600">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+        </div>
+      </div>
+      <h3 class="font-sans text-xl font-bold text-gray-900 m-0 mb-2">Confirm logout</h3>
+      <p class="font-sans text-sm text-gray-600 m-0 leading-relaxed max-w-[320px] mx-auto">
+        Are you sure you want to log out of your Zimutail account?
+      </p>
+    </div>
+
+    <!-- Centered Action Buttons -->
+    <div class="flex justify-center gap-3 mt-6">
+      <button type="button" class="bg-white text-gray-700 border border-gray-300 h-[42px] px-5 rounded-[8px] font-sans text-sm font-medium cursor-pointer transition-colors duration-200 hover:bg-gray-50 flex-1" (click)="cancelLogout()">Cancel</button>
+      <button type="button" class="bg-red-600 text-white border-none h-[42px] px-5 rounded-[8px] font-sans text-sm font-medium cursor-pointer transition-colors duration-200 hover:bg-red-700 shadow-sm flex-1" (click)="confirmLogout()">Log out</button>
+    </div>
+  </div>
+</div>
+}
+
+
+

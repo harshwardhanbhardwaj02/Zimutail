@@ -1,0 +1,108 @@
+<!-- Floating chat panel -->
+@if (isOpen()) {
+  <div class="fixed inset-0 w-screen h-screen bg-black/40 z-[998] backdrop-blur-[2px] animate-fade-in" (click)="closeChat()"></div>
+  <div class="fixed bottom-[90px] right-6 w-[360px] h-[500px] max-h-[calc(100vh-120px)] bg-white border border-gray-200 rounded-2xl flex flex-col overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.12)] z-[999] animate-slide-up max-[420px]:right-4 max-[420px]:bottom-[80px] max-[420px]:w-[calc(100vw-32px)] max-[420px]:h-[80vh] max-[420px]:max-h-[calc(100vh-100px)]" role="dialog" aria-label="Zimutail support chat">
+
+    <!-- Header -->
+    <div class="flex items-center gap-2.5 py-3.5 px-4 border-b border-gray-100 bg-gray-50 shrink-0">
+      <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#6c47ff] to-[#9b72ff] flex items-center justify-center text-[14px] font-semibold text-white shrink-0">Z</div>
+      <div class="flex flex-col gap-0.5">
+        <span class="text-[14px] font-medium text-gray-900 leading-none">Zimutail Assistant</span>
+        <span class="text-[14px] text-green-500 flex items-center gap-1">
+          <span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
+          Online
+        </span>
+      </div>
+      <button class="ml-auto bg-transparent border-none cursor-pointer text-gray-400 p-1 rounded-md flex items-center justify-center transition-colors duration-[0.12s] hover:bg-gray-100 hover:text-gray-700" (click)="closeChat()" aria-label="Close chat">
+        <lucide-icon [img]="X" size="16" />
+      </button>
+    </div>
+
+    <!-- Messages -->
+    <div class="flex-1 overflow-y-auto p-3.5 flex flex-col gap-2.5 scroll-smooth [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-gray-200 [&::-webkit-scrollbar-thumb]:rounded-md" #messagesContainer>
+
+      <!-- Welcome message -->
+      <div class="flex items-end gap-[7px] max-w-[88%] self-start">
+        <div class="w-[26px] h-[26px] rounded-full bg-gradient-to-br from-[#6c47ff] to-[#9b72ff] flex items-center justify-center text-[14px] font-semibold text-white shrink-0">Z</div>
+        <div class="flex flex-col">
+          <div class="bg-gray-50 border border-gray-200 rounded-2xl rounded-bl-[4px] text-gray-900 py-[9px] px-[13px] text-[13.5px] leading-[1.55]">
+            Hi there! 👋 I'm the Zimutail assistant. How can I help you today?
+          </div>
+
+          <!-- Suggestion chips -->
+          @if (showSuggestions()) {
+            <div class="flex flex-wrap gap-[6px] mt-1.5">
+              @for (s of suggestions; track s) {
+                <button class="bg-transparent border border-purple-300 text-[#6c47ff] rounded-[20px] py-[5px] px-[11px] text-[14px] cursor-pointer transition-colors duration-[0.12s] font-inherit hover:bg-purple-100" (click)="useSuggestion(s)">{{ s }}</button>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Conversation messages -->
+      @for (msg of messages(); track trackByIndex($index)) {
+        <div class="flex items-end gap-[7px] max-w-[88%]" [class.self-end]="msg.role === 'user'" [class.flex-row-reverse]="msg.role === 'user'" [class.self-start]="msg.role === 'assistant'">
+          @if (msg.role === 'assistant') {
+            <div class="w-[26px] h-[26px] rounded-full bg-gradient-to-br from-[#6c47ff] to-[#9b72ff] flex items-center justify-center text-[14px] font-semibold text-white shrink-0">Z</div>
+          }
+          <div class="py-[9px] px-[13px] rounded-2xl text-[13.5px] leading-[1.55]" 
+               [class.bg-gray-50]="msg.role === 'assistant'" [class.border]="msg.role === 'assistant'" [class.border-gray-200]="msg.role === 'assistant'" [class.rounded-bl-[4px]]="msg.role === 'assistant'" [class.text-gray-900]="msg.role === 'assistant'"
+               [class.bg-[#6c47ff]]="msg.role === 'user'" [class.text-white]="msg.role === 'user'" [class.rounded-br-[4px]]="msg.role === 'user'">
+            {{ msg.content }}
+          </div>
+          @if (msg.role === 'user') {
+            <div class="w-[26px] h-[26px] rounded-full flex items-center justify-center text-[14px] font-semibold shrink-0 bg-gray-100 text-gray-500 border border-gray-200">U</div>
+          }
+        </div>
+      }
+
+      <!-- Typing indicator -->
+      @if (isLoading()) {
+        <div class="flex items-end gap-[7px] max-w-[88%] self-start">
+          <div class="w-[26px] h-[26px] rounded-full bg-gradient-to-br from-[#6c47ff] to-[#9b72ff] flex items-center justify-center text-[14px] font-semibold text-white shrink-0">Z</div>
+          <div class="bg-gray-50 border border-gray-200 rounded-2xl rounded-bl-[4px] text-gray-900 flex gap-1 items-center !py-3 !px-3.5 text-[13.5px] leading-[1.55]">
+            <span class="w-[7px] h-[7px] bg-gray-400 rounded-full animate-[bounce_1.2s_infinite]"></span>
+            <span class="w-[7px] h-[7px] bg-gray-400 rounded-full animate-[bounce_1.2s_infinite] [animation-delay:0.2s]"></span>
+            <span class="w-[7px] h-[7px] bg-gray-400 rounded-full animate-[bounce_1.2s_infinite] [animation-delay:0.4s]"></span>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Input footer -->
+    <div class="flex gap-2 items-end py-2.5 px-3 border-t border-gray-100 bg-gray-50 shrink-0">
+      <textarea
+        #inputRef
+        class="flex-1 resize-none border border-gray-200 rounded-[10px] py-[9px] px-3 text-[13.5px] font-inherit bg-white text-gray-900 outline-none min-h-[38px] max-h-[100px] leading-[1.4] transition-colors duration-[0.15s] focus:border-[#6c47ff] placeholder:text-gray-400 disabled:bg-gray-50 disabled:cursor-not-allowed"
+        placeholder="Ask a question…"
+        rows="1"
+        [value]="inputText()"
+        (input)="onInputChange($event)"
+        (keydown)="onKeyDown($event)"
+        [disabled]="isLoading()"
+      ></textarea>
+      <button
+        class="w-[38px] h-[38px] rounded-[10px] bg-[#6c47ff] border-none cursor-pointer flex items-center justify-center shrink-0 transition-all duration-[0.12s] text-white hover:not-disabled:bg-[#5535e0] active:not-disabled:scale-95 disabled:bg-gray-200 disabled:cursor-not-allowed"
+        (click)="send()"
+        [disabled]="!inputText().trim() || isLoading()"
+        aria-label="Send message"
+      >
+        <lucide-icon [img]="Send" size="16" />
+      </button>
+    </div>
+
+  </div>
+}
+
+<!-- Floating bubble trigger -->
+<button class="fixed bottom-6 right-6 w-[54px] h-[54px] rounded-full bg-[#6c47ff] border-none cursor-pointer flex items-center justify-center shadow-[0_4px_18px_rgba(108,71,255,0.45)] transition-all duration-[0.15s] z-[1000] animate-[blossom-glow_2.5s_infinite] hover:scale-[1.07] hover:shadow-[0_6px_24px_rgba(108,71,255,0.55)] hover:[animation-play-state:paused] max-[420px]:bottom-4 max-[420px]:right-4" (click)="toggleChat()" aria-label="Open Zimutail chat">
+  @if (isOpen()) {
+    <lucide-icon [img]="X" size="22" color="white" />
+  } @else {
+    <lucide-icon [img]="MessageCircle" size="22" color="white" />
+  }
+  @if (showBadge() && !isOpen()) {
+    <span class="absolute top-[1px] right-[1px] w-[13px] h-[13px] bg-[#ff4d6d] rounded-full border-2 border-white animate-[pulse-badge_2s_infinite]"></span>
+  }
+</button>

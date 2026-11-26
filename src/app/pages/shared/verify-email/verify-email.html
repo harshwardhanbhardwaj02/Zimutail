@@ -1,0 +1,48 @@
+<div class="bg-white min-h-screen w-full flex justify-center items-center py-[65px] px-6 box-border animate-fade-in">
+  <div class="bg-white shadow-[0px_8px_10px_rgba(0,0,0,0.1),0px_20px_25px_rgba(0,0,0,0.1)] rounded-2xl p-8 w-[592px] max-w-full box-border flex flex-col justify-center min-h-[400px] text-center">
+
+    @if (status === 'loading') {
+    <div class="flex flex-col items-center animate-fade-in">
+      <h2 class="font-sans text-[26px] font-bold text-gray-900 m-0 mb-1">Verifying your email...</h2>
+      <p class="font-sans text-[14px] text-gray-500 m-0 mb-6">Please wait while we verify your account.</p>
+      <div class="mt-4 mx-auto flex justify-center">
+        <div class="w-8 h-8 border-4 border-gray-100 border-t-blue-600 rounded-full animate-[spin_1s_linear_infinite]"></div>
+      </div>
+    </div>
+    }
+
+    @if (status === 'success') {
+    <div class="flex flex-col items-center animate-fade-in">
+      <div class="text-emerald-500 w-16 h-16 mx-auto">
+        <svg viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd"
+            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+            clip-rule="evenodd" />
+        </svg>
+      </div>
+      <h2 class="font-sans text-[26px] font-bold text-gray-900 m-0 mb-1 mt-4">Email verified successfully!</h2>
+      <p class="font-sans text-[14px] text-gray-500 m-0 mb-6">Your account is now active and you can log in.</p>
+      <a routerLink="/login" class="bg-blue-600 text-white border-none rounded-lg py-3 px-5 font-sans font-medium text-[16px] cursor-pointer transition-colors duration-200 hover:bg-blue-700 inline-block text-center no-underline w-full mt-4">Go to login</a>
+    </div>
+    }
+
+    @if (status === 'error') {
+    <div class="flex flex-col items-center animate-fade-in">
+      <div class="error-icon-large text-red-500">
+        <svg viewBox="0 0 20 20" fill="#ef4444" width="48" height="48" class="mx-auto">
+          <path fill-rule="evenodd"
+            d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+            clip-rule="evenodd" />
+        </svg>
+      </div>
+      <h2 class="font-sans text-[26px] font-bold text-gray-900 m-0 mb-1 mt-4">Verification failed</h2>
+      <div class="bg-red-100 border border-red-300 text-red-500 py-2.5 px-3.5 rounded-lg text-[14px] mb-1 text-left mt-4">
+        {{ errorMessage }}
+      </div>
+      <p class="font-sans text-[14px] text-gray-500 m-0 mb-6 mt-4">You can request a new verification link from the login page.</p>
+      <a routerLink="/login" class="bg-blue-600 text-white border-none rounded-lg py-3 px-5 font-sans font-medium text-[16px] cursor-pointer transition-colors duration-200 hover:bg-blue-700 inline-block text-center no-underline w-full mt-4">Go to login</a>
+    </div>
+    }
+
+  </div>
+</div>

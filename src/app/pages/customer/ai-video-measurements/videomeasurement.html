@@ -1,0 +1,285 @@
+<!-- Video AI Measurement page container -->
+<div class="max-w-[1440px] mx-auto pt-[190px] pb-8 px-[80px] box-border font-roboto max-md:px-4 max-md:pt-[100px] max-md:pb-12 bg-white min-h-[calc(100vh-120px)] animate-fade-in">
+  <!-- Page Header -->
+  <header class="flex justify-between items-start mb-8 max-md:flex-col-reverse max-md:items-start max-md:gap-6">
+    <div class="flex flex-col gap-[6px] max-md:self-center max-md:text-center max-md:px-2">
+      <h1 class="font-roboto text-[24px] font-bold text-[#111827] m-0">AI-assisted video measurement</h1>
+      <p class="font-roboto text-[14px] text-[#4B5563] m-0">Use a short guided camera session to estimate selected body measurements. Review the results before saving them to your profile.</p>
+    </div>
+    <a class="bg-[#2563eb] text-white border-none rounded-[8px] px-6 py-2.5 h-[42px] font-roboto text-[14px] font-medium cursor-pointer inline-flex items-center justify-center gap-2 shadow-sm transition-all duration-200 whitespace-nowrap no-underline hover:bg-[#1d4ed8] hover:shadow-md hover:text-[#111827] group max-md:w-full max-md:text-center animate-fade-in" routerLink="/manual-measurements">
+      <svg class="w-6 h-6 text-white transition-colors duration-200 group-hover:text-[#111827]" xmlns="http://w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      <span>Back to manual</span>
+    </a>
+  </header>
+
+  <!-- Top Row: 2 Column Layout -->
+  <div class="grid grid-cols-2 gap-8 w-full max-lg:grid-cols-1 max-lg:gap-6">
+    <!-- LEFT CARD: How It Works -->
+    <aside class="bg-white rounded-[16px] p-6 shadow-[0_4px_6px_rgba(0,0,0,0.1),0_10px_15px_rgba(0,0,0,0.1)] flex flex-col gap-6 animate-slide-up">
+      <h3 class="font-roboto text-[18px] font-semibold text-[#111827] m-0 text-center">Before you begin</h3>
+      
+      <!-- Video Preview Box -->
+      <div class="bg-[#f3f4f6] rounded-[8px] h-[256px] flex flex-col items-center justify-center p-5 text-center gap-3">
+        <div class="flex justify-center items-center">
+          <button type="button" class="w-16 h-16 rounded-full bg-[#2563eb] text-white border-none cursor-pointer flex items-center justify-center shadow-[0_4px_6px_rgba(37,99,235,0.2)] transition-all duration-200 hover:scale-105 hover:bg-[#1d4ed8]">
+            <svg class="w-8 h-8 ml-1.5" xmlns="http://w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+              <path fill-rule="evenodd" d="M4.5 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L7.28 19.99c-1.25.687-2.779-.217-2.779-1.643V5.653Z" clip-rule="evenodd" />
+            </svg>
+          </button>
+        </div>
+        <div class="flex flex-col items-center gap-1">
+          <h4 class="font-roboto text-[14px] font-medium text-[#4B5563] m-0">Click to see video</h4>
+          <p class="font-roboto text-[14px] text-[#6B7280] leading-[1.4] m-0">Learn how to capture the perfect measurement video</p>
+        </div>
+      </div>
+
+      <!-- Green Checklist -->
+      <ul class="list-none p-0 m-0 flex flex-col gap-[14px]">
+        <li class="flex items-center gap-3">
+          <span class="w-5 h-5 rounded-full bg-[#dcfce7] flex items-center justify-center shrink-0">
+            <svg class="w-3 h-3 text-[#16a34a]" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+            </svg>
+          </span>
+          <span class="font-roboto text-[14px] text-[#4b5563] leading-[1.4]">Place your device on a stable surface.</span>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="w-5 h-5 rounded-full bg-[#dcfce7] flex items-center justify-center shrink-0">
+            <svg class="w-3 h-3 text-[#16a34a]" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+            </svg>
+          </span>
+          <span class="font-roboto text-[14px] text-[#4b5563] leading-[1.4]">Stand approximately 6 feet from the camera.</span>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="w-5 h-5 rounded-full bg-[#dcfce7] flex items-center justify-center shrink-0">
+            <svg class="w-3 h-3 text-[#16a34a]" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+            </svg>
+          </span>
+          <span class="font-roboto text-[14px] text-[#4b5563] leading-[1.4]">Wear fitted clothing that clearly shows your body outline.</span>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="w-5 h-5 rounded-full bg-[#dcfce7] flex items-center justify-center shrink-0">
+            <svg class="w-3 h-3 text-[#16a34a]" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+            </svg>
+          </span>
+          <span class="font-roboto text-[14px] text-[#4b5563] leading-[1.4]">Use a well-lit, private space with enough room to turn.</span>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="w-5 h-5 rounded-full bg-[#dcfce7] flex items-center justify-center shrink-0">
+            <svg class="w-3 h-3 text-[#16a34a]" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+            </svg>
+          </span>
+          <span class="font-roboto text-[14px] text-[#4b5563] leading-[1.4]">Follow the on-screen prompts and rotate slowly when instructed.</span>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- RIGHT CARD: Upload Configuration -->
+    <main class="flex flex-col w-full animate-slide-up">
+      <div class="bg-white rounded-[16px] p-6 shadow-[0_4px_6px_rgba(0,0,0,0.1),0_10px_15px_rgba(0,0,0,0.1)] flex flex-col gap-5 box-border min-h-full">
+        
+        <!-- Active Webcam Stream Preview -->
+        @if (isWebcamActive && !isProcessing && !showSuccess && !showResults) {
+          <div class="flex flex-col items-center w-full animate-fade-in">
+            <div class="relative w-full rounded-[8px] overflow-hidden bg-black aspect-video">
+              <video id="webcam-preview" class="w-full h-full object-cover" autoplay playsinline muted></video>
+              <div class="absolute top-3 left-3 flex items-center gap-1.5 bg-black/60 px-2 py-1 rounded-[4px] text-white text-[14px] font-medium animate-fade-in">
+                <span class="w-2 h-2 bg-[#ef4444] rounded-full animate-[pulse_1s_infinite_alternate]"></span>
+                <span>REC {{ captureSeconds }}s</span>
+              </div>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-3 w-full mt-4">
+              <button type="button" class="flex-1 w-full sm:w-auto bg-[#ef4444] text-white px-5 py-2.5 rounded-[8px] border-none font-roboto text-[14px] font-medium cursor-pointer transition-all duration-200 hover:bg-[#dc2626] hover:-translate-y-1 hover:shadow-md" (click)="stopWebcamAndAnalyze()">
+                Stop & analyze video
+              </button>
+              <button type="button" class="w-full sm:w-auto bg-white text-[#374151] border border-[#d1d5db] px-5 py-2.5 rounded-[8px] font-roboto text-[14px] font-medium cursor-pointer transition-colors duration-200 hover:bg-gray-50" (click)="clearFile()">
+                Cancel
+              </button>
+            </div>
+          </div>
+        }
+
+        <!-- Processing State -->
+        @if (isProcessing && !showSuccess) {
+          <div class="flex flex-col items-center text-center gap-3 py-6 animate-fade-in">
+            <div class="w-12 h-12 border-4 border-[#e5e7eb] border-t-[#2563eb] rounded-full animate-spin"></div>
+            <h3 class="font-roboto text-[18px] font-semibold text-[#111827] m-0">Processing your measurement... Please keep this page open.</h3>
+            
+            <div class="w-full max-w-[280px] h-2 bg-[#e5e7eb] rounded-[4px] overflow-hidden">
+              <div class="h-full bg-[#2563eb] transition-all duration-300" [style.width.%]="processingProgress"></div>
+            </div>
+            
+            <p class="font-roboto text-[14px] font-semibold text-[#2563eb] m-0">{{ processingProgress }}%</p>
+            <p class="font-roboto text-[14px] text-[#6b7280] m-0">{{ processingStep }}</p>
+          </div>
+        }
+
+        <!-- Success Complete Banner -->
+        @if (showSuccess) {
+          <div class="flex flex-col items-center text-center gap-3 py-6 animate-fade-in">
+            <div class="text-[#16a34a]">
+              <svg class="w-12 h-12 animate-fade-in" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <h3 class="font-roboto text-[18px] font-semibold text-[#111827] m-0">Your estimated measurements are ready.</h3>
+            <p class="font-roboto text-[14px] text-[#6b7280] m-0">Review the values before saving.</p>
+          </div>
+        }
+
+        <!-- Configuration & Upload/Stream Trigger Forms -->
+        @if (!isProcessing && !showSuccess && !isWebcamActive) {
+          <div class="flex flex-col gap-4 animate-fade-in">
+            <h3 class="font-roboto text-[18px] font-semibold text-[#111827] m-0">Upload configuration</h3>
+            
+            <!-- Gender Selector Row -->
+            <div class="flex flex-col gap-2">
+              <label class="font-roboto text-[14px] font-medium text-[#374151]">Gender</label>
+              <div class="flex gap-4 mt-1">
+                <div class="flex-1 h-[84px] border-2 border-[#E5E7EB] rounded-[8px] flex flex-col justify-center items-center gap-1.5 cursor-pointer transition-all duration-200 bg-white hover:border-[#9ca3af] [&.active]:border-[#2563eb] [&.active]:bg-[#dbeafe] group" [class.active]="selectedGender === 'male'" (click)="setGender('male')">
+                  <svg xmlns="http://w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#a3a1a1" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="transition-colors duration-200 group-[.active]:stroke-[#2563eb]">
+                    <circle cx="10" cy="14" r="3.75" />
+                    <line x1="12.65" y1="11.35" x2="17.25" y2="6.75" />
+                    <polyline points="14.25 6.75 17.25 6.75 17.25 9.75" />
+                  </svg>
+                  <span class="font-roboto text-[14px] font-medium text-[#374151] group-[.active]:text-[#2563eb]">Male</span>
+                </div>
+                <div class="flex-1 h-[84px] border-2 border-[#E5E7EB] rounded-[8px] flex flex-col justify-center items-center gap-1.5 cursor-pointer transition-all duration-200 bg-white hover:border-[#9ca3af] [&.active]:border-[#2563eb] [&.active]:bg-[#dbeafe] group" [class.active]="selectedGender === 'female'" (click)="setGender('female')">
+                  <svg xmlns="http://w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#a3a1a1" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="transition-colors duration-200 group-[.active]:stroke-[#2563eb]">
+                    <circle cx="12" cy="9.5" r="3.75" />
+                    <line x1="12" y1="13.25" x2="12" y2="19.25" />
+                    <line x1="9.5" y1="16.5" x2="14.5" y2="16.5" />
+                  </svg>
+                  <span class="font-roboto text-[14px] font-medium text-[#374151] group-[.active]:text-[#2563eb]">Female</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Measurement Unit Selection -->
+            <div class="flex flex-col gap-2">
+              <label class="font-roboto text-[14px] font-medium text-[#374151]">Measurement unit</label>
+              <div class="flex gap-3 mt-1">
+                <div class="w-[90px] h-10 shrink-0 border-2 border-[#E5E7EB] rounded-[8px] flex justify-center items-center cursor-pointer transition-all duration-200 bg-white hover:border-[#9ca3af] [&.active]:border-[#155DFC] [&.active]:bg-[#155DFC] group" [class.active]="selectedUnit === 'cm'" (click)="setUnit('cm')">
+                  <span class="font-roboto text-[14px] font-medium text-[#374151] group-[.active]:text-white group-[.active]:font-semibold">CM</span>
+                </div>
+                <div class="w-[90px] h-10 shrink-0 border-2 border-[#E5E7EB] rounded-[8px] flex justify-center items-center cursor-pointer transition-all duration-200 bg-white hover:border-[#9ca3af] [&.active]:border-[#155DFC] [&.active]:bg-[#155DFC] group" [class.active]="selectedUnit === 'inch'" (click)="setUnit('inch')">
+                  <span class="font-roboto text-[14px] font-medium text-[#374151] group-[.active]:text-white group-[.active]:font-semibold">INCH</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Body Region Selection List -->
+            <div class="flex flex-col gap-2 mt-4">
+              <label class="font-roboto text-[14px] font-medium text-[#374151]">Choose measurements to estimate</label>
+              <div class="flex flex-col gap-3">
+                <label class="flex items-center gap-2 font-roboto text-[#374151] cursor-pointer">
+                  <input type="checkbox" [checked]="selectedRegion === 'torso'" (change)="setRegion('torso')" class="w-4 h-4 border border-[#d1d5db] rounded-[4px] outline-none cursor-pointer accent-[#2563eb]" />
+                  <span class="font-roboto text-[14px] text-[#374151]">Torso</span>
+                </label>
+                <label class="flex items-center gap-2 font-roboto text-[#374151] cursor-pointer">
+                  <input type="checkbox" [checked]="selectedRegion === 'waist'" (change)="setRegion('waist')" class="w-4 h-4 border border-[#d1d5db] rounded-[4px] outline-none cursor-pointer accent-[#2563eb]" />
+                  <span class="font-roboto text-[14px] text-[#374151]">Waist</span>
+                </label>
+                <label class="flex items-center gap-2 font-roboto text-[#374151] cursor-pointer">
+                  <input type="checkbox" [checked]="selectedRegion === 'hips'" (change)="setRegion('hips')" class="w-4 h-4 border border-[#d1d5db] rounded-[4px] outline-none cursor-pointer accent-[#2563eb]" />
+                  <span class="font-roboto text-[14px] text-[#374151]">Hips</span>
+                </label>
+                <label class="flex items-center gap-2 font-roboto text-[#374151] cursor-pointer">
+                  <input type="checkbox" [checked]="selectedRegion === 'neck'" (change)="setRegion('neck')" class="w-4 h-4 border border-[#d1d5db] rounded-[4px] outline-none cursor-pointer accent-[#2563eb]" />
+                  <span class="font-roboto text-[14px] text-[#374151]">Neck</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Privacy Notice -->
+            <div class="mt-6 bg-[#F8FAFC] border border-[#E2E8F0] rounded-[8px] p-4">
+              <p class="font-semibold text-[#334155] mb-1 m-0">Your privacy matters</p>
+              <p class="text-[#64748B] text-[14px] m-0">Camera access is used for the measurement process. Please review the Privacy Policy to understand how images, video, and measurement data are processed, protected, and retained.</p>
+            </div>
+
+            <!-- Start Webcam capture trigger button -->
+            <button type="button" class="w-full h-[60px] px-6 mt-4 bg-[#2563eb] text-white border-none rounded-[12px] font-roboto text-[14px] font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors duration-200 hover:bg-[#1d4ed8]" (click)="startWebcam()">
+              <img src="assets/icons/Camera.png" alt="Camera" class="w-6 h-4 shrink-0 object-contain filter brightness-0 invert" />
+              <span>Start guided measurement</span>
+            </button>
+
+            @if (webcamError) {
+              <div class="p-3 bg-[#fef2f2] border border-[#fca5a5] rounded-[8px] text-[#ef4444] text-[14px] mt-3 animate-fade-in">
+                <p class="m-0">{{ webcamError }}</p>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </main>
+  </div>
+
+  <!-- Bottom Section: Current Measurements Card -->
+  <div class="bg-white rounded-[16px] p-6 shadow-[0_4px_6px_rgba(0,0,0,0.1),0_10px_15px_rgba(0,0,0,0.1)] flex flex-col gap-5 mt-8 mb-4 animate-slide-up">
+    <h3 class="font-roboto text-[18px] font-semibold text-[#111827] m-0 max-md:text-center">Current measurements</h3>
+    <div class="grid grid-cols-4 gap-6 mt-1 max-md:grid-cols-2 max-md:gap-4">
+      <div class="flex flex-col gap-2">
+        <span class="font-roboto text-[14px] text-[#4B5563] font-medium">{{ selectedGender === 'female' ? 'Bust' : 'Chest' }}</span>
+        <div class="relative flex items-center">
+          <input 
+            type="text" 
+            [value]="results ? (selectedUnit === 'cm' ? results.torso.cm : results.torso.inch) : '0.0'" 
+            readonly 
+            class="w-full h-[42px] border border-[#D1D5DB] rounded-[8px] bg-white pl-4 pr-10 font-roboto text-[14px] text-[#ADAEBC] box-border focus:outline-none focus:border-[#D1D5DB] focus:shadow-none" 
+          />
+          <span class="absolute right-3 font-roboto text-[14px] text-[#6B7280] pointer-events-none">{{ selectedUnit === 'cm' ? 'cm' : 'in' }}</span>
+        </div>
+      </div>
+      <div class="flex flex-col gap-2">
+        <span class="font-roboto text-[14px] text-[#4B5563] font-medium">Waist</span>
+        <div class="relative flex items-center">
+          <input 
+            type="text" 
+            [value]="results ? (selectedUnit === 'cm' ? results.waist.cm : results.waist.inch) : '0.0'" 
+            readonly 
+            class="w-full h-[42px] border border-[#D1D5DB] rounded-[8px] bg-white pl-4 pr-10 font-roboto text-[14px] text-[#ADAEBC] box-border focus:outline-none focus:border-[#D1D5DB] focus:shadow-none" 
+          />
+          <span class="absolute right-3 font-roboto text-[14px] text-[#6B7280] pointer-events-none">{{ selectedUnit === 'cm' ? 'cm' : 'in' }}</span>
+        </div>
+      </div>
+      <div class="flex flex-col gap-2">
+        <span class="font-roboto text-[14px] text-[#4B5563] font-medium">Hips</span>
+        <div class="relative flex items-center">
+          <input 
+            type="text" 
+            [value]="results ? (selectedUnit === 'cm' ? results.hips.cm : results.hips.inch) : '0.0'" 
+            readonly 
+            class="w-full h-[42px] border border-[#D1D5DB] rounded-[8px] bg-white pl-4 pr-10 font-roboto text-[14px] text-[#ADAEBC] box-border focus:outline-none focus:border-[#D1D5DB] focus:shadow-none" 
+          />
+          <span class="absolute right-3 font-roboto text-[14px] text-[#6B7280] pointer-events-none">{{ selectedUnit === 'cm' ? 'cm' : 'in' }}</span>
+        </div>
+      </div>
+      <div class="flex flex-col gap-2">
+        <span class="font-roboto text-[14px] text-[#4B5563] font-medium">Neck</span>
+        <div class="relative flex items-center">
+          <input 
+            type="text" 
+            [value]="results ? (selectedUnit === 'cm' ? results.neck.cm : results.neck.inch) : '0.0'" 
+            readonly 
+            class="w-full h-[42px] border border-[#D1D5DB] rounded-[8px] bg-white pl-4 pr-10 font-roboto text-[14px] text-[#ADAEBC] box-border focus:outline-none focus:border-[#D1D5DB] focus:shadow-none" 
+          />
+          <span class="absolute right-3 font-roboto text-[14px] text-[#6B7280] pointer-events-none">{{ selectedUnit === 'cm' ? 'cm' : 'in' }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="flex justify-end gap-2.5 mt-2 max-md:w-full max-[425px]:flex-col">
+      <button type="button" class="w-[94.36px] h-[42px] border border-[#d1d5db] rounded-[8px] bg-white text-[#374151] font-roboto font-normal text-[14px] leading-[24px] text-center cursor-pointer transition-colors duration-200 inline-flex items-center justify-center box-border hover:bg-gray-50 max-md:flex-1 max-[425px]:w-full max-[425px]:p-2.5" (click)="clearFile()">Reset</button>
+      <button type="button" class="w-[212.92px] h-[42px] bg-[#2563eb] rounded-[8px] border-none text-white font-roboto font-normal text-[14px] leading-[24px] text-center cursor-pointer transition-colors duration-200 inline-flex items-center justify-center box-border disabled:bg-[#e5e7eb] disabled:text-[#9ca3af] disabled:cursor-not-allowed hover:not(:disabled):bg-[#1d4ed8] max-md:flex-1 max-[425px]:w-full max-[425px]:p-2.5" (click)="saveToProfile()">
+        Save measurements
+      </button>
+    </div>
+  </div>
+</div>

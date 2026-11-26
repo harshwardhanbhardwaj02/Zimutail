@@ -1,0 +1,836 @@
+<div class="max-w-[1440px] mx-auto px-6 lg:px-10 py-8 animate-fade-in font-roboto flex flex-col gap-8">
+
+  <!-- ============================================================== -->
+  <!-- 1. HERO BANNER (Figma Note 29: #2563EB to #9810FA, 14px radius)  -->
+  <!-- ============================================================== -->
+  <section class="w-full rounded-[14px] p-6 sm:p-8 text-white relative overflow-hidden shadow-sm"
+           style="background: linear-gradient(90deg, #2563EB 0%, #9810FA 100%);">
+    <div class="max-w-[768px] flex flex-col">
+      <!-- Title -->
+      <h1 class="text-[24px] sm:text-[30px] font-medium text-white m-0 leading-tight sm:leading-[36px] tracking-tight">
+        Welcome back, Sarah! 👋
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="text-[14px] sm:text-[16px] text-[#DBEAFE] m-0 font-normal leading-[22px] sm:leading-[24px] pt-2 sm:pt-3 pb-5 sm:pb-6 max-w-[768px]">
+        Manage your product sizing guides and help customers find their perfect fit.
+      </p>
+
+      <!-- CTA Button -->
+      <div>
+        <app-seller-button variant="hero-white" size="md" icon="plus" [iconStrokeWidth]="2" (btnClick)="createNewGuide()">
+          Create new sizing guide
+        </app-seller-button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- 2. ANALYTICS ROW (3 Columns: Fit, Accuracy Chart, Recent Reviews)-->
+  <!-- ================================================================ -->
+  <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+    <!-- Card 1: Fit Satisfaction (Figma Note 32: 14px radius, 0.8px border) -->
+    <div class="bg-white rounded-[14px] border border-black/10 p-6 flex flex-col shadow-sm min-h-[321px] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_25px_rgba(0,0,0,0.05)]">
+      <!-- Header -->
+      <div class="flex items-center justify-between pb-6">
+        <h2 class="text-[14px] font-medium text-[#364153] m-0">Fit satisfaction</h2>
+        <!-- Exact Figma Star Icon (#FFB900, 20x20) -->
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.60404 1.91249C9.64056 1.83871 9.69697 1.7766 9.76692 1.73318C9.83686 1.68976 9.91755 1.66675 9.99987 1.66675C10.0822 1.66675 10.1629 1.68976 10.2328 1.73318C10.3028 1.7766 10.3592 1.83871 10.3957 1.91249L12.3207 5.81166C12.4475 6.0683 12.6347 6.29033 12.8662 6.4587C13.0977 6.62707 13.3666 6.73675 13.6499 6.77833L17.9549 7.40833C18.0364 7.42015 18.1131 7.45455 18.1761 7.50766C18.2391 7.56076 18.2861 7.63045 18.3116 7.70883C18.337 7.78721 18.3401 7.87116 18.3204 7.95119C18.3006 8.03121 18.2589 8.10412 18.1999 8.16166L15.0865 11.1933C14.8812 11.3934 14.7276 11.6404 14.6389 11.913C14.5502 12.1856 14.5291 12.4757 14.5774 12.7583L15.3124 17.0417C15.3268 17.1232 15.318 17.2071 15.287 17.2839C15.2559 17.3607 15.204 17.4272 15.137 17.4758C15.07 17.5245 14.9907 17.5533 14.9081 17.5591C14.8255 17.5648 14.743 17.5472 14.6699 17.5083L10.8215 15.485C10.568 15.3518 10.2859 15.2823 9.99946 15.2823C9.71306 15.2823 9.43094 15.3518 9.17737 15.485L5.32987 17.5083C5.25681 17.547 5.17437 17.5644 5.09191 17.5585C5.00946 17.5527 4.9303 17.5238 4.86345 17.4752C4.7966 17.4266 4.74473 17.3601 4.71375 17.2835C4.68277 17.2069 4.67392 17.1231 4.68821 17.0417L5.42237 12.7592C5.47087 12.4764 5.44986 12.1862 5.36115 11.9134C5.27245 11.6406 5.11871 11.3935 4.91321 11.1933L1.79987 8.16249C1.74037 8.10502 1.6982 8.03199 1.67817 7.95172C1.65815 7.87145 1.66107 7.78717 1.6866 7.70849C1.71214 7.6298 1.75926 7.55986 1.8226 7.50665C1.88594 7.45343 1.96296 7.41907 2.04487 7.40749L6.34904 6.77833C6.63259 6.73708 6.90186 6.62754 7.13369 6.45915C7.36552 6.29076 7.55296 6.06855 7.67987 5.81166L9.60404 1.91249Z" fill="#FFB900" stroke="#FFB900" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- Metric Value & Trend -->
+      <div class="flex items-baseline gap-2">
+        <span class="text-[36px] font-bold text-[#1E2939] leading-none">89%</span>
+        <span class="inline-flex items-center gap-1 text-[14px] font-normal text-[#00A63E]">
+          <!-- Exact Figma Trend Icon (same as stat cards) -->
+          <svg class="w-4 h-4 text-[#00A63E] shrink-0" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14.6663 4.66667L8.99967 10.3333L5.66634 7.00001L1.33301 11.3333" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10.667 4.66667H14.667V8.66667" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          +4%
+        </span>
+      </div>
+      <p class="text-[12px] text-[#6A7282] mt-1 m-0">Overall customer satisfaction rate</p>
+
+      <!-- Sub Pills (Figma: #FAF5FF & #EFF6FF, exact vectors) -->
+      <div class="grid grid-cols-2 gap-4 mt-5">
+        <!-- AI Measure -->
+        <div class="bg-[#FAF5FF] rounded-[10px] p-4 flex flex-col">
+          <div class="flex items-center gap-1.5 text-[12px] font-medium text-[#9810FA]">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9.33301 7.58333L12.3798 9.61449C12.4237 9.64372 12.4747 9.66049 12.5274 9.66301C12.5801 9.66553 12.6325 9.65371 12.679 9.62881C12.7255 9.60391 12.7644 9.56685 12.7915 9.5216C12.8186 9.47635 12.833 9.42458 12.833 9.37183V4.59083C12.833 4.53951 12.8195 4.48909 12.7938 4.44467C12.7681 4.40025 12.7311 4.3634 12.6866 4.33783C12.6421 4.31227 12.5917 4.2989 12.5404 4.29907C12.489 4.29925 12.4387 4.31296 12.3943 4.33883L9.33301 6.12499" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round" stroke="#9810FA"/>
+              <path d="M2.33366 3.5H8.16699C8.81132 3.5 9.33366 4.02233 9.33366 4.66667V9.33333C9.33366 9.97767 8.81132 10.5 8.16699 10.5H2.33366C1.68933 10.5 1.16699 9.97767 1.16699 9.33333V4.66667C1.16699 4.02233 1.68933 3.5 2.33366 3.5Z" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round" stroke="#9810FA"/>
+            </svg>
+            <span>AI Measure</span>
+          </div>
+          <span class="text-[22px] font-bold text-[#6E11B0] mt-1.5 block leading-7">94%</span>
+          <span class="text-[11px] text-[#AD46FF]">accuracy</span>
+        </div>
+
+        <!-- Manual (Figma: Measuring Tape vector, stroke #155DFC) -->
+        <div class="bg-[#EFF6FF] rounded-[10px] p-4 flex flex-col">
+          <div class="flex items-center gap-1.5 text-[12px] font-medium text-[#155DFC]">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.4254 8.92501C12.5559 9.05507 12.6594 9.20962 12.7301 9.37979C12.8008 9.54997 12.8371 9.73241 12.8371 9.91667C12.8371 10.1009 12.8008 10.2834 12.7301 10.4536C12.6594 10.6237 12.5559 10.7783 12.4254 10.9083L10.9087 12.425C10.7786 12.5555 10.6241 12.6591 10.4539 12.7297C10.2837 12.8004 10.1013 12.8368 9.91704 12.8368C9.73278 12.8368 9.55033 12.8004 9.38016 12.7297C9.20999 12.6591 9.05544 12.5555 8.92537 12.425L1.57537 5.07501C1.3132 4.81156 1.16602 4.45501 1.16602 4.08334C1.16602 3.71167 1.3132 3.35512 1.57537 3.09167L3.09204 1.57501C3.35549 1.31283 3.71203 1.16565 4.08371 1.16565C4.45538 1.16565 4.81193 1.31283 5.07537 1.57501L12.4254 8.92501Z" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round" stroke="#155DFC"/>
+              <path d="M8.45801 7.29167L9.62467 6.125" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round" stroke="#155DFC"/>
+              <path d="M6.70801 5.54167L7.87467 4.375" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round" stroke="#155DFC"/>
+              <path d="M4.95801 3.79167L6.12467 2.625" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round" stroke="#155DFC"/>
+              <path d="M10.208 9.04167L11.3747 7.875" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round" stroke="#155DFC"/>
+            </svg>
+            <span>Manual</span>
+          </div>
+          <span class="text-[22px] font-bold text-[#193CB8] mt-1.5 block leading-7">81%</span>
+          <span class="text-[11px] text-[#2B7FFF]">accuracy</span>
+        </div>
+      </div>
+
+      <!-- Footer Link (Figma: sits naturally below pills, no excess gap) -->
+      <div class="flex items-center justify-between mt-6">
+        <span class="text-[12px] text-[#6A7282]">344 total reviews</span>
+        <a href="javascript:void(0)" class="group text-[14px] font-medium text-[#155DFC] hover:text-[#104ECB] flex items-center gap-1 no-underline cursor-pointer transition-colors">
+          View all
+          <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2.5 6H9.5"/>
+            <path d="M6 2.5L9.5 6L6 9.5"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Card 2: AI vs Manual Accuracy (Bar Chart) -->
+    <div class="bg-white rounded-[14px] border border-black/10 p-6 flex flex-col shadow-sm min-h-[321px] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_25px_rgba(0,0,0,0.05)]">
+      <!-- Header -->
+      <div class="flex items-center justify-between pb-4">
+        <h2 class="text-[14px] font-medium text-[#364153] m-0">AI vs Manual Accuracy</h2>
+        <!-- Exact Thumbs Up Vector (stroke #99A1AF, stroke-width 1.33) -->
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4.66699 6.66669V14.6667" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#99A1AF"/>
+          <path d="M9.99967 3.91998L9.33301 6.66665H13.2197C13.4267 6.66665 13.6308 6.71484 13.816 6.80741C14.0011 6.89998 14.1621 7.03439 14.2863 7.19998C14.4105 7.36557 14.4945 7.55781 14.5315 7.76147C14.5685 7.96512 14.5576 8.1746 14.4997 8.37331L12.9463 13.7066C12.8656 13.9836 12.6971 14.2269 12.4663 14.4C12.2355 14.5731 11.9548 14.6666 11.6663 14.6666H2.66634C2.31272 14.6666 1.97358 14.5262 1.72353 14.2761C1.47348 14.0261 1.33301 13.6869 1.33301 13.3333V7.99998C1.33301 7.64636 1.47348 7.30722 1.72353 7.05717C1.97358 6.80712 2.31272 6.66665 2.66634 6.66665H4.50634C4.7544 6.66651 4.9975 6.59719 5.20831 6.46646C5.41912 6.33573 5.58929 6.14879 5.69967 5.92665L7.99967 1.33331C8.31406 1.33721 8.6235 1.41209 8.90488 1.55238C9.18625 1.69266 9.43229 1.89472 9.62461 2.14345C9.81693 2.39218 9.95055 2.68115 10.0155 2.98878C10.0804 3.29641 10.075 3.61474 9.99967 3.91998Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#99A1AF"/>
+        </svg>
+      </div>
+
+      <!-- Accuracy Comparison Bar Chart (Interactive hover & focus tooltips with context) -->
+      <div class="relative w-full flex items-start pt-2">
+        
+        <!-- Y-Axis Labels & Tick marks (0% is precisely aligned with the bottom baseline) -->
+        <div class="relative h-[110px] w-8 shrink-0 text-[10px] text-[#666666] select-none">
+          <div class="absolute top-0 right-0 -translate-y-1/2 flex items-center gap-1">
+            <span>100%</span><span class="w-1.5 h-[1px] bg-[#666666]/60"></span>
+          </div>
+          <div class="absolute top-[25%] right-0 -translate-y-1/2 flex items-center gap-1">
+            <span>75%</span><span class="w-1.5 h-[1px] bg-[#666666]/60"></span>
+          </div>
+          <div class="absolute top-[50%] right-0 -translate-y-1/2 flex items-center gap-1">
+            <span>50%</span><span class="w-1.5 h-[1px] bg-[#666666]/60"></span>
+          </div>
+          <div class="absolute top-[75%] right-0 -translate-y-1/2 flex items-center gap-1">
+            <span>25%</span><span class="w-1.5 h-[1px] bg-[#666666]/60"></span>
+          </div>
+          <div class="absolute top-[100%] right-0 -translate-y-1/2 flex items-center gap-1">
+            <span>0%</span><span class="w-1.5 h-[1px] bg-[#666666]/60"></span>
+          </div>
+        </div>
+
+        <!-- Chart Canvas: solid L-axes (left Y-axis and bottom baseline) without dashed lines -->
+        <div class="flex-1 h-[110px] relative border-l border-b border-[#666666]/50">
+          
+          <!-- Bars (sitting directly on the 0% baseline) -->
+          <div class="absolute inset-0 flex justify-around items-end px-3">
+            @for (item of accuracyChartData; track item.category) {
+              <div class="flex items-end gap-1.5 h-full">
+                <!-- AI Bar -->
+                @if (item.ai !== null) {
+                  <div class="relative h-full flex items-end">
+                    @if (hoveredChartBar()?.category === item.category && hoveredChartBar()?.method === 'AI') {
+                      <div class="absolute left-1/2 -translate-x-1/2 bottom-[calc(100%+6px)] z-20 pointer-events-none bg-[#111827] text-white rounded-[8px] px-2.5 py-1.5 shadow-lg whitespace-nowrap animate-fade-in">
+                        <div class="flex items-center gap-1.5 text-[10px] text-gray-300 leading-tight">
+                          <span class="w-2 h-2 rounded-full bg-[#AD46FF] shrink-0"></span>
+                          <span>{{ item.category }} · AI</span>
+                        </div>
+                        <div class="text-[12px] font-semibold text-white leading-tight mt-0.5">{{ item.ai }}% accuracy</div>
+                        <div class="text-[10px] text-[#D8B4FE] leading-tight mt-0.5">{{ hoveredChartBar()?.context }}</div>
+                        <div class="w-2 h-2 bg-[#111827] rotate-45 absolute left-1/2 -translate-x-1/2 -bottom-1"></div>
+                      </div>
+                    }
+                    <button type="button"
+                            (mouseenter)="onChartBarEnter(item, 'AI')"
+                            (mouseleave)="onChartBarLeave()"
+                            (focus)="onChartBarEnter(item, 'AI')"
+                            (blur)="onChartBarLeave()"
+                            [attr.aria-label]="item.category + ' AI accuracy ' + item.ai + '%'"
+                            [class.opacity-50]="isBarDimmed(item.category, 'AI')"
+                            class="w-3.5 bg-[#8B5CF6] rounded-t-[2px] border-0 p-0 cursor-pointer origin-bottom transition-all duration-200 hover:scale-y-[1.03] hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
+                            [style.height.%]="item.ai">
+                    </button>
+                  </div>
+                } @else {
+                  <div class="w-3.5 bg-transparent" style="height: 0%;"></div>
+                }
+
+                <!-- Manual Bar -->
+                <div class="relative h-full flex items-end">
+                  @if (hoveredChartBar()?.category === item.category && hoveredChartBar()?.method === 'Manual') {
+                    <div class="absolute left-1/2 -translate-x-1/2 bottom-[calc(100%+6px)] z-20 pointer-events-none bg-[#111827] text-white rounded-[8px] px-2.5 py-1.5 shadow-lg whitespace-nowrap animate-fade-in">
+                      <div class="flex items-center gap-1.5 text-[10px] text-gray-300 leading-tight">
+                        <span class="w-2 h-2 rounded-full bg-[#3B82F6] shrink-0"></span>
+                        <span>{{ item.category }} · Manual</span>
+                      </div>
+                      <div class="text-[12px] font-semibold text-white leading-tight mt-0.5">{{ item.manual }}% accuracy</div>
+                      <div class="text-[10px] text-[#93C5FD] leading-tight mt-0.5">{{ hoveredChartBar()?.context }}</div>
+                      <div class="w-2 h-2 bg-[#111827] rotate-45 absolute left-1/2 -translate-x-1/2 -bottom-1"></div>
+                    </div>
+                  }
+                  <button type="button"
+                          (mouseenter)="onChartBarEnter(item, 'Manual')"
+                          (mouseleave)="onChartBarLeave()"
+                          (focus)="onChartBarEnter(item, 'Manual')"
+                          (blur)="onChartBarLeave()"
+                          [attr.aria-label]="item.category + ' Manual accuracy ' + item.manual + '%'"
+                          [class.opacity-50]="isBarDimmed(item.category, 'Manual')"
+                          class="w-3.5 bg-[#3B82F6] rounded-t-[2px] border-0 p-0 cursor-pointer origin-bottom transition-all duration-200 hover:scale-y-[1.03] hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
+                          [style.height.%]="item.manual">
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+
+          <!-- Category Ticks & Labels (small vertical lines pointing downwards below the horizontal line of 0%) -->
+          <div class="absolute top-[110px] inset-x-0 flex justify-around items-start px-3">
+            @for (item of accuracyChartData; track item.category) {
+              <div class="flex flex-col items-center">
+                <span class="w-[1px] h-1.5 bg-[#666666]/60"></span>
+                <span class="text-[11px] font-normal mt-1 transition-colors duration-150"
+                      [ngClass]="hoveredChartBar()?.category === item.category ? 'text-[#111827] font-medium' : 'text-[#666666]'">
+                  {{ item.category }}
+                </span>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Legend (Figma: left-aligned, close to above graph, circle swatches, interactive series highlight) -->
+      <div class="flex items-center gap-4 mt-8">
+        <div class="flex items-center gap-2 text-[12px] text-[#6A7282] cursor-pointer transition-colors duration-150 hover:text-[#111827]"
+             (mouseenter)="onLegendEnter('AI')"
+             (mouseleave)="onLegendLeave()">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#AD46FF] inline-block shrink-0"></span>
+          <span>AI</span>
+        </div>
+        <div class="flex items-center gap-2 text-[12px] text-[#6A7282] cursor-pointer transition-colors duration-150 hover:text-[#111827]"
+             (mouseenter)="onLegendEnter('Manual')"
+             (mouseleave)="onLegendLeave()">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#2B7FFF] inline-block shrink-0"></span>
+          <span>Manual</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: Recent Reviews (Figma: 28x28 gradient avatars, 12x12 Figma stars, badge icons) -->
+    <div class="bg-white rounded-[14px] border border-black/10 p-6 flex flex-col justify-between shadow-sm min-h-[321px] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_25px_rgba(0,0,0,0.05)]">
+      <div>
+        <!-- Header -->
+        <div class="flex items-center justify-between pb-3">
+          <h2 class="text-[14px] font-medium text-[#364153] m-0">Recent Reviews</h2>
+          <a href="javascript:void(0)" class="group text-[12px] font-medium text-[#155DFC] hover:text-[#104ECB] flex items-center gap-1 no-underline transition-colors">
+            See all
+            <svg class="w-3 h-3 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2.5 6H9.5"/>
+              <path d="M6 2.5L9.5 6L6 9.5"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Reviews List (Exact Figma text, 28x28 avatars, 12x12 Figma star path, tag icons) -->
+        <div class="flex flex-col gap-2.5">
+          @for (review of reviews; track review.name) {
+            <div class="flex items-start gap-2.5 rounded-[8px] px-1.5 py-1 -mx-1.5 transition-colors duration-150 hover:bg-[#F9FAFB]">
+              
+              <!-- Avatar Circle (Figma: 28x28 rounded-full gradient #51A2FF to #AD46FF) -->
+              <div class="w-7 h-7 rounded-full flex items-center justify-center text-white text-[11px] font-semibold shrink-0 mt-0.5"
+                   style="background: linear-gradient(135deg, #51A2FF 0%, #AD46FF 100%);">
+                {{ review.initials }}
+              </div>
+
+              <!-- Review Info Column -->
+              <div class="flex flex-col flex-1 min-w-0">
+                <div class="flex items-center justify-between">
+                  <span class="text-[12px] font-medium text-[#1E2939] leading-4">{{ review.name }}</span>
+                  
+                  <!-- 5 Amber Stars (Figma exact SVG path: 12x12px #FFB900) -->
+                  <div class="flex items-center gap-0.5">
+                    @for (star of [1,2,3,4,5]; track star) {
+                      <svg class="w-3 h-3 shrink-0" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9.60404 1.91249C9.64056 1.83871 9.69697 1.7766 9.76692 1.73318C9.83686 1.68976 9.91755 1.66675 9.99987 1.66675C10.0822 1.66675 10.1629 1.68976 10.2328 1.73318C10.3028 1.7766 10.3592 1.83871 10.3957 1.91249L12.3207 5.81166C12.4475 6.0683 12.6347 6.29033 12.8662 6.4587C13.0977 6.62707 13.3666 6.73675 13.6499 6.77833L17.9549 7.40833C18.0364 7.42015 18.1131 7.45455 18.1761 7.50766C18.2391 7.56076 18.2861 7.63045 18.3116 7.70883C18.337 7.78721 18.3401 7.87116 18.3204 7.95119C18.3006 8.03121 18.2589 8.10412 18.1999 8.16166L15.0865 11.1933C14.8812 11.3934 14.7276 11.6404 14.6389 11.913C14.5502 12.1856 14.5291 12.4757 14.5774 12.7583L15.3124 17.0417C15.3268 17.1232 15.318 17.2071 15.287 17.2839C15.2559 17.3607 15.204 17.4272 15.137 17.4758C15.07 17.5245 14.9907 17.5533 14.9081 17.5591C14.8255 17.5648 14.743 17.5472 14.6699 17.5083L10.8215 15.485C10.568 15.3518 10.2859 15.2823 9.99946 15.2823C9.71306 15.2823 9.43094 15.3518 9.17737 15.485L5.32987 17.5083C5.25681 17.547 5.17437 17.5644 5.09191 17.5585C5.00946 17.5527 4.9303 17.5238 4.86345 17.4752C4.7966 17.4266 4.74473 17.3601 4.71375 17.2835C4.68277 17.2069 4.67392 17.1231 4.68821 17.0417L5.42237 12.7592C5.47087 12.4764 5.44986 12.1862 5.36115 11.9134C5.27245 11.6406 5.11871 11.3935 4.91321 11.1933L1.79987 8.16249C1.74037 8.10502 1.6982 8.03199 1.67817 7.95172C1.65815 7.87145 1.66107 7.78717 1.6866 7.70849C1.71214 7.6298 1.75926 7.55986 1.8226 7.50665C1.88594 7.45343 1.96296 7.41907 2.04487 7.40749L6.34904 6.77833C6.63259 6.73708 6.90186 6.62754 7.13369 6.45915C7.36552 6.29076 7.55296 6.06855 7.67987 5.81166L9.60404 1.91249Z" fill="#FFB900" stroke="#FFB900" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    }
+                  </div>
+                </div>
+
+                <span class="text-[11px] text-[#6A7282] mt-0.5">{{ review.product }}</span>
+                <!-- Exact Figma 1-line / compact feedback text -->
+                <p class="text-[12px] text-[#4A5565] m-0 mt-0.5 leading-[16px] font-normal">{{ review.comment }}</p>
+
+                <!-- Badge with mini Vector icon & TimeAgo -->
+                <div class="flex items-center gap-2 mt-1.5">
+                  @if (review.type === 'AI') {
+                    <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[6px] text-[10px] font-medium bg-[#F3E8FF] text-[#8200DB]">
+                      <!-- Mini Camera Icon -->
+                      <svg class="w-2.5 h-2.5 shrink-0" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9.33301 7.58333L12.3798 9.61449C12.4237 9.64372 12.4747 9.66049 12.5274 9.66301C12.5801 9.66553 12.6325 9.65371 12.679 9.62881C12.7255 9.60391 12.7644 9.56685 12.7915 9.5216C12.8186 9.47635 12.833 9.42458 12.833 9.37183V4.59083C12.833 4.53951 12.8195 4.48909 12.7938 4.44467C12.7681 4.40025 12.7311 4.3634 12.6866 4.33783C12.6421 4.31227 12.5917 4.2989 12.5404 4.29907C12.489 4.29925 12.4387 4.31296 12.3943 4.33883L9.33301 6.12499" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+                        <path d="M2.33366 3.5H8.16699C8.81132 3.5 9.33366 4.02233 9.33366 4.66667V9.33333C9.33366 9.97767 8.81132 10.5 8.16699 10.5H2.33366C1.68933 10.5 1.16699 9.97767 1.16699 9.33333V4.66667C1.16699 4.02233 1.68933 3.5 2.33366 3.5Z" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+                      </svg>
+                      <span>AI</span>
+                    </span>
+                  } @else {
+                    <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[6px] text-[10px] font-medium bg-[#DBEAFE] text-[#1447E6]">
+                      <!-- Mini Tape Measure Icon -->
+                      <svg class="w-2.5 h-2.5 shrink-0" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12.4254 8.92501C12.5559 9.05507 12.6594 9.20962 12.7301 9.37979C12.8008 9.54997 12.8371 9.73241 12.8371 9.91667C12.8371 10.1009 12.8008 10.2834 12.7301 10.4536C12.6594 10.6237 12.5559 10.7783 12.4254 10.9083L10.9087 12.425C10.7786 12.5555 10.6241 12.6591 10.4539 12.7297C10.2837 12.8004 10.1013 12.8368 9.91704 12.8368C9.73278 12.8368 9.55033 12.8004 9.38016 12.7297C9.20999 12.6591 9.05544 12.5555 8.92537 12.425L1.57537 5.07501C1.3132 4.81156 1.16602 4.45501 1.16602 4.08334C1.16602 3.71167 1.3132 3.35512 1.57537 3.09167L3.09204 1.57501C3.35549 1.31283 3.71203 1.16565 4.08371 1.16565C4.45538 1.16565 4.81193 1.31283 5.07537 1.57501L12.4254 8.92501Z" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+                        <path d="M8.45801 7.29167L9.62467 6.125" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+                        <path d="M6.70801 5.54167L7.87467 4.375" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+                        <path d="M4.95801 3.79167L6.12467 2.625" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+                        <path d="M10.208 9.04167L11.3747 7.875" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+                      </svg>
+                      <span>Manual</span>
+                    </span>
+                  }
+                  <span class="text-[10px] text-[#99A1AF]">{{ review.timeAgo }}</span>
+                </div>
+              </div>
+
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- 3. FOUR QUICK STAT CARDS (Reusing app-seller-stat-card Component)-->
+  <!-- ================================================================ -->
+  <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+    <app-seller-stat-card 
+      title="Total Products"
+      [value]="totalProductsCount()"
+      trend="12% from last month"
+      iconType="box"
+      iconBgColor="#DBEAFE"
+      iconColor="#155DFC">
+    </app-seller-stat-card>
+
+    <app-seller-stat-card 
+      title="Active Guides"
+      [value]="activeProductsCount()"
+      subtext="All systems operational"
+      iconType="check"
+      iconBgColor="#DCFCE7"
+      iconColor="#00A63E">
+    </app-seller-stat-card>
+
+    <app-seller-stat-card 
+      title="AI Enabled"
+      [value]="aiEnabledCount()"
+      subtext="Video measurement active"
+      iconType="video"
+      iconBgColor="#F3E8FF"
+      iconColor="#9810FA">
+    </app-seller-stat-card>
+
+    <app-seller-stat-card 
+      title="Avg. Sizes"
+      [value]="avgSizesCount()"
+      subtext="Per product"
+      iconType="ruler"
+      iconBgColor="#FFEDD4"
+      iconColor="#F54900">
+    </app-seller-stat-card>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- 4. YOUR PRODUCTS WITH SIZING GUIDES (Figma Table with Real Photos)-->
+  <!-- ================================================================ -->
+  <section class="bg-white rounded-[14px] border border-black/10 p-4 sm:p-6 shadow-sm flex flex-col gap-5">
+    
+    <!-- Table Header & Actions (Desktop/Tablet: single row; Mobile: two-tier layout Figma #553:18263) -->
+    <!-- Hidden CSV Input for Quick Import -->
+    <input #dashboardCsvInput type="file" accept=".csv" (change)="onCsvUpload($event)" class="hidden" />
+
+    <!-- Desktop / Tablet Header -->
+    <div class="hidden sm:flex items-center justify-between gap-4">
+      <h2 class="text-[16px] font-medium text-[#0A0A0A] m-0">Your Products with Sizing Guides</h2>
+      <div class="flex items-center gap-2.5">
+        <app-seller-button variant="outline-brand" size="sm" icon="download" [iconStrokeWidth]="1.8" (btnClick)="downloadTemplate()">
+          Download Template
+        </app-seller-button>
+
+        <app-seller-button variant="outline-ai" size="sm" icon="upload" [iconStrokeWidth]="1.8" (btnClick)="dashboardCsvInput.click()">
+          Upload CSV
+        </app-seller-button>
+
+        <app-seller-button variant="outline" size="sm" icon="plus" [iconStrokeWidth]="2" (btnClick)="createNewGuide()">
+          Add New
+        </app-seller-button>
+      </div>
+    </div>
+
+    <!-- Mobile Header (Figma #553:18263) -->
+    <div class="flex sm:hidden flex-col gap-3">
+      <!-- Title + Add New row -->
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-[15px] font-medium text-[#0A0A0A] m-0">Your Products with Sizing Guides</h2>
+        <div class="shrink-0">
+          <app-seller-button variant="outline" size="sm" icon="plus" [iconStrokeWidth]="2" (btnClick)="createNewGuide()">
+            Add New
+          </app-seller-button>
+        </div>
+      </div>
+
+      <!-- Actions Row: 50/50 split -->
+      <div class="grid grid-cols-2 gap-2 w-full">
+        <app-seller-button variant="outline-brand" size="sm" icon="download" [iconStrokeWidth]="1.8" customClass="w-full justify-center" (btnClick)="downloadTemplate()">
+          Template
+        </app-seller-button>
+        <app-seller-button variant="outline-ai" size="sm" icon="upload" [iconStrokeWidth]="1.8" customClass="w-full justify-center" (btnClick)="dashboardCsvInput.click()">
+          Upload CSV
+        </app-seller-button>
+      </div>
+    </div>
+
+    <!-- Search & Filter Controls (Figma: Search input + Filter button with popover) -->
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
+      <!-- Search Input -->
+      <div class="relative w-full sm:w-[384px]">
+        <input type="text" 
+               [value]="searchQuery()"
+               (input)="onSearch($event)"
+               placeholder="Search products..." 
+               class="w-full h-9 pl-9 pr-4 bg-[#F3F3F5] border border-black/10 rounded-[8px] text-[14px] text-[#0A0A0A] placeholder-[#717182] focus:outline-none focus:ring-2 focus:ring-[#155DFC] focus:bg-white transition-all"/>
+        <app-seller-icon name="search" [size]="16" [strokeWidth]="2" customClass="text-[#717182] absolute left-3 top-2.5 shrink-0"></app-seller-icon>
+      </div>
+
+      <!-- Status Filter Dropdown -->
+      <div class="relative shrink-0">
+        <button type="button" 
+                (click)="toggleFilterMenu()"
+                [class.bg-blue-50]="statusFilter() !== 'All'"
+                [class.border-[#155DFC]]="statusFilter() !== 'All'"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 h-8 bg-white border border-black/10 rounded-[8px] text-[14px] font-medium text-[#0A0A0A] hover:bg-gray-50 transition-colors cursor-pointer">
+          <app-seller-icon name="filter" [size]="16" [strokeWidth]="2" customClass="text-[#0A0A0A] shrink-0"></app-seller-icon>
+          <span>{{ statusFilter() === 'All' ? 'Filter by Status' : 'Status: ' + statusFilter() }}</span>
+        </button>
+
+        <!-- Dropdown Popover -->
+        @if (filterMenuOpen()) {
+          <div class="absolute right-0 top-10 w-48 bg-white rounded-xl shadow-xl border border-gray-100 py-1.5 z-30 animate-fade-in">
+            <div class="px-3 py-1.5 text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
+              Filter by status
+            </div>
+            
+            <button type="button" 
+                    (click)="setStatusFilter('All')"
+                    class="w-full px-3 py-2 text-left text-[13px] flex items-center justify-between hover:bg-gray-50 transition-colors cursor-pointer"
+                    [class.text-[#155DFC]]="statusFilter() === 'All'"
+                    [class.font-medium]="statusFilter() === 'All'">
+              <span>All Products ({{ totalProductsCount() }})</span>
+              @if (statusFilter() === 'All') {
+                <app-seller-icon name="check" [size]="14" [strokeWidth]="2.5" customClass="text-[#155DFC]"></app-seller-icon>
+              }
+            </button>
+
+            <button type="button" 
+                    (click)="setStatusFilter('Active')"
+                    class="w-full px-3 py-2 text-left text-[13px] flex items-center justify-between hover:bg-gray-50 transition-colors cursor-pointer"
+                    [class.text-[#155DFC]]="statusFilter() === 'Active'"
+                    [class.font-medium]="statusFilter() === 'Active'">
+              <span>Active ({{ activeProductsCount() }})</span>
+              @if (statusFilter() === 'Active') {
+                <app-seller-icon name="check" [size]="14" [strokeWidth]="2.5" customClass="text-[#155DFC]"></app-seller-icon>
+              }
+            </button>
+
+            <button type="button" 
+                    (click)="setStatusFilter('Draft')"
+                    class="w-full px-3 py-2 text-left text-[13px] flex items-center justify-between hover:bg-gray-50 transition-colors cursor-pointer"
+                    [class.text-[#155DFC]]="statusFilter() === 'Draft'"
+                    [class.font-medium]="statusFilter() === 'Draft'">
+              <span>Draft ({{ draftProductsCount() }})</span>
+              @if (statusFilter() === 'Draft') {
+                <app-seller-icon name="check" [size]="14" [strokeWidth]="2.5" customClass="text-[#155DFC]"></app-seller-icon>
+              }
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Empty State (Figma Note 35: Empty State #541:5275) -->
+    @if (filteredProducts().length === 0) {
+      <div class="border-2 border-dashed border-[#D1D5DC] bg-[#F9FAFB] rounded-[10px] p-8 text-center flex flex-col items-center justify-center gap-3 my-2">
+        <div class="w-12 h-12 rounded-full bg-white border border-[#E5E7EB] flex items-center justify-center text-gray-400">
+          <app-seller-icon name="box" [size]="24" [strokeWidth]="1.8"></app-seller-icon>
+        </div>
+        <div>
+          <h3 class="text-[15px] font-medium text-[#0A0A0A] m-0">No products found</h3>
+          <p class="text-[13px] text-[#6A7282] m-0 mt-1">No products match your search or filter criteria.</p>
+        </div>
+        <button type="button" 
+                (click)="resetFilters()"
+                class="px-3.5 py-1.5 text-[13px] font-medium text-[#155DFC] bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors cursor-pointer">
+          Reset filters
+        </button>
+      </div>
+    }
+
+    <!-- Mobile Products Card List (Figma Breakpoint=Mobile #553:17713) -->
+    @if (filteredProducts().length > 0) {
+      <div class="flex md:hidden flex-col divide-y divide-gray-100">
+        @for (prod of filteredProducts(); track prod.id) {
+          <div (click)="viewPublicGuide(prod)"
+               class="py-3.5 px-2 -mx-2 rounded-[10px] flex items-center justify-between gap-3 transition-colors duration-150 hover:bg-gray-50/70 cursor-pointer">
+            <!-- Left: Thumbnail + Product Name & Brand -->
+            <div class="flex items-center gap-3 min-w-0">
+              <img [src]="prod.imageUrl" 
+                   [alt]="prod.name" 
+                   class="w-12 h-12 rounded-[10px] object-cover border border-gray-200/80 shrink-0 bg-gray-50"/>
+              <div class="flex flex-col min-w-0">
+                <span class="font-medium text-[15px] text-[#0A0A0A] truncate leading-snug">{{ prod.name }}</span>
+                <span class="text-[12px] text-[#6A7282]">{{ prod.brand }} · {{ prod.fitType }}</span>
+              </div>
+            </div>
+
+            <!-- Right: Status Badge + Actions -->
+            <div class="flex items-center gap-2 shrink-0 relative">
+              <div class="flex flex-col items-end gap-1">
+                <app-seller-badge [tone]="prod.status === 'Active' ? 'success' : 'neutral'" shape="rounded">
+                  {{ prod.status }}
+                </app-seller-badge>
+                <span class="text-[11px] text-[#6A7282] flex items-center gap-1">
+                  <app-seller-icon name="calendar" [size]="12" [strokeWidth]="1.8" customClass="text-[#6A7282]"></app-seller-icon>
+                  {{ prod.updatedTime }}
+                </span>
+              </div>
+
+              <!-- Row Actions Menu Trigger -->
+              <div class="relative">
+                <button type="button" 
+                        (click)="toggleRowMenu(prod.id, $event)"
+                        class="p-1 text-gray-400 hover:text-gray-700 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer" 
+                        aria-label="Row actions">
+                  <app-seller-icon name="more-vertical" [size]="16" [strokeWidth]="2" customClass="text-[#0A0A0A]"></app-seller-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Desktop / Tablet Table Viewport (Figma Note 35: Tablet hides SKU, Colors, Fit Type, Features) -->
+      <div class="hidden md:block overflow-x-auto -mx-4 sm:-mx-6 px-4 sm:px-6">
+        <table class="w-full border-collapse text-left text-[14px]">
+          <thead>
+            <tr class="border-b border-gray-200 text-[#4A5565] font-bold text-[14px]">
+              <th class="py-3 px-4 font-bold">Product</th>
+              <th class="py-3 px-4 font-bold hidden xl:table-cell">SKU</th>
+              <th class="py-3 px-4 font-bold">Category</th>
+              <th class="py-3 px-4 font-bold hidden xl:table-cell">Colors</th>
+              <th class="py-3 px-4 font-bold">Sizes</th>
+              <th class="py-3 px-4 font-bold hidden xl:table-cell">Fit Type</th>
+              <th class="py-3 px-4 font-bold hidden xl:table-cell">Features</th>
+              <th class="py-3 px-4 font-bold">Status</th>
+              <th class="py-3 px-4 font-bold text-right"></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            @for (prod of filteredProducts(); track prod.id) {
+              <tr (click)="viewPublicGuide(prod)"
+                  class="hover:bg-gray-50/70 transition-colors duration-150 cursor-pointer">
+                
+                <!-- Product info (Figma: 48x48 rounded-[10px] Thumbnail + 16px title + 12px brand) -->
+                <td class="py-3 px-4">
+                  <div class="flex items-center gap-3">
+                    <img [src]="prod.imageUrl" 
+                         [alt]="prod.name" 
+                         class="w-12 h-12 rounded-[10px] object-cover border border-gray-200/80 shrink-0 bg-gray-50"/>
+                    <div class="flex flex-col">
+                      <span class="font-medium text-[16px] text-[#0A0A0A] leading-6">{{ prod.name }}</span>
+                      <span class="text-[12px] text-[#6A7282]">{{ prod.brand }}</span>
+                    </div>
+                  </div>
+                </td>
+
+                <!-- SKU (Figma Note 35: hidden on Tablet, visible on Desktop xl) -->
+                <td class="py-3 px-4 text-[12px] text-[#4A5565] font-mono hidden xl:table-cell">
+                  <span class="inline-flex items-center gap-1.5">
+                    <app-seller-icon name="tag" [size]="14" [strokeWidth]="1.8" customClass="text-[#99A1AF] shrink-0"></app-seller-icon>
+                    <span>{{ prod.sku }}</span>
+                  </span>
+                </td>
+
+                <!-- Category (Figma: 14px regular #0A0A0A + 12px #6A7282) -->
+                <td class="py-3 px-4">
+                  <div class="flex flex-col">
+                    <span class="text-[#0A0A0A] font-normal leading-5">{{ prod.category }}</span>
+                    <span class="text-[12px] text-[#6A7282]">{{ prod.subcategory }}</span>
+                  </div>
+                </td>
+
+                <!-- Colors (Figma Note 35: hidden on Tablet, visible on Desktop xl) -->
+                <td class="py-3 px-4 hidden xl:table-cell">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    @for (c of prod.colors; track c.name) {
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[12px] font-medium bg-[#F9FAFB] border border-gray-200 text-[#364153]">
+                        <span class="w-3 h-3 rounded-full shrink-0 border border-black/10" 
+                              [style.backgroundColor]="c.hex"></span>
+                        <span>{{ c.name }}</span>
+                      </span>
+                    }
+                  </div>
+                </td>
+
+                <!-- Sizes Count -->
+                <td class="py-3 px-4 text-[#0A0A0A] font-normal">
+                  {{ prod.sizesCount }} sizes
+                </td>
+
+                <!-- Fit Type (Figma Note 35: hidden on Tablet, visible on Desktop xl) -->
+                <td class="py-3 px-4 text-[#0A0A0A] font-normal hidden xl:table-cell">
+                  {{ prod.fitType }}
+                </td>
+
+                <!-- Features (Figma Note 35: hidden on Tablet, visible on Desktop xl) -->
+                <td class="py-3 px-4 hidden xl:table-cell">
+                  <div class="flex flex-col gap-1 items-start">
+                    
+                    <!-- AI Enabled Pill -->
+                    <app-seller-badge [tone]="prod.features.ai ? 'ai' : 'ai-off'" icon="video" shape="rounded">
+                      AI Enabled
+                    </app-seller-badge>
+
+                    <!-- Manual Pill -->
+                    <app-seller-badge [tone]="prod.features.manual ? 'manual' : 'manual-off'" icon="ruler" shape="rounded">
+                      Manual
+                    </app-seller-badge>
+
+                  </div>
+                </td>
+
+                <!-- Status (Figma: Active green #DCFCE7 / Draft gray #F3F4F6 + Calendar icon & time) -->
+                <td class="py-3 px-4">
+                  <div class="flex flex-col">
+                    <app-seller-badge [tone]="prod.status === 'Active' ? 'success' : 'neutral'" shape="rounded">
+                      {{ prod.status }}
+                    </app-seller-badge>
+                    <span class="text-[12px] text-[#6A7282] mt-1 flex items-center gap-1">
+                      <app-seller-icon name="calendar" [size]="12" [strokeWidth]="1.8" customClass="text-[#6A7282]"></app-seller-icon>
+                      {{ prod.updatedTime }}
+                    </span>
+                  </div>
+                </td>
+
+                <!-- Action Menu Dots with dropdown -->
+                <td class="py-3 px-4 text-right relative">
+                  <button type="button" 
+                          (click)="toggleRowMenu(prod.id, $event)"
+                          class="p-1.5 text-gray-400 hover:text-gray-700 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer" 
+                          aria-label="Row actions">
+                    <app-seller-icon name="more-vertical" [size]="16" [strokeWidth]="2" customClass="text-[#0A0A0A]"></app-seller-icon>
+                  </button>
+                </td>
+
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- 5. NEED HELP SETTING UP SIZING GUIDES? (Help Banner, 1095x101px) -->
+  <!-- ================================================================ -->
+  <section class="rounded-[14px] p-6 border border-[#BEDBFF] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm transition-shadow duration-200 hover:shadow-md"
+           style="background: linear-gradient(90deg, #EFF6FF 0%, #FAF5FF 100%);">
+    <div class="flex flex-col gap-1">
+      <h3 class="text-[18px] font-medium text-[#0A0A0A] m-0">Need help setting up sizing guides?</h3>
+      <p class="text-[14px] text-[#4A5565] m-0">Check out our documentation and video tutorials to get started.</p>
+    </div>
+    <app-seller-button variant="outline" size="sm">
+      View Resources
+    </app-seller-button>
+  </section>
+
+</div>
+
+<!-- ================================================================ -->
+<!-- PUBLIC SIZING GUIDE PREVIEW MODAL                                -->
+<!-- ================================================================ -->
+@if (previewGuide(); as guide) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 animate-fade-in" (click)="closePreviewGuide()">
+    <div class="bg-white rounded-[14px] border border-[#E5E7EB] shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 flex flex-col gap-5 font-roboto"
+         (click)="$event.stopPropagation()">
+      <div class="flex items-start justify-between gap-4 border-b border-[#E5E7EB] pb-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <img [src]="guide.imageUrl" [alt]="guide.name" class="w-12 h-12 rounded-[10px] object-cover border border-gray-200 bg-gray-50 shrink-0" />
+          <div class="min-w-0">
+            <h3 class="text-[18px] font-semibold text-[#111827] m-0 truncate">{{ guide.name }}</h3>
+            <p class="text-[13px] text-[#4B5563] m-0 mt-0.5">{{ guide.brand }} · {{ guide.sku }} · {{ guide.fitType }}</p>
+          </div>
+        </div>
+        <button type="button" (click)="closePreviewGuide()" class="p-1.5 rounded-lg text-[#4B5563] hover:text-[#111827] hover:bg-gray-100 cursor-pointer" aria-label="Close preview">
+          <app-seller-icon name="x" [size]="18" [strokeWidth]="2"></app-seller-icon>
+        </button>
+      </div>
+
+      @if (guide.features.ai) {
+        <div class="flex items-center gap-2.5 px-4 py-3 rounded-[8px] bg-[#FAF5FF] border border-[#E9D4FF] text-[#8200DB] text-xs">
+          <app-seller-icon name="video" [size]="16" [strokeWidth]="2" customClass="text-[#8200DB] shrink-0"></app-seller-icon>
+          <span><strong class="font-semibold">AI Video Measurement Enabled</strong> — Instant camera measurement available for shoppers.</span>
+        </div>
+      }
+
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[14px] font-medium text-[#111827]">Size Chart</span>
+          <div class="inline-flex items-center rounded-[8px] bg-[#F3F4F6] p-0.5 text-[12px]">
+            <button type="button"
+                    (click)="setPreviewUnit('in')"
+                    class="px-2.5 py-1 rounded-[6px] font-medium transition-all cursor-pointer"
+                    [ngClass]="previewUnit() === 'in' ? 'bg-white text-[#111827] shadow-xs' : 'text-[#4B5563] hover:text-[#111827]'">
+              Inches (in)
+            </button>
+            <button type="button"
+                    (click)="setPreviewUnit('cm')"
+                    class="px-2.5 py-1 rounded-[6px] font-medium transition-all cursor-pointer"
+                    [ngClass]="previewUnit() === 'cm' ? 'bg-white text-[#111827] shadow-xs' : 'text-[#4B5563] hover:text-[#111827]'">
+              Centimeters (cm)
+            </button>
+          </div>
+        </div>
+        <div class="overflow-x-auto border border-[#E5E7EB] rounded-[8px]">
+          <table class="w-full text-left text-xs bg-white">
+            <thead class="bg-[#F9FAFB] border-b border-[#E5E7EB] text-[#111827]">
+              <tr>
+                <th class="py-2.5 px-3 font-medium">Size</th>
+                <th class="py-2.5 px-3 font-medium">Chest ({{ previewUnit() }})</th>
+                <th class="py-2.5 px-3 font-medium">Waist ({{ previewUnit() }})</th>
+                <th class="py-2.5 px-3 font-medium">Hips ({{ previewUnit() }})</th>
+                <th class="py-2.5 px-3 font-medium">Length ({{ previewUnit() }})</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E5E7EB]">
+              @for (row of previewRows(); track row.id) {
+                <tr>
+                  <td class="py-2.5 px-3 font-medium text-[#111827]">{{ row.size || '-' }}</td>
+                  <td class="py-2.5 px-3 text-[#4B5563]">{{ row.chest || '-' }}</td>
+                  <td class="py-2.5 px-3 text-[#4B5563]">{{ row.waist || '-' }}</td>
+                  <td class="py-2.5 px-3 text-[#4B5563]">{{ row.hips || '-' }}</td>
+                  <td class="py-2.5 px-3 text-[#4B5563]">{{ row.length || '-' }}</td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="5" class="py-4 px-3 text-center text-[#6B7280]">No size rows configured yet.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-[#F9FAFB] p-4 rounded-[10px] border border-[#E5E7EB]">
+        <div>
+          <span class="font-medium text-[#111827] block mb-1">Fit Description</span>
+          <p class="text-[#4B5563] m-0 leading-relaxed">{{ guide.wizardState.fitGuide.fitDescription }}</p>
+        </div>
+        <div>
+          <span class="font-medium text-[#111827] block mb-1">How to Measure</span>
+          <p class="text-[#4B5563] m-0 leading-relaxed">{{ guide.wizardState.fitGuide.howToMeasure }}</p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <app-seller-button variant="outline" size="sm" (btnClick)="closePreviewGuide()">Close</app-seller-button>
+        <app-seller-button variant="primary" size="sm" (btnClick)="editGuide(guide.id); closePreviewGuide()">Edit Sizing Guide</app-seller-button>
+        @if (guide.status === 'Draft') {
+          <app-seller-button variant="success" size="sm" icon="check-circle" (btnClick)="activateGuide(guide.id)">Activate Guide</app-seller-button>
+        }
+      </div>
+    </div>
+  </div>
+}
+
+<!-- ================================================================ -->
+<!-- SMART POSITIONED ROW ACTIONS POPOVER (UPPER / DOWN AUTO-FLIP)    -->
+<!-- ================================================================ -->
+@if (activeRowMenuId(); as menuId) {
+  @if (rowMenuPosition(); as pos) {
+    <div class="fixed w-44 bg-white rounded-xl shadow-xl border border-gray-100 py-1.5 z-50 text-left"
+         [style.top.px]="pos.top"
+         [style.right.px]="pos.right"
+         [style.transform]="pos.placement === 'up' ? 'translateY(-100%)' : 'none'"
+         (click)="$event.stopPropagation()">
+      @for (prod of products(); track prod.id) {
+        @if (prod.id === menuId) {
+          @if (prod.status === 'Draft') {
+            <button type="button"
+                    (click)="activateGuide(prod.id)"
+                    class="w-full text-left block px-3 py-2 text-[13px] font-medium text-[#15803D] hover:bg-green-50 cursor-pointer">
+              Activate Guide
+            </button>
+          } @else {
+            <button type="button"
+                    (click)="deactivateGuide(prod.id)"
+                    class="w-full text-left block px-3 py-2 text-[13px] text-gray-700 hover:bg-gray-50 cursor-pointer">
+              Move to Draft
+            </button>
+          }
+        }
+      }
+      <button type="button"
+              (click)="editGuide(menuId)"
+              class="w-full text-left block px-3 py-2 text-[13px] text-gray-700 hover:bg-gray-50 cursor-pointer">
+        Edit Sizing Guide
+      </button>
+      @for (prod of products(); track prod.id) {
+        @if (prod.id === menuId) {
+          <button type="button"
+                  (click)="viewPublicGuide(prod)"
+                  class="w-full text-left block px-3 py-2 text-[13px] text-gray-700 hover:bg-gray-50 cursor-pointer">
+            View Sizing Guide
+          </button>
+        }
+      }
+      <button type="button"
+              (click)="duplicateGuide(menuId)"
+              class="w-full text-left block px-3 py-2 text-[13px] text-gray-700 hover:bg-gray-50 cursor-pointer">
+        Duplicate
+      </button>
+      <div class="border-t border-gray-100 my-1"></div>
+      <button type="button"
+              (click)="deleteGuide(menuId)"
+              class="w-full text-left px-3 py-2 text-[13px] text-red-600 hover:bg-red-50 cursor-pointer">
+        Delete
+      </button>
+    </div>
+  }
+}
+
+<!-- ================================================================ -->
+<!-- TOAST NOTIFICATION                                               -->
+<!-- ================================================================ -->
+@if (toastMessage(); as toast) {
+  <div class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-[10px] shadow-lg border text-[13px] font-medium animate-fade-in font-roboto"
+       [ngClass]="toast.tone === 'success' ? 'bg-[#15803D] text-white border-[#166534]' : 'bg-[#111827] text-white border-[#1F2937]'">
+    <app-seller-icon [name]="toast.tone === 'success' ? 'check-circle' : 'sparkles'" [size]="16" [strokeWidth]="2" customClass="text-white shrink-0"></app-seller-icon>
+    <span>{{ toast.text }}</span>
+    <button type="button" (click)="sizingService.dismissToast()" class="ml-1 opacity-75 hover:opacity-100 cursor-pointer" aria-label="Dismiss">
+      <app-seller-icon name="x" [size]="14" [strokeWidth]="2"></app-seller-icon>
+    </button>
+  </div>
+}

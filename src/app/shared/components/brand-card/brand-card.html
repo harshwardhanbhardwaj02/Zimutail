@@ -1,0 +1,13 @@
+<div class="flex flex-row justify-between items-center p-4 bg-[#F9FAFB] rounded-[12px] border border-[#F3F4F6]">
+  <div class="flex flex-row items-center gap-3">
+    <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-[14px]" [ngClass]="brand.iconClasses">{{brand.initials}}</div>
+    <div class="flex flex-col gap-[2px]">
+      <p class="text-[14px] font-semibold text-[#111827] m-0">{{brand.name}}</p>
+      <p class="text-[14px] text-[#6B7280] m-0">{{brand.fit}}</p>
+    </div>
+  </div>
+  <div class="flex flex-col items-end gap-[2px]">
+    <p class="text-[14px] font-semibold text-[#111827] m-0">Size {{brand.size}}</p>
+    <p class="text-[14px] font-semibold m-0" [ngClass]="brand.scoreColorClass">{{brand.score}}% fit</p>
+  </div>
+</div>
