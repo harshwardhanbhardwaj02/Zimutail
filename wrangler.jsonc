@@ -1,0 +1,8 @@
+{
+  "name": "zimutail",
+  "compatibility_date": "2026-11-26",
+  "assets": {
+    "directory": "./dist/zimutail-frontend/browser",
+    "not_found_handling": "single-page-application"
+  }
+}
