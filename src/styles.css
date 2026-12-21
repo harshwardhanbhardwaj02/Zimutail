@@ -195,11 +195,17 @@ input, button, select, textarea { font: inherit; }
 }
 @media (min-width: 768px) {
   .container {
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
+  }
+}
+@media (min-width: 1024px) {
+  .container {
     padding-left: var(--space-8);
     padding-right: var(--space-8);
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   .container {
     padding-left: var(--page-padding-x);
     padding-right: var(--page-padding-x);
@@ -340,24 +346,18 @@ input, button, select, textarea { font: inherit; }
 
 /* ─── Phase 7: Responsive Token Overrides ─────────────────── */
 
-/* Tablet (≤1024px): reduce horizontal page padding, scale base font size slightly */
+/* Tablet (≤1024px): reduce horizontal page padding */
 @media (max-width: 1024px) {
-  html {
-    font-size: 14px; /* 15px base */
-  }
   :root {
     --page-padding-x: var(--space-8);
   }
 }
 
-/* Mobile (≤768px): further reduce horizontal padding, scale base font size and hero text */
+/* Mobile / Tablet Portrait (≤768px): Figma gutter (24px), scaled hero token */
 @media (max-width: 768px) {
-  html {
-    font-size: 14px; /* 14px base */
-  }
   :root {
-    --page-padding-x: var(--space-4);
-    --text-hero: 60px; /* 36px */
+    --page-padding-x: var(--space-6);
+    --text-hero: 36px;
   }
 
   /* Prevent horizontal overflow on all pages */
@@ -371,16 +371,13 @@ input, button, select, textarea { font: inherit; }
   }
 }
 
-/* Ultra-small (≤480px) */
+/* Mobile (≤480px): Figma gutter (16px) and mobile heading tokens */
 @media (max-width: 480px) {
-  html {
-    font-size: 14px; /* 13px base */
-  }
   :root {
-    --page-padding-x: var(--space-2);
-    --text-hero: 60px; /* 28px */
-    --text-h2: 36px; /* 28px */
-    --text-h3: 30px; /* 24px */
+    --page-padding-x: var(--space-4);
+    --text-hero: 24px;
+    --text-h2: 24px;
+    --text-h3: 20px;
   }
 }
 
