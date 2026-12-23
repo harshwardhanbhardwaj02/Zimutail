@@ -2,40 +2,40 @@
 <app-auth-layout>
   <!-- View State 1: Registration Form -->
   @if (viewState === 'form') {
-  <h2 class="text-center font-sans font-bold text-[24px] leading-tight text-slate-800 mb-2">Create your Zimutail profile</h2>
-  <p class="text-center font-sans text-[14px] leading-[24px] text-slate-600 mb-8 mx-auto">
+  <h2 class="text-center font-sans font-bold text-[24px] leading-[32px] text-slate-800 mb-2">Create your Zimutail profile</h2>
+  <p class="text-center font-sans text-[14px] leading-[20px] sm:leading-[24px] text-slate-600 mb-6 sm:mb-8 mx-auto max-w-[460px]">
     Save your measurements once and use them to receive personalised size guidance<br class="hidden sm:block">
     across participating brands.
   </p>
 
   <!-- Social SSO Buttons -->
-  <div class="flex flex-col gap-3 mb-6">
-    <button type="button" (click)="signUpWithGoogle()" class="w-full h-[42px] bg-white border-2 border-slate-200 rounded-[8px] flex items-center justify-center gap-3 cursor-pointer transition-all hover:bg-slate-50 hover:border-slate-300 active:translate-y-[1px] font-sans font-medium text-sm text-slate-700 shadow-sm">
-      <img src="assets/icons/googleicon.png" alt="Google" class="w-4 h-4 object-contain" />
+  <div class="flex flex-col gap-3 mb-5 sm:mb-6">
+    <button type="button" (click)="signUpWithGoogle()" class="w-full h-[42px] px-4 bg-white border-2 border-slate-200 rounded-[8px] flex items-center justify-center gap-3 cursor-pointer transition-all hover:bg-slate-50 hover:border-slate-300 active:translate-y-[1px] font-sans font-medium text-sm text-slate-700 shadow-sm">
+      <img src="assets/icons/googleicon.png" alt="Google" class="w-4 h-4 object-contain shrink-0" />
       <span>Continue with Google</span>
     </button>
-    <button type="button" class="w-full h-[42px] bg-white border-2 border-slate-200 rounded-[8px] flex items-center justify-center gap-3 cursor-pointer transition-all hover:bg-slate-50 active:translate-y-[1px] disabled:opacity-60 disabled:grayscale disabled:bg-slate-100 disabled:cursor-not-allowed font-sans font-medium text-sm text-slate-700" disabled>
-      <img src="assets/icons/facebookicon.png" alt="Facebook" class="w-4 h-4 object-contain" />
+    <button type="button" class="w-full h-[42px] px-4 bg-white border-2 border-slate-200 rounded-[8px] flex items-center justify-center gap-3 cursor-pointer transition-all hover:bg-slate-50 active:translate-y-[1px] disabled:opacity-60 disabled:grayscale disabled:bg-slate-100 disabled:cursor-not-allowed font-sans font-medium text-sm text-slate-700" disabled>
+      <img src="assets/icons/facebookicon.png" alt="Facebook" class="w-4 h-4 object-contain shrink-0" />
       <span>Continue with Facebook</span>
     </button>
   </div>
 
-  <div class="relative w-full h-5 flex items-center justify-center mb-6">
+  <div class="relative w-full h-5 flex items-center justify-center mb-5 sm:mb-6">
     <div class="absolute left-0 right-0 top-1/2 h-px bg-slate-200 z-0"></div>
-    <span class="relative bg-white px-4 font-sans font-normal text-sm text-slate-500 z-10 text-center">Or continue with email</span>
+    <span class="relative bg-white px-3 sm:px-4 font-sans font-normal text-[13px] sm:text-sm text-slate-500 z-10 text-center whitespace-nowrap">Or continue with email</span>
   </div>
 
   <!-- Main signup Reactive form -->
-  <form [formGroup]="signupForm" (ngSubmit)="onSignupSubmit()" class="flex flex-col gap-4 mb-6">
+  <form [formGroup]="signupForm" (ngSubmit)="onSignupSubmit()" class="flex flex-col gap-3.5 sm:gap-4 mb-5 sm:mb-6">
     @if (signupError) {
-    <div class="bg-red-50 border border-red-300 text-red-600 px-3.5 py-2.5 rounded-sm text-sm mb-1 font-sans text-left animate-fade-in">
+    <div class="bg-red-50 border border-red-300 text-red-600 px-3.5 py-2.5 rounded-[8px] text-sm mb-1 font-sans text-left animate-fade-in">
       {{ signupError }}
     </div>
     }
 
-    <div class="flex flex-col sm:flex-row gap-4 w-full">
+    <div class="flex flex-col sm:flex-row gap-3.5 sm:gap-4 w-full">
       <!-- First Name -->
-      <div class="flex flex-col gap-2 flex-1">
+      <div class="flex flex-col gap-2 flex-1 min-w-0">
         <label class="font-sans font-medium text-sm text-slate-700 m-0 text-left" for="firstName">First Name</label>
         <input type="text" id="firstName" formControlName="firstName" placeholder="Enter your first name"
           (keydown)="allowOnlyLetters($event)" (input)="onNameInput('firstName', $event)"
@@ -53,7 +53,7 @@
       </div>
 
       <!-- Last Name -->
-      <div class="flex flex-col gap-2 flex-1">
+      <div class="flex flex-col gap-2 flex-1 min-w-0">
         <label class="font-sans font-medium text-sm text-slate-700 m-0 text-left" for="lastName">Last Name</label>
         <input type="text" id="lastName" formControlName="lastName" placeholder="Enter your last name"
           (keydown)="allowOnlyLetters($event)" (input)="onNameInput('lastName', $event)"
@@ -115,10 +115,10 @@
 
     <!-- Terms Checkbox -->
     <div class="flex flex-col items-start gap-1 mb-2">
-      <label class="flex items-center gap-2 cursor-pointer select-none">
-        <input type="checkbox" formControlName="agreeTerms" class="w-4 h-4 bg-white border border-slate-300 rounded cursor-pointer" />
-        <span class="font-sans font-normal text-sm text-slate-600">
-          By creating an account, you agree to the <a href="#" class="font-sans font-normal text-sm text-blue-600 no-underline hover:underline">Terms of Service</a> and acknowledge the <a routerLink="/privacy-policy" class="font-sans font-normal text-sm text-blue-600 no-underline hover:underline">Privacy Policy</a>.
+      <label class="flex items-start gap-2.5 cursor-pointer select-none">
+        <input type="checkbox" formControlName="agreeTerms" class="w-4 h-4 mt-0.5 shrink-0 bg-white border border-slate-300 rounded cursor-pointer" />
+        <span class="font-sans font-normal text-[13px] leading-[19px] sm:text-sm sm:leading-[20px] text-slate-600 text-left">
+          By creating an account, you agree to the <a href="#" class="font-sans font-normal text-[13px] sm:text-sm text-blue-600 no-underline hover:underline">Terms of Service</a> and acknowledge the <a routerLink="/privacy-policy" class="font-sans font-normal text-[13px] sm:text-sm text-blue-600 no-underline hover:underline">Privacy Policy</a>.
         </span>
       </label>
       @if (signupForm.get('agreeTerms')?.touched && signupForm.get('agreeTerms')?.invalid) {
@@ -132,16 +132,16 @@
     </button>
   </form>
 
-  <p class="font-sans font-normal text-[14px] text-slate-600 text-center mt-6">
+  <p class="font-sans font-normal text-[14px] leading-[20px] text-slate-600 text-center mt-5 sm:mt-6">
     Already have an account? <a routerLink="/login" class="text-blue-600 hover:text-blue-700 font-medium no-underline hover:underline transition-colors">Sign in</a>
   </p>
   }
 
   <!-- View State 2: Success Card Overlay -->
   @if (viewState === 'success') {
-  <div id="signupSuccessCard" class="flex flex-col items-center justify-center w-full min-h-[440px] box-border">
+  <div id="signupSuccessCard" class="flex flex-col items-center justify-center w-full min-h-[320px] sm:min-h-[440px] box-border">
     <!-- Registration Success View -->
-    <div class="text-center animate-fade-in w-full max-w-[420px] mx-auto py-6">
+    <div class="text-center animate-fade-in w-full max-w-[420px] mx-auto py-4 sm:py-6">
       <div class="w-16 h-16 text-emerald-500 mx-auto mb-4">
         <svg viewBox="0 0 20 20" fill="currentColor">
           <path fill-rule="evenodd"
@@ -149,15 +149,15 @@
             clip-rule="evenodd" />
         </svg>
       </div>
-      <h2 class="text-center font-sans font-bold text-2xl sm:text-[30px] leading-tight text-slate-800 mb-2">Account created successfully!</h2>
+      <h2 class="text-center font-sans font-bold text-[24px] leading-[32px] sm:text-[30px] sm:leading-[38px] text-slate-800 mb-2">Account created successfully!</h2>
       
       @if (!verificationSuccess) {
-        <p class="text-center font-sans text-sm leading-normal text-slate-600 mb-8">Please verify your email to continue.</p>
+        <p class="text-center font-sans text-[14px] leading-[20px] sm:leading-[24px] text-slate-600 mb-6 sm:mb-8">Please verify your email to continue.</p>
         <button type="button" class="w-full h-[42px] bg-blue-600 text-white shadow-md rounded-[8px] font-sans font-semibold text-sm text-center flex items-center justify-center cursor-pointer transition-all hover:bg-blue-700 hover:shadow-lg active:translate-y-px mt-4" (click)="openVerificationModal(registeredEmail)">
           Verify email now
         </button>
       } @else {
-        <p class="text-center font-sans text-sm leading-normal text-slate-600 mb-6">Your email has been successfully verified! You can now sign in to your account.</p>
+        <p class="text-center font-sans text-[14px] leading-[20px] sm:leading-[24px] text-slate-600 mb-6">Your email has been successfully verified! You can now sign in to your account.</p>
         <button type="button" class="w-full h-[42px] bg-blue-600 text-white shadow-md rounded-[8px] font-sans font-semibold text-sm text-center flex items-center justify-center cursor-pointer transition-all hover:bg-blue-700 hover:shadow-lg active:translate-y-px mt-4" (click)="goToLogin()">
           Go to sign in
         </button>

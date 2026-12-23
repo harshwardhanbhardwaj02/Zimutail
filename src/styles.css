@@ -410,6 +410,19 @@ input, button, select, textarea { font: inherit; }
   white-space: nowrap;
 }
 
+@media (max-width: 640px) {
+  .toast-container {
+    bottom: 84px;
+    width: calc(100vw - 32px);
+    max-width: calc(100vw - 32px);
+  }
+  .toast-simple {
+    white-space: normal;
+    border-radius: 14px;
+    padding: 10px 14px;
+  }
+}
+
 .toast-text {
   color: #f8fafc;
 }

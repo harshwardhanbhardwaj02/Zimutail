@@ -64,7 +64,8 @@ export class LoginComponent implements OnInit, AfterViewInit {
     setTimeout(() => {
       const card = document.getElementById('authFormCard');
       if (card) {
-        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const block = window.innerWidth < 1280 ? 'start' : 'center';
+        card.scrollIntoView({ behavior: 'smooth', block });
       }
     }, 50);
   }
