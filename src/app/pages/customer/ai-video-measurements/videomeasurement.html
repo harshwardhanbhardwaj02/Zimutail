@@ -1,10 +1,10 @@
 <!-- Video AI Measurement page container -->
-<div class="max-w-[1440px] mx-auto pt-[190px] pb-8 px-[80px] box-border font-roboto max-md:px-4 max-md:pt-[100px] max-md:pb-12 bg-white min-h-[calc(100vh-120px)] animate-fade-in">
+<div class="max-w-[1440px] mx-auto pt-[124px] md:pt-[148px] lg:pt-[156px] xl:pt-[190px] pb-16 lg:pb-8 px-4 md:px-6 lg:px-8 xl:px-[80px] box-border font-roboto bg-white min-h-[calc(100vh-120px)] animate-fade-in">
   <!-- Page Header -->
-  <header class="flex justify-between items-start mb-8 max-md:flex-col-reverse max-md:items-start max-md:gap-6">
-    <div class="flex flex-col gap-[6px] max-md:self-center max-md:text-center max-md:px-2">
-      <h1 class="font-roboto text-[24px] font-bold text-[#111827] m-0">AI-assisted video measurement</h1>
-      <p class="font-roboto text-[14px] text-[#4B5563] m-0">Use a short guided camera session to estimate selected body measurements. Review the results before saving them to your profile.</p>
+  <header class="flex justify-between items-start mb-6 md:mb-8 gap-4 max-md:flex-col-reverse max-md:items-stretch">
+    <div class="flex flex-col gap-[6px] max-md:text-center max-md:px-1">
+      <h1 class="font-roboto text-[22px] leading-[30px] sm:text-[24px] sm:leading-[32px] font-bold text-[#111827] m-0">AI-assisted video measurement</h1>
+      <p class="font-roboto text-[14px] leading-[20px] sm:leading-[22px] text-[#4B5563] m-0">Use a short guided camera session to estimate selected body measurements. Review the results before saving them to your profile.</p>
     </div>
     <a class="bg-[#2563eb] text-white border-none rounded-[8px] px-6 py-2.5 h-[42px] font-roboto text-[14px] font-medium cursor-pointer inline-flex items-center justify-center gap-2 shadow-sm transition-all duration-200 whitespace-nowrap no-underline hover:bg-[#1d4ed8] hover:shadow-md hover:text-[#111827] group max-md:w-full max-md:text-center animate-fade-in" routerLink="/manual-measurements">
       <svg class="w-6 h-6 text-white transition-colors duration-200 group-hover:text-[#111827]" xmlns="http://w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -16,15 +16,15 @@
   </header>
 
   <!-- Top Row: 2 Column Layout -->
-  <div class="grid grid-cols-2 gap-8 w-full max-lg:grid-cols-1 max-lg:gap-6">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 lg:gap-8 w-full">
     <!-- LEFT CARD: How It Works -->
-    <aside class="bg-white rounded-[16px] p-6 shadow-[0_4px_6px_rgba(0,0,0,0.1),0_10px_15px_rgba(0,0,0,0.1)] flex flex-col gap-6 animate-slide-up">
+    <aside class="bg-white rounded-[16px] p-4 md:p-6 shadow-[0_4px_6px_rgba(0,0,0,0.1),0_10px_15px_rgba(0,0,0,0.1)] flex flex-col gap-4 md:gap-6 animate-slide-up">
       <h3 class="font-roboto text-[18px] font-semibold text-[#111827] m-0 text-center">Before you begin</h3>
       
       <!-- Video Preview Box -->
-      <div class="bg-[#f3f4f6] rounded-[8px] h-[256px] flex flex-col items-center justify-center p-5 text-center gap-3">
+      <div class="bg-[#f3f4f6] rounded-[8px] h-[200px] sm:h-[256px] flex flex-col items-center justify-center p-4 sm:p-5 text-center gap-3">
         <div class="flex justify-center items-center">
-          <button type="button" class="w-16 h-16 rounded-full bg-[#2563eb] text-white border-none cursor-pointer flex items-center justify-center shadow-[0_4px_6px_rgba(37,99,235,0.2)] transition-all duration-200 hover:scale-105 hover:bg-[#1d4ed8]">
+          <button type="button" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#2563eb] text-white border-none cursor-pointer flex items-center justify-center shadow-[0_4px_6px_rgba(37,99,235,0.2)] transition-all duration-200 hover:scale-105 hover:bg-[#1d4ed8]">
             <svg class="w-8 h-8 ml-1.5" xmlns="http://w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
               <path fill-rule="evenodd" d="M4.5 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L7.28 19.99c-1.25.687-2.779-.217-2.779-1.643V5.653Z" clip-rule="evenodd" />
             </svg>
@@ -83,7 +83,7 @@
 
     <!-- RIGHT CARD: Upload Configuration -->
     <main class="flex flex-col w-full animate-slide-up">
-      <div class="bg-white rounded-[16px] p-6 shadow-[0_4px_6px_rgba(0,0,0,0.1),0_10px_15px_rgba(0,0,0,0.1)] flex flex-col gap-5 box-border min-h-full">
+      <div class="bg-white rounded-[16px] p-4 md:p-6 shadow-[0_4px_6px_rgba(0,0,0,0.1),0_10px_15px_rgba(0,0,0,0.1)] flex flex-col gap-4 md:gap-5 box-border min-h-full">
         
         <!-- Active Webcam Stream Preview -->
         @if (isWebcamActive && !isProcessing && !showSuccess && !showResults) {
@@ -143,8 +143,8 @@
             <!-- Gender Selector Row -->
             <div class="flex flex-col gap-2">
               <label class="font-roboto text-[14px] font-medium text-[#374151]">Gender</label>
-              <div class="flex gap-4 mt-1">
-                <div class="flex-1 h-[84px] border-2 border-[#E5E7EB] rounded-[8px] flex flex-col justify-center items-center gap-1.5 cursor-pointer transition-all duration-200 bg-white hover:border-[#9ca3af] [&.active]:border-[#2563eb] [&.active]:bg-[#dbeafe] group" [class.active]="selectedGender === 'male'" (click)="setGender('male')">
+              <div class="flex gap-3 sm:gap-4 mt-1">
+                <div class="flex-1 h-[76px] sm:h-[84px] border-2 border-[#E5E7EB] rounded-[8px] flex flex-col justify-center items-center gap-1.5 cursor-pointer transition-all duration-200 bg-white hover:border-[#9ca3af] [&.active]:border-[#2563eb] [&.active]:bg-[#dbeafe] group" [class.active]="selectedGender === 'male'" (click)="setGender('male')">
                   <svg xmlns="http://w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#a3a1a1" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="transition-colors duration-200 group-[.active]:stroke-[#2563eb]">
                     <circle cx="10" cy="14" r="3.75" />
                     <line x1="12.65" y1="11.35" x2="17.25" y2="6.75" />
@@ -152,7 +152,7 @@
                   </svg>
                   <span class="font-roboto text-[14px] font-medium text-[#374151] group-[.active]:text-[#2563eb]">Male</span>
                 </div>
-                <div class="flex-1 h-[84px] border-2 border-[#E5E7EB] rounded-[8px] flex flex-col justify-center items-center gap-1.5 cursor-pointer transition-all duration-200 bg-white hover:border-[#9ca3af] [&.active]:border-[#2563eb] [&.active]:bg-[#dbeafe] group" [class.active]="selectedGender === 'female'" (click)="setGender('female')">
+                <div class="flex-1 h-[76px] sm:h-[84px] border-2 border-[#E5E7EB] rounded-[8px] flex flex-col justify-center items-center gap-1.5 cursor-pointer transition-all duration-200 bg-white hover:border-[#9ca3af] [&.active]:border-[#2563eb] [&.active]:bg-[#dbeafe] group" [class.active]="selectedGender === 'female'" (click)="setGender('female')">
                   <svg xmlns="http://w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#a3a1a1" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="transition-colors duration-200 group-[.active]:stroke-[#2563eb]">
                     <circle cx="12" cy="9.5" r="3.75" />
                     <line x1="12" y1="13.25" x2="12" y2="19.25" />
@@ -166,7 +166,7 @@
             <!-- Measurement Unit Selection -->
             <div class="flex flex-col gap-2">
               <label class="font-roboto text-[14px] font-medium text-[#374151]">Measurement unit</label>
-              <div class="flex gap-3 mt-1">
+              <div class="flex flex-wrap gap-3 mt-1">
                 <div class="w-[90px] h-10 shrink-0 border-2 border-[#E5E7EB] rounded-[8px] flex justify-center items-center cursor-pointer transition-all duration-200 bg-white hover:border-[#9ca3af] [&.active]:border-[#155DFC] [&.active]:bg-[#155DFC] group" [class.active]="selectedUnit === 'cm'" (click)="setUnit('cm')">
                   <span class="font-roboto text-[14px] font-medium text-[#374151] group-[.active]:text-white group-[.active]:font-semibold">CM</span>
                 </div>
@@ -206,7 +206,7 @@
             </div>
 
             <!-- Start Webcam capture trigger button -->
-            <button type="button" class="w-full h-[60px] px-6 mt-4 bg-[#2563eb] text-white border-none rounded-[12px] font-roboto text-[14px] font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors duration-200 hover:bg-[#1d4ed8]" (click)="startWebcam()">
+            <button type="button" class="w-full h-[48px] md:h-[60px] px-4 md:px-6 mt-2 md:mt-4 bg-[#2563eb] text-white border-none rounded-[12px] font-roboto text-[14px] font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors duration-200 hover:bg-[#1d4ed8]" (click)="startWebcam()">
               <img src="assets/icons/Camera.png" alt="Camera" class="w-6 h-4 shrink-0 object-contain filter brightness-0 invert" />
               <span>Start guided measurement</span>
             </button>
@@ -223,9 +223,9 @@
   </div>
 
   <!-- Bottom Section: Current Measurements Card -->
-  <div class="bg-white rounded-[16px] p-6 shadow-[0_4px_6px_rgba(0,0,0,0.1),0_10px_15px_rgba(0,0,0,0.1)] flex flex-col gap-5 mt-8 mb-4 animate-slide-up">
+  <div class="bg-white rounded-[16px] p-4 md:p-6 shadow-[0_4px_6px_rgba(0,0,0,0.1),0_10px_15px_rgba(0,0,0,0.1)] flex flex-col gap-4 md:gap-5 mt-6 md:mt-8 mb-4 animate-slide-up">
     <h3 class="font-roboto text-[18px] font-semibold text-[#111827] m-0 max-md:text-center">Current measurements</h3>
-    <div class="grid grid-cols-4 gap-6 mt-1 max-md:grid-cols-2 max-md:gap-4">
+    <div class="grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 mt-1">
       <div class="flex flex-col gap-2">
         <span class="font-roboto text-[14px] text-[#4B5563] font-medium">{{ selectedGender === 'female' ? 'Bust' : 'Chest' }}</span>
         <div class="relative flex items-center">
@@ -275,9 +275,9 @@
         </div>
       </div>
     </div>
-    <div class="flex justify-end gap-2.5 mt-2 max-md:w-full max-[425px]:flex-col">
-      <button type="button" class="w-[94.36px] h-[42px] border border-[#d1d5db] rounded-[8px] bg-white text-[#374151] font-roboto font-normal text-[14px] leading-[24px] text-center cursor-pointer transition-colors duration-200 inline-flex items-center justify-center box-border hover:bg-gray-50 max-md:flex-1 max-[425px]:w-full max-[425px]:p-2.5" (click)="clearFile()">Reset</button>
-      <button type="button" class="w-[212.92px] h-[42px] bg-[#2563eb] rounded-[8px] border-none text-white font-roboto font-normal text-[14px] leading-[24px] text-center cursor-pointer transition-colors duration-200 inline-flex items-center justify-center box-border disabled:bg-[#e5e7eb] disabled:text-[#9ca3af] disabled:cursor-not-allowed hover:not(:disabled):bg-[#1d4ed8] max-md:flex-1 max-[425px]:w-full max-[425px]:p-2.5" (click)="saveToProfile()">
+    <div class="flex flex-col-reverse sm:flex-row justify-end gap-2.5 mt-2 w-full">
+      <button type="button" class="w-full sm:w-[94.36px] h-[42px] border border-[#d1d5db] rounded-[8px] bg-white text-[#374151] font-roboto font-normal text-[14px] leading-[24px] text-center cursor-pointer transition-colors duration-200 inline-flex items-center justify-center box-border hover:bg-gray-50" (click)="clearFile()">Reset</button>
+      <button type="button" class="w-full sm:w-[212.92px] h-[42px] bg-[#2563eb] rounded-[8px] border-none text-white font-roboto font-normal text-[14px] leading-[24px] text-center cursor-pointer transition-colors duration-200 inline-flex items-center justify-center box-border disabled:bg-[#e5e7eb] disabled:text-[#9ca3af] disabled:cursor-not-allowed hover:not(:disabled):bg-[#1d4ed8]" (click)="saveToProfile()">
         Save measurements
       </button>
     </div>

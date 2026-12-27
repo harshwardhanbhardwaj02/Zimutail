@@ -1,23 +1,23 @@
 <!-- Profile Management container -->
-<div class="max-w-[1440px] mx-auto bg-white min-h-[833px] pt-[120px] md:pt-[190px] px-4 md:px-[98px] pb-8 md:pb-[60px] box-border font-sans container animate-fade-in">
+<div class="max-w-[1440px] mx-auto bg-white min-h-[833px] pt-[124px] md:pt-[148px] lg:pt-[156px] xl:pt-[190px] px-4 md:px-6 lg:px-8 xl:px-[98px] pb-16 lg:pb-[60px] box-border font-sans container animate-fade-in">
 
   <!-- Page Header -->
   <header class="mb-6">
     <div class="flex flex-col gap-1.5 items-center md:items-start text-center md:text-left">
-      <h1 class="font-sans text-h4 font-bold text-gray-900 m-0">My Fit Profiles</h1>
-      <p class="font-sans text-base text-gray-600 m-0">View, update, and manage measurement profiles for yourself and the people you shop for.</p>
+      <h1 class="font-sans text-[22px] leading-[30px] sm:text-h4 sm:leading-[32px] font-bold text-gray-900 m-0">My Fit Profiles</h1>
+      <p class="font-sans text-[14px] leading-[20px] sm:text-base sm:leading-[24px] text-gray-600 m-0">View, update, and manage measurement profiles for yourself and the people you shop for.</p>
     </div>
   </header>
 
   <!-- 2-Column Dashboard Layout -->
-  <div class="grid grid-cols-1 lg:grid-cols-[459fr_652fr] gap-6 items-start w-full">
+  <div class="grid grid-cols-1 lg:grid-cols-[459fr_652fr] gap-4 md:gap-6 items-start w-full">
 
     <!-- LEFT COLUMN: Measurement Guide Card -->
-    <aside class="bg-white rounded-[12px] p-6 shadow-sm flex flex-col gap-4 border border-gray-200 animate-slide-up">
+    <aside class="bg-white rounded-[12px] p-4 md:p-6 shadow-sm flex flex-col gap-4 border border-gray-200 animate-slide-up">
       <h3 class="font-sans text-[18px] font-semibold leading-7 text-gray-900 m-0">Measurement guide</h3>
 
       <!-- Video/Image Preview Box -->
-      <div class="bg-gray-900 rounded-[8px] aspect-[409/400] relative overflow-hidden flex items-center justify-center border border-gray-200">
+      <div class="bg-gray-900 rounded-[8px] aspect-[4/3] sm:aspect-[409/400] relative overflow-hidden flex items-center justify-center border border-gray-200">
         <img src="assets/measurement_guide.png" alt="Measurement Guide video thumbnail" class="w-full h-full object-cover opacity-90 rounded-[8px]"
           loading="eager" draggable="false" />
 
@@ -53,21 +53,21 @@
     <main class="bg-white rounded-[12px] p-0 flex flex-col overflow-hidden border border-gray-200 shadow-sm animate-slide-up">
 
       <!-- 1. Top Row: Title + Add Member -->
-      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-6 px-6 pb-0">
+      <div class="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3 sm:gap-4 pt-4 px-4 md:pt-6 md:px-6 pb-0">
         <h3 class="font-sans text-[18px] font-semibold leading-7 text-gray-900 m-0">Family and friend profiles</h3>
-        <button type="button" class="w-full sm:w-auto bg-blue-600 text-white font-sans text-base font-normal px-6 py-2.5 rounded-[8px] border-none cursor-pointer inline-flex items-center justify-center gap-[6px] transition-colors duration-200 h-[42px] hover:bg-blue-700" (click)="openAddMemberModal()">
+        <button type="button" class="w-full sm:w-auto bg-blue-600 text-white font-sans text-[14px] sm:text-base font-normal px-5 sm:px-6 py-2.5 rounded-[8px] border-none cursor-pointer inline-flex items-center justify-center gap-[6px] transition-colors duration-200 h-[42px] hover:bg-blue-700 shrink-0" (click)="openAddMemberModal()">
           <span class="font-normal text-xl">+</span> Add member profile
         </button>
       </div>
 
       <!-- 2. Member Selector Row -->
-      <div class="relative flex items-center justify-center sm:justify-start py-4 px-2 sm:px-6">
+      <div class="relative flex items-center justify-center sm:justify-start py-4 px-3 sm:px-6 gap-2 sm:gap-0">
 
         <button 
           type="button"
           [disabled]="!canScrollLeft"
           (click)="scrollMembers('left')"
-          class="w-[35px] h-[35px] border rounded-full flex items-center justify-center text-[18px] font-semibold transition-all duration-200 shrink-0 z-[5] mr-2 sm:mr-[24px]"
+          class="w-[35px] h-[35px] border rounded-full flex items-center justify-center text-[18px] font-semibold transition-all duration-200 shrink-0 z-[5] sm:mr-[24px]"
           [ngClass]="canScrollLeft 
             ? 'bg-blue-700 hover:bg-blue-800 text-white border-blue-700 cursor-pointer shadow-sm' 
             : 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed opacity-60'"
@@ -75,11 +75,11 @@
           &#10094;
         </button>
 
-        <div class="w-[192px] max-w-[192px] sm:w-auto sm:max-w-fit flex justify-start gap-4 overflow-x-auto min-w-0 relative sm:px-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]" #memberScroller (scroll)="onScrollerScroll()">
+        <div class="flex-1 max-w-[192px] sm:flex-none sm:w-auto sm:max-w-[calc(100%-118px)] flex justify-start gap-4 overflow-x-auto min-w-0 relative sm:px-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]" #memberScroller (scroll)="onScrollerScroll()">
           @for (m of members; track m.id) {
             <div
-              class="flex items-center gap-2 sm:gap-3 rounded-[8px] cursor-pointer transition-all duration-200 border shrink-0 w-[192px] sm:w-auto sm:min-w-[192px] h-[80px] box-border relative hover:bg-white hover:border-gray-300 overflow-hidden"
-              [ngClass]="selectedMemberId === m.id ? 'border-2 border-blue-600 bg-blue-50/50 py-[17px] px-[16px]' : 'border-gray-200 py-[18px] px-[17px]'"
+              class="flex items-center gap-2 sm:gap-3 rounded-[8px] cursor-pointer transition-all duration-200 border shrink-0 w-full max-w-[192px] sm:w-auto sm:min-w-[192px] sm:max-w-none h-[80px] box-border relative hover:bg-white hover:border-gray-300 overflow-hidden"
+              [ngClass]="selectedMemberId === m.id ? 'border-2 border-blue-600 bg-blue-50/50 py-[17px] px-[14px] sm:px-[16px]' : 'border-gray-200 py-[18px] px-[15px] sm:px-[17px]'"
               (click)="selectMember(m.id)"
             >
               @if (m.avatar) {
@@ -93,11 +93,11 @@
                 </div>
               }
 
-              <div class="flex flex-col gap-0.5">
-                <span class="font-sans text-base font-medium text-gray-900">
+              <div class="flex flex-col gap-0.5 min-w-0">
+                <span class="font-sans text-[14px] sm:text-base font-medium text-gray-900 truncate">
                   {{ m.firstName }} {{ m.lastName }}
                 </span>
-                <span class="font-sans text-base font-normal text-gray-500">
+                <span class="font-sans text-[13px] sm:text-base font-normal text-gray-500 truncate">
                   {{ m.gender }}
                 </span>
               </div>
@@ -114,7 +114,7 @@
           type="button"
           [disabled]="!canScrollRight"
           (click)="scrollMembers('right')"
-          class="w-[35px] h-[35px] border rounded-full flex items-center justify-center text-[18px] font-semibold transition-all duration-200 shrink-0 z-[5] ml-2 sm:ml-[24px]"
+          class="w-[35px] h-[35px] border rounded-full flex items-center justify-center text-[18px] font-semibold transition-all duration-200 shrink-0 z-[5] sm:ml-[24px]"
           [ngClass]="canScrollRight 
             ? 'bg-blue-700 hover:bg-blue-800 text-white border-blue-700 cursor-pointer shadow-sm' 
             : 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed opacity-60'"
@@ -123,22 +123,22 @@
         </button>
 
       </div>
-      <div class="h-[1px] bg-gray-200 mx-6 shrink-0"></div>
+      <div class="h-[1px] bg-gray-200 mx-4 md:mx-6 shrink-0"></div>
       <div class="border-b border-gray-200 h-4"></div>
       <!-- Main profile Form -->
       <form [formGroup]="profileForm" (ngSubmit)="requestSaveProfile()" class="flex flex-col gap-2.5">
 
-        <div class="pt-6 px-6 pb-0 flex flex-col gap-6">
+        <div class="pt-4 px-4 md:pt-6 md:px-6 pb-0 flex flex-col gap-4 md:gap-6">
           <!-- 3. Member Details Section -->
           <div class="flex flex-col gap-4 relative focus-within:z-20">
-            <div class="flex justify-between items-center mb-4">
+            <div class="flex justify-between items-center gap-3 flex-wrap mb-1 md:mb-4">
               <h4 class="font-sans font-semibold text-gray-900 text-[18px] m-0">Profile details</h4>
               @if (selectedMember?.relationship !== 'Self') {
-                <button type="button" class="text-red-500 text-base font-medium cursor-pointer bg-white border border-gray-200 px-3 py-[5px] rounded-[4px] hover:bg-red-50 transition-colors" (click)="openDeleteModal()">Delete profile</button>
+                <button type="button" class="text-red-500 text-[14px] sm:text-base font-medium cursor-pointer bg-white border border-gray-200 px-3 py-[5px] rounded-[4px] hover:bg-red-50 transition-colors" (click)="openDeleteModal()">Delete profile</button>
               }
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 px-[17px]">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 px-0 sm:px-[17px]">
               <!-- Name Input Field -->
               <div class="flex flex-col gap-2">
                 <label class="font-sans text-base font-medium text-gray-700">Name</label>
@@ -178,22 +178,22 @@
           <div class="flex flex-col gap-4 relative focus-within:z-20 mt-0">
 
             <!-- Measurement Unit Selection -->
-            <div class="flex flex-col gap-2 mb-2 px-[17px]">
+            <div class="flex flex-col gap-2 mb-2 px-0 sm:px-[17px]">
               <label class="font-sans text-base font-medium text-gray-700">Measurement unit</label>
               <app-unit-toggle [selectedUnit]="selectedUnit" (unitChange)="setUnit($event)"></app-unit-toggle>
             </div>
 
             <div class="flex flex-col gap-4">
               @for (m of localMeasurements; track m.region) {
-              <div class="border border-gray-200 rounded-[8px] p-[17px] bg-white flex flex-col sm:flex-row justify-start items-stretch sm:items-end gap-4 sm:gap-12 shadow-sm relative focus-within:z-10 animate-fade-in">
+              <div class="border border-gray-200 rounded-[8px] p-4 sm:p-[17px] bg-white flex flex-col sm:flex-row justify-start items-stretch sm:items-end gap-3 sm:gap-6 lg:gap-12 shadow-sm relative focus-within:z-10 animate-fade-in">
                 <!-- Body Region Display -->
-                <div class="flex flex-col gap-2 flex-1 w-full sm:max-w-[178.875px]">
+                <div class="flex flex-col gap-2 flex-1 w-full sm:max-w-[220px] lg:max-w-[178.875px]">
                   <label class="font-sans text-base font-medium text-gray-700">{{ m.region === 'Length' ? 'Upper Body / Torso' : 'Body Region' }}</label>
                   <div class="flex items-center h-[42px] px-3 border border-gray-300 rounded-[8px] bg-white font-sans text-base font-medium text-gray-700 cursor-text w-full box-border">{{ (m.region === 'Chest') ? (profileForm.get('gender')?.value === 'Female' ? 'Bust' : 'Chest') : m.region }}</div>
                 </div>
 
                 <!-- Measurement Value input -->
-                <div class="flex flex-col gap-1.5 flex-1 w-full sm:max-w-[178.875px]">
+                <div class="flex flex-col gap-1.5 flex-1 w-full sm:max-w-[220px] lg:max-w-[178.875px]">
                   <label class="font-sans text-base font-medium text-gray-700">Measurement ({{ selectedUnit === 'inch' ? 'in' : 'cm' }})</label>
                   <input type="number" 
                     class="font-sans text-base font-normal text-gray-900 border rounded-[8px] px-3 bg-white outline-none w-full h-[42px] transition-colors text-left placeholder:text-gray-400"
@@ -229,7 +229,7 @@
         </div>
 
         <!-- 5. Bottom Action Row -->
-        <div class="flex flex-col-reverse sm:flex-row justify-between items-stretch sm:items-center bg-white border-t border-gray-200 py-[17px] px-6 mt-0 gap-[15px] rounded-b-[12px]">
+        <div class="flex flex-col-reverse sm:flex-row justify-between items-stretch sm:items-center bg-white border-t border-gray-200 py-4 px-4 md:py-[17px] md:px-6 mt-0 gap-3 sm:gap-[15px] rounded-b-[12px]">
           <button type="button" class="border border-gray-300 bg-white text-gray-700 w-full sm:w-fit py-[17px] px-[15px] h-[42px] rounded-[8px] font-sans text-base font-normal cursor-pointer transition-colors duration-200 no-underline inline-flex items-center justify-center gap-1.5 box-border hover:bg-gray-50" (click)="handleExit()">
             <span class="text-[22px] leading-none">×</span>
             <span>Back to home</span>
@@ -333,11 +333,11 @@
         You have unsaved changes on this profile. Please save your changes or they will be lost. Are you sure you want to proceed?
       </p>
     </div>
-    <div class="flex justify-center gap-3 mt-6">
-      <button type="button" class="bg-white text-gray-700 border border-gray-300 h-[42px] px-5 rounded-[8px] font-sans text-sm font-medium cursor-pointer transition-colors duration-200 hover:bg-gray-50 flex-1 whitespace-nowrap" (click)="closeUnsavedModal()">
+    <div class="flex flex-col-reverse min-[400px]:flex-row justify-center gap-3 mt-6">
+      <button type="button" class="bg-white text-gray-700 border border-gray-300 h-[42px] px-4 sm:px-5 rounded-[8px] font-sans text-sm font-medium cursor-pointer transition-colors duration-200 hover:bg-gray-50 flex-1 whitespace-nowrap" (click)="closeUnsavedModal()">
         Keep editing
       </button>
-      <button type="button" class="bg-red-600 text-white border-none h-[42px] px-5 rounded-[8px] font-sans text-sm font-medium cursor-pointer transition-colors duration-200 hover:bg-red-700 shadow-sm flex-1 whitespace-nowrap" (click)="confirmLeave()">
+      <button type="button" class="bg-red-600 text-white border-none h-[42px] px-4 sm:px-5 rounded-[8px] font-sans text-sm font-medium cursor-pointer transition-colors duration-200 hover:bg-red-700 shadow-sm flex-1 whitespace-nowrap" (click)="confirmLeave()">
         Proceed
       </button>
     </div>
